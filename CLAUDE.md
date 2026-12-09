@@ -18,9 +18,11 @@ make clean   # почистить
 
 ## Стек
 - Bare-metal Rust, no_std
-- `nrf52840-hal` v0.18 + `embedded-hal` v0.2
+- `embassy-nrf` 0.9 + `embassy-executor` 0.9 + `embassy-time` 0.5 (time driver на RTC1)
+- Паника = красный LED, отладчика нет (defmt/probe не используются)
 - `cortex-m-rt` для entry point
-- Память: FLASH с 0x1000 (после MBR), RAM 256KB
+- Память: FLASH с 0x1000 (после MBR), RAM с 0x20000008 (первые 8 байт -- MBR, не трогать!)
+- Сборка только rustup-тулчейном: Homebrew rust в PATH раньше и не умеет thumbv7em; Makefile это лечит
 
 ## Инструменты
 - `cargo-binutils` / `cargo objcopy` — конвертация ELF → HEX

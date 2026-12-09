@@ -6,10 +6,8 @@
 
 ## Требования
 
-- Rust + target `thumbv7em-none-eabihf`:
-  ```
-  rustup target add thumbv7em-none-eabihf
-  ```
+- Rust через **rustup** (не Homebrew-овский `rust`: он не умеет `thumbv7em`). Тулчейн и таргет
+  подтянутся сами из `rust-toolchain.toml`. Makefile сам ставит `~/.cargo/bin` первым в PATH.
 - `cargo-binutils` для конвертации в HEX:
   ```
   rustup component add llvm-tools
@@ -50,7 +48,8 @@ make build
 ├── Cargo.toml            — зависимости
 ├── Makefile               — сборка и прошивка
 ├── memory.x               — раскладка памяти (MBR + DFU bootloader)
-└── src/main.rs            — код
+├── rust-toolchain.toml   — stable + thumbv7em
+└── src/main.rs            — код (embassy)
 ```
 
 ## Раскладка памяти
@@ -60,4 +59,13 @@ make build
 | MBR         | `0x00000000 - 0x00001000` | 4 KB   |
 | Application | `0x00001000 - 0x000E0000` | 892 KB |
 | Bootloader  | `0x000E0000 - 0x00100000` | 128 KB |
-| RAM         | `0x20000000 - 0x20040000` | 256 KB |
+| MBR RAM     | `0x20000000 - 0x20000008` | 8 B    |
+| RAM         | `0x20000008 - 0x20040000` | 256 KB |
+
+Первые 8 байт RAM -- адрес форвардинга прерываний для MBR. Если их затереть, приложение
+живёт ровно до первого прерывания (у embassy -- таймер RTC1), потом падает. Плюс включён
+`cortex-m-rt/set-vtor`, чтобы VTOR указывал прямо на нашу таблицу векторов.
+
+## Отладка без отладчика
+
+Паника в прошивке -- горит красный LED (P0.08).

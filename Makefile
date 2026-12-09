@@ -1,3 +1,8 @@
+# Homebrew-овский rust (/opt/homebrew/bin) не умеет thumbv7em, используем rustup
+export PATH := $(HOME)/.cargo/bin:$(PATH)
+# Некоторые крейты (nrf-pac) таскают свой rust-toolchain с nightly, не даём rustup туда лезть
+export RUSTUP_TOOLCHAIN := stable
+
 HEX      = app.hex
 DFU_PKG  = dfu_package.zip
 PORT    ?= $(shell ls /dev/tty.usbmodem* 2>/dev/null | head -1)
@@ -7,8 +12,10 @@ PORT    ?= $(shell ls /dev/tty.usbmodem* 2>/dev/null | head -1)
 build:
 	cargo build --release
 	cargo objcopy --release -- -O ihex $(HEX)
+	cargo size --release
 
 flash: build
+	@test -n "$(PORT)" || (echo "Донгл не найден. Нажми боковую кнопку (RESET), LED должен пульсировать красным." && exit 1)
 	nrfutil nrf5sdk-tools pkg generate \
 		--hw-version 52 --sd-req=0x00 \
 		--application $(HEX) --application-version 1 \

@@ -4,13 +4,16 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-cortex-m = { version = "0.7", features = ["critical-section-single-core"] }
-cortex-m-rt = "0.7"
-embedded-hal = "0.2"
-nrf52840-hal = "0.18"
-panic-halt = "1"
+embassy-executor = { version = "0.9", features = ["arch-cortex-m", "executor-thread"] }
+embassy-time = "0.5"
+embassy-nrf = { version = "0.9", features = ["nrf52840", "time-driver-rtc1", "gpiote", "time"] }
+
+cortex-m = { version = "0.7.7", features = ["inline-asm", "critical-section-single-core"] }
+# set-vtor: на старте прописать VTOR = наша таблица векторов, не полагаясь на форвардинг MBR
+cortex-m-rt = { version = "0.7", features = ["set-vtor"] }
 
 [profile.release]
 opt-level = "s"
 lto = true
-debug = true
+codegen-units = 1
+debug = 2
