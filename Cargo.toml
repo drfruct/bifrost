@@ -1,20 +1,6 @@
-[package]
-name = "bifrost"
-version = "0.1.0"
-edition = "2021"
-
-[dependencies]
-embassy-executor = { version = "0.9", features = ["arch-cortex-m", "executor-thread"] }
-embassy-time = "0.5"
-embassy-nrf = { version = "0.9", features = ["nrf52840", "time-driver-rtc1", "gpiote", "time"] }
-
-cortex-m = { version = "0.7.7", features = ["inline-asm", "critical-section-single-core"] }
-# set-vtor: на старте прописать VTOR = наша таблица векторов, не полагаясь на форвардинг MBR
-cortex-m-rt = { version = "0.7", features = ["set-vtor"] }
-embassy-usb = { version = "0.6", default-features = false }
-embassy-usb-logger = "0.6.0"
-log = "0.4.35"
-embassy-futures = "0.1.2"
+[workspace]
+members = ["crates/*"]
+resolver = "2"
 
 [profile.release]
 opt-level = "s"

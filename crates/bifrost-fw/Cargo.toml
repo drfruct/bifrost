@@ -1,0 +1,23 @@
+[package]
+name = "bifrost-fw"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "bifrost"
+path = "src/main.rs"
+test = false
+bench = false
+
+[dependencies]
+embassy-executor = { version = "0.10", features = ["platform-cortex-m", "executor-thread"] }
+embassy-time = "0.5"
+embassy-nrf = { version = "0.11", features = ["nrf52840", "time-driver-rtc1", "gpiote", "time"] }
+
+cortex-m = { version = "0.7.7", features = ["inline-asm", "critical-section-single-core"] }
+# set-vtor: point VTOR at our vector table on startup instead of relying on MBR forwarding
+cortex-m-rt = { version = "0.7", features = ["set-vtor"] }
+embassy-usb = { version = "0.6", default-features = false }
+embassy-usb-logger = "0.6.0"
+log = "0.4.35"
+embassy-futures = "0.1.2"

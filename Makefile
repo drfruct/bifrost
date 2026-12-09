@@ -1,20 +1,24 @@
-# Homebrew-овский rust (/opt/homebrew/bin) не умеет thumbv7em, используем rustup
+# Homebrew rust (/opt/homebrew/bin) has no thumbv7em target, use rustup instead
 export PATH := $(HOME)/.cargo/bin:$(PATH)
-# Некоторые крейты (nrf-pac) таскают свой rust-toolchain с nightly, не даём rustup туда лезть
+# Some crates (nrf-pac) ship their own nightly rust-toolchain file, keep rustup from switching to it
 export RUSTUP_TOOLCHAIN := stable
 
 HEX      = app.hex
 DFU_PKG  = dfu_package.zip
 PORT    ?= $(shell ls /dev/tty.usbmodem* 2>/dev/null | head -1)
-# Для чтения лога берём cu.*, а не tty.*: tty.* на маке ждёт сигнал DCD и может зависнуть на открытии
+# Read the log from cu.*, not tty.*: on macOS tty.* waits for DCD and may hang on open
 LOG_PORT ?= $(shell ls /dev/cu.usbmodem* 2>/dev/null | head -1)
 
-.PHONY: build flash log clean
+.PHONY: build flash log test clean
 
 build:
-	cargo build --release
-	cargo objcopy --release -- -O ihex $(HEX)
-	cargo size --release
+	cargo build --release -p bifrost-fw
+	cargo objcopy --release -p bifrost-fw --bin bifrost -- -O ihex $(HEX)
+	cargo size --release -p bifrost-fw --bin bifrost
+
+# Hardware-independent logic tests run on the host, not on thumbv7em from .cargo/config.toml
+test:
+	cargo test -p bifrost-core --target $(shell rustc -vV | sed -n 's/host: //p')
 
 flash: build
 	@test -n "$(PORT)" || (echo "Донгл не найден. Нажми боковую кнопку (RESET), LED должен пульсировать красным." && exit 1)

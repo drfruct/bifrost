@@ -27,6 +27,12 @@ make build
 
 Соберёт release-бинарник и сконвертирует в `app.hex`.
 
+```
+make test
+```
+
+Прогонит тесты `bifrost-core` на хосте.
+
 ## Прошивка
 
 1. Перевести донгл в DFU-режим — нажать боковую кнопку (SW1). LED начнёт пульсировать красным.
@@ -51,13 +57,24 @@ make log
 
 ## Структура
 
+Cargo workspace из двух крейтов: логика без железа отдельно, прошивка отдельно.
+
 ```
-├── .cargo/config.toml   — target и линкер
-├── Cargo.toml            — зависимости
-├── Makefile               — сборка и прошивка
-├── memory.x               — раскладка памяти (MBR + DFU bootloader)
-├── rust-toolchain.toml   — stable + thumbv7em
-└── src/main.rs            — код (embassy)
+├── .cargo/config.toml          — target и линкер
+├── Cargo.toml                  — workspace, общий [profile.release]
+├── Makefile                    — сборка, тесты, прошивка, лог
+├── memory.x                    — раскладка памяти (MBR + DFU bootloader)
+├── rust-toolchain.toml         — stable + thumbv7em
+└── crates/
+    ├── bifrost-core/           — логика без железа (no_std), тесты на хосте: make test
+    │   └── src/lib.rs
+    └── bifrost-fw/             — прошивка (embassy), бинарник bifrost
+        ├── build.rs            — показывает линкеру memory.x из корня
+        └── src/
+            ├── main.rs         — инициализация, запуск задач
+            ├── board.rs        — единственное место с пинами и периферией
+            ├── indicator.rs    — светодиодная индикация
+            └── panic.rs        — паника = красный LED
 ```
 
 ## Раскладка памяти

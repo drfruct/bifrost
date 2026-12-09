@@ -1,0 +1,7 @@
+[package]
+name = "bifrost-core"
+version = "0.1.0"
+edition = "2021"
+
+# Hardware-independent logic: no dependencies on embassy or any HAL.
+[dependencies]
