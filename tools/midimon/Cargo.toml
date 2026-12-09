@@ -1,0 +1,11 @@
+[package]
+name = "midimon"
+version = "0.1.0"
+edition = "2021"
+description = "Minimal cross-platform MIDI input monitor (CoreMIDI / ALSA / WinMM)"
+
+# Host tool, not part of the firmware workspace
+[workspace]
+
+[dependencies]
+midir = "0.11"

@@ -75,35 +75,46 @@ make log
 сообщение = один шаг. Энкодеры пока не подключены, работает только SW1.
 
 Посмотреть, что прилетает:
-- macOS: "Audio MIDI Setup" -> окно "MIDI Studio" -- там должно быть устройство "Bifrost";
-- любой MIDI-монитор, например MIDI Monitor (snoize) или `receivemidi dev Bifrost`.
+- macOS: "Audio MIDI Setup" -> окно "MIDI Studio" -- там должно быть устройство "Bifrost".
+  Входящие сообщения встроенные средства macOS не показывают.
+- Свой монитор из `tools/midimon` (macOS, Linux, Windows):
+  ```
+  make monitor                    # слушать Bifrost, выход -- Ctrl+C
+  make monitor ARGS='Bifrost 60'  # слушать 60 с
+  make monitor ARGS='""'          # слушать все MIDI-входы
+  ```
+  На Linux для сборки нужен пакет `libasound2-dev` (ALSA).
+- Или любой MIDI-монитор, например MIDI Monitor (snoize).
 
-Если порт никто не читает дольше 200 мс, накопленное сбрасывается: открытая позже
-программа не получит старых нажатий и поворотов.
+Пока ни одна программа не слушает вход, macOS не вычитывает USB-MIDI. Прошивка это
+замечает и ничего не копит; после открытия программы приходят только новые сообщения.
 
 ## Структура
 
-Cargo workspace из двух крейтов: логика без железа отдельно, прошивка отдельно.
+Cargo workspace из двух крейтов (логика без железа отдельно, прошивка отдельно) и
+хостовые утилиты в `tools/`.
 
 ```
 ├── .cargo/config.toml          — target и линкер
 ├── Cargo.toml                  — workspace, общий [profile.release]
-├── Makefile                    — сборка, тесты, прошивка, лог
+├── Makefile                    — сборка, тесты, прошивка, лог, монитор
 ├── memory.x                    — раскладка памяти (MBR + DFU bootloader)
 ├── rust-toolchain.toml         — stable + thumbv7em
-└── crates/
-    ├── bifrost-core/           — логика без железа (no_std), тесты на хосте: make test
-    │   └── src/            — события, квадратура, делитель, MIDI, маппинг, накопитель
-    └── bifrost-fw/             — прошивка (embassy), бинарник bifrost
-        ├── build.rs            — показывает линкеру memory.x из корня
-        └── src/
-            ├── main.rs         — инициализация, запуск задач
-            ├── board.rs        — единственное место с пинами и периферией
-            ├── pipeline.rs     — очередь событий, mapper, накопители по транспортам
-            ├── input/          — кнопки (дальше энкодеры)
-            ├── transport/      — USB: MIDI + лог (дальше BLE)
-            ├── indicator.rs    — светодиодная индикация
-            └── panic.rs        — паника = красный LED
+├── crates/
+│   ├── bifrost-core/           — логика без железа (no_std), тесты на хосте: make test
+│   │   └── src/                — события, квадратура, делитель, MIDI, маппинг, накопитель
+│   └── bifrost-fw/             — прошивка (embassy), бинарник bifrost
+│       ├── build.rs            — показывает линкеру memory.x из корня
+│       └── src/
+│           ├── main.rs         — инициализация, запуск задач
+│           ├── board.rs        — единственное место с пинами и периферией
+│           ├── pipeline.rs     — очередь событий, mapper, накопители по транспортам
+│           ├── input/          — кнопки (дальше энкодеры)
+│           ├── transport/      — USB: MIDI + лог (дальше BLE)
+│           ├── indicator.rs    — светодиодная индикация
+│           └── panic.rs        — паника = красный LED
+└── tools/
+    └── midimon/                — MIDI-монитор для хоста (midir), make monitor
 ```
 
 ## Раскладка памяти

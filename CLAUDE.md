@@ -26,10 +26,15 @@
 
 ## Сборка и прошивка
 ```
-make build   # собрать
-make flash   # собрать + прошить (донгл должен быть в DFU-режиме)
-make clean   # почистить
+make build    # собрать
+make test     # тесты bifrost-core и tools/midimon на хосте
+make flash    # собрать + прошить (донгл должен быть в DFU-режиме)
+make log      # читать USB-лог прошивки
+make monitor  # MIDI-монитор (tools/midimon), ARGS='Bifrost 30' -- слушать 30 с
+make clean    # почистить
 ```
+- MIDI-вывод агент может проверять сам: запустить `make monitor ARGS='Bifrost 30'` в фоне
+  и попросить владельца понажимать/покрутить. Встроенного монитора в macOS нет.
 
 ## Стек
 - Bare-metal Rust, no_std

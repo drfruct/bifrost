@@ -9,7 +9,13 @@ PORT    ?= $(shell ls /dev/tty.usbmodem* 2>/dev/null | head -1)
 # Read the log from cu.*, not tty.*: on macOS tty.* waits for DCD and may hang on open
 LOG_PORT ?= $(shell ls /dev/cu.usbmodem* 2>/dev/null | head -1)
 
-.PHONY: build flash log test clean
+# Host triple for host-side builds (tests, tools); .cargo/config.toml defaults to thumbv7em
+HOST     = $(shell rustc -vV | sed -n 's/host: //p')
+MIDIMON  = tools/midimon/Cargo.toml
+# make monitor ARGS='Bifrost 60'
+ARGS    ?=
+
+.PHONY: build flash log test monitor clean
 
 build:
 	cargo build --release -p bifrost-fw
@@ -18,7 +24,12 @@ build:
 
 # Hardware-independent logic tests run on the host, not on thumbv7em from .cargo/config.toml
 test:
-	cargo test -p bifrost-core --target $(shell rustc -vV | sed -n 's/host: //p')
+	cargo test -p bifrost-core --target $(HOST)
+	cargo test --manifest-path $(MIDIMON) --target $(HOST)
+
+# MIDI input monitor (macOS / Linux / Windows), listens to "Bifrost" by default
+monitor:
+	cargo run --release --quiet --manifest-path $(MIDIMON) --target $(HOST) -- $(ARGS)
 
 flash: build
 	@test -n "$(PORT)" || (echo "Донгл не найден. Нажми боковую кнопку (RESET), LED должен пульсировать красным." && exit 1)
@@ -35,4 +46,5 @@ log:
 
 clean:
 	cargo clean
+	cargo clean --manifest-path $(MIDIMON)
 	rm -f $(HEX) $(DFU_PKG)
