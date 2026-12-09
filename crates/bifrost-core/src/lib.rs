@@ -12,3 +12,8 @@ pub use event::{ButtonId, EncoderId, InputEvent};
 pub use midi::MidiMessage;
 pub use quadrature::QuadDecoder;
 pub use relative::RelativeEncoding;
+
+pub mod ble_midi;
+pub mod mapping;
+pub mod outbox;
+pub mod usb_midi;
