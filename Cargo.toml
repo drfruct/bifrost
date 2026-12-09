@@ -11,6 +11,10 @@ embassy-nrf = { version = "0.9", features = ["nrf52840", "time-driver-rtc1", "gp
 cortex-m = { version = "0.7.7", features = ["inline-asm", "critical-section-single-core"] }
 # set-vtor: на старте прописать VTOR = наша таблица векторов, не полагаясь на форвардинг MBR
 cortex-m-rt = { version = "0.7", features = ["set-vtor"] }
+embassy-usb = { version = "0.6", default-features = false }
+embassy-usb-logger = "0.6.0"
+log = "0.4.35"
+embassy-futures = "0.1.2"
 
 [profile.release]
 opt-level = "s"

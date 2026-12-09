@@ -6,8 +6,10 @@ export RUSTUP_TOOLCHAIN := stable
 HEX      = app.hex
 DFU_PKG  = dfu_package.zip
 PORT    ?= $(shell ls /dev/tty.usbmodem* 2>/dev/null | head -1)
+# Для чтения лога берём cu.*, а не tty.*: tty.* на маке ждёт сигнал DCD и может зависнуть на открытии
+LOG_PORT ?= $(shell ls /dev/cu.usbmodem* 2>/dev/null | head -1)
 
-.PHONY: build flash clean
+.PHONY: build flash log clean
 
 build:
 	cargo build --release
@@ -21,6 +23,11 @@ flash: build
 		--application $(HEX) --application-version 1 \
 		$(DFU_PKG)
 	nrfutil nrf5sdk-tools dfu usb-serial -pkg $(DFU_PKG) -p $(PORT)
+
+log:
+	@test -n "$(LOG_PORT)" || (echo "Донгл с прошивкой не найден. Он воткнут? Прошивка уже залита?" && exit 1)
+	@echo "Читаю $(LOG_PORT), выход -- Ctrl+C"
+	@stty -f $(LOG_PORT) raw 115200 && cat $(LOG_PORT)
 
 clean:
 	cargo clean
