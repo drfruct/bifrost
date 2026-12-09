@@ -15,7 +15,7 @@ pub async fn blink_task(mut led: Output<'static>) {
         Timer::after_millis(500).await;
 
         ticks += 1;
-        if ticks % 5 == 0 {
+        if ticks.is_multiple_of(5) {
             info!("жив, аптайм {} с", Instant::now().as_secs());
         }
     }

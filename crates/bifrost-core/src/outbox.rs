@@ -12,7 +12,8 @@ pub enum Link {
     Down,
     /// Connected and sending
     Up,
-    /// Connected, but sends time out (nobody reads): only a one-step probe is kept
+    /// Connected, but sends time out (nobody reads): nothing is accumulated; the transport
+    /// itself probes the host with heartbeats until a send succeeds
     Stalled,
 }
 
@@ -54,38 +55,21 @@ impl Outbox {
         self.link
     }
 
-    /// Down: everything is cleared. Stalled: buttons are cleared, each delta is clamped
-    /// to -1..=1, so that a lone Note On/Off cannot arrive after recovery.
+    /// Down and Stalled: everything is cleared, so that neither an old backlog nor a lone
+    /// Note On/Off arrives after recovery. Up: nothing changes.
     pub fn set_link(&mut self, link: Link) {
         self.link = link;
-        match link {
-            Link::Up => {}
-            Link::Down => {
-                self.clear_buttons();
-                self.deltas = [0; N_ENCODERS];
-            }
-            Link::Stalled => {
-                self.clear_buttons();
-                for d in self.deltas.iter_mut() {
-                    *d = d.signum();
-                }
-            }
+        if link != Link::Up {
+            self.clear_buttons();
+            self.deltas = [0; N_ENCODERS];
         }
     }
 
-    /// Down: ignored. Stalled: Message is ignored, Steps keep only the sign of the last turn
-    /// (-1..=1). Up: Steps are summed, Message is queued; on overflow the oldest is dropped.
+    /// Down and Stalled: ignored. Up: Steps are summed, Message is queued; on overflow the
+    /// oldest is dropped.
     pub fn push(&mut self, m: Mapped) {
         match (self.link, m) {
-            (Link::Down, _) => {}
-            (Link::Stalled, Mapped::Message(_)) => {}
-            (Link::Stalled, Mapped::Steps { enc, steps }) => {
-                if let Some(d) = self.deltas.get_mut(enc.0 as usize) {
-                    if steps != 0 {
-                        *d = steps.signum();
-                    }
-                }
-            }
+            (Link::Down | Link::Stalled, _) => {}
             (Link::Up, Mapped::Steps { enc, steps }) => {
                 if let Some(d) = self.deltas.get_mut(enc.0 as usize) {
                     *d = d.saturating_add(steps);
@@ -241,24 +225,26 @@ mod tests {
     }
 
     #[test]
-    fn stalled_outbox_keeps_only_a_probe() {
+    fn stalled_outbox_keeps_nothing() {
         let mut o = up();
         o.push(steps(ENC_TUNE, 50));
         o.push(Mapped::Message(MidiMessage::note_on(0, 127, 127)));
         o.set_link(Link::Stalled);
+        assert!(o.is_empty());
         o.push(steps(ENC_TUNE, 500));
         o.push(Mapped::Message(MidiMessage::note_off(0, 127)));
-        assert_eq!(o.pop(&DEFAULT), Some(MidiMessage::control_change(0, 16, 65)));
+        assert!(o.is_empty());
         assert_eq!(o.pop(&DEFAULT), None);
     }
 
     #[test]
-    fn stalled_probe_follows_last_direction() {
+    fn stalled_then_up_starts_clean() {
         let mut o = up();
         o.set_link(Link::Stalled);
         o.push(steps(ENC_TUNE, 5));
-        o.push(steps(ENC_TUNE, -2));
-        assert_eq!(o.pop(&DEFAULT), Some(MidiMessage::control_change(0, 16, 63)));
+        o.set_link(Link::Up);
+        o.push(steps(ENC_TUNE, 1));
+        assert_eq!(o.pop(&DEFAULT), Some(MidiMessage::control_change(0, 16, 65)));
         assert_eq!(o.pop(&DEFAULT), None);
     }
 }

@@ -18,6 +18,7 @@ pub struct Board {
     /// Blue channel of LED2 (P1.09, active-low).
     /// On the owner's dongle G and B are swapped compared to the PCA10059 2.1.1 schematic
     /// (which says P1.09 = G, P0.12 = B); verified on hardware 2026-12-09: P1.09 lights blue.
+    #[allow(dead_code)] // used by the BLE indicator (Task 6)
     pub led_blue: Output<'static>,
     /// Button SW1 (white, on top) -- P1.06, shorts to ground when pressed
     pub sw1: Input<'static>,

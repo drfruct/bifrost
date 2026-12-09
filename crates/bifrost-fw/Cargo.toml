@@ -21,3 +21,7 @@ embassy-usb = { version = "0.6", default-features = false }
 embassy-usb-logger = "0.6.0"
 log = "0.4.35"
 embassy-futures = "0.1.2"
+# 0.8 to match embassy-nrf 0.11 (and later nrf-sdc / trouble-host)
+embassy-sync = "0.8"
+static_cell = "2"
+bifrost-core = { path = "../bifrost-core" }
