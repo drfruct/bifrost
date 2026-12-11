@@ -29,6 +29,7 @@ async fn main(spawner: Spawner) {
     spawner.spawn(indicator::blink_task(board.led_green).unwrap());
     spawner.spawn(pipeline::mapper_task().unwrap());
     spawner.spawn(input::button::button_task(board.sw1, BTN_SW1).unwrap());
+    spawner.spawn(input::qdec::qdec_task(board.tune).unwrap());
 
-    info!("Bifrost запущен: USB-MIDI + лог, SW1 шлёт ноту 127");
+    info!("Bifrost запущен: USB-MIDI + лог, SW1 шлёт ноту 127, энкодер шлёт CC 16");
 }

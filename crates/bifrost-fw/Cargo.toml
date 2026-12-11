@@ -12,7 +12,8 @@ bench = false
 [dependencies]
 embassy-executor = { version = "0.10", features = ["platform-cortex-m", "executor-thread"] }
 embassy-time = "0.5"
-embassy-nrf = { version = "0.11", features = ["nrf52840", "time-driver-rtc1", "gpiote", "time"] }
+# unstable-pac: QDEC ACCDBL and READCLRACC are not exposed by the driver
+embassy-nrf = { version = "0.11", features = ["nrf52840", "time-driver-rtc1", "gpiote", "time", "unstable-pac"] }
 
 cortex-m = { version = "0.7.7", features = ["inline-asm", "critical-section-single-core"] }
 # set-vtor: point VTOR at our vector table on startup instead of relying on MBR forwarding

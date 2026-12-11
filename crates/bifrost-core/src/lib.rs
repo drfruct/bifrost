@@ -16,4 +16,5 @@ pub use relative::RelativeEncoding;
 pub mod ble_midi;
 pub mod mapping;
 pub mod outbox;
+pub mod tune;
 pub mod usb_midi;
