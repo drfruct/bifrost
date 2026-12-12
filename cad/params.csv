@@ -1,0 +1,94 @@
+name,expression,unit,comment
+panel_w,240,mm,
+panel_d,140,mm,
+panel_t,3,mm,
+wall_t,5,mm,
+bottom_t,5,mm,
+gap_opt,2,mm,
+h_inner,opt_body_len + gap_opt,mm,
+pillar_inset,10,mm,
+pillar_hole,3.2,mm,
+pillar_af,5.5,mm,"hex standoff across flats"
+vfo_x,150,mm,
+vfo_y,45,mm,
+vfo_knob_d,60,mm,"provisional"
+opt_body_d,38.3,mm,
+opt_body_len,34.2,mm,
+opt_boss_d,20,mm,
+opt_boss_h,5,mm,
+opt_boss_hole,20.2,mm,
+opt_shaft_d,6,mm,
+opt_shaft_len,12.2,mm,
+opt_bolt_circle,30,mm,
+opt_bolt_hole,3.2,mm,
+opt_gland_len,15,mm,"provisional; cable gland sticks out sideways from the body"
+opt_gland_d,8,mm,"provisional"
+opt_gland_z,5,mm,"provisional; gland axis above the rear end of the body"
+opt_gland_angle,-45,deg,"gland direction in the panel plane, from +X"
+enc_x1,115,mm,
+enc_pitch,35,mm,
+enc_y,110,mm,
+enc_hole,7.2,mm,
+enc_body,11.8,mm,
+enc_body_depth,6.5,mm,
+enc_pins,3.5,mm,
+enc_shaft_len,15,mm,
+enc_nut_af,11,mm,"provisional; M7 nut across flats"
+enc_knob_d,20,mm,"provisional"
+btn_pitch,22.86,mm,"9 x 2.54 perfboard grid"
+btn_left_x,22,mm,
+btn_right_x,197,mm,
+btn_y,37,mm,"lower row; upper row = btn_y + btn_pitch"
+btn_hole,12.5,mm,"provisional"
+btn_body,12,mm,
+btn_body_h,3.3,mm,
+btn_cap_d,12,mm,"provisional"
+btn_skirt_d,13,mm,"provisional"
+btn_cap_top,12,mm,"provisional; cap top above the board"
+btn_protrude,1.75,mm,
+btn_board_gap,btn_cap_top - panel_t - btn_protrude,mm,"panel underside to button board top"
+btn_pins,3.7,mm,
+board_t,1.6,mm,
+brd_l_w,70,mm,"left button board along X"
+brd_l_d,50,mm,
+brd_r_w,40,mm,"right button board along X"
+brd_r_d,60,mm,
+brd_hole_inset,2.5,mm,"provisional; mounting hole centre from board edges"
+brd_hole,3.2,mm,
+lcd_x,47,mm,"LCD board centre"
+lcd_y,103,mm,
+lcd_pcb_w,61.8,mm,
+lcd_pcb_d,45.8,mm,
+lcd_hole_dx,58.3,mm,
+lcd_hole_dy,42.5,mm,
+lcd_hole,2.2,mm,
+lcd_va_w,58,mm,
+lcd_va_d,28,mm,
+lcd_va_dy,3,mm,"visible area centre above board centre"
+lcd_glass_h,5.2,mm,
+lcd_glass_w,58.3,mm,"LCD glass outline, centred on the board"
+lcd_glass_d,37.8,mm,
+main_x,130,mm,"main board centre"
+main_y,103,mm,
+main_w,80,mm,
+main_d,60,mm,
+main_standoff,3,mm,"main board standoffs; 3 keeps 5.6 mm above the dongle stack for EC11 pin wiring"
+main_stack,16,mm,"provisional; main board top to dongle top in sockets"
+usbc_flange_w,20,mm,
+usbc_flange_h,6,mm,
+usbc_cut_w,10,mm,"provisional"
+usbc_cut_h,4.5,mm,"provisional"
+usbc_x,195,mm,"provisional; socket centre on the back wall, clear of the main board stack"
+usbc_depth,16,mm,"provisional; socket body depth behind the flange"
+usbc_flange_t,2,mm,"provisional"
+dfu_x,130,mm,"provisional; DFU access hole in the back wall"
+dfu_z,-(panel_t + h_inner) + main_standoff + board_t + main_stack - 3,mm,"provisional; dongle DFU button on its board edge, 3 mm below the stack top"
+pillar_d,pillar_af * 1.155,mm,"hex standoff modelled as its circumscribed cylinder"
+tilt,0,deg,"printed case bottom tilt; 0 = flat box, the tilt comes from legs (owner, 2026-12-12)"
+pr_wall,2.4,mm,"printed case wall"
+pr_bottom,3,mm,"printed case bottom plate"
+pr_boss_d,8,mm,"printed case corner boss for the bottom screws"
+pr_fillet,3,mm,"printed case outer vertical edges"
+pr_lcd_boss_d,4,mm,"printed LCD screw boss; 0.35 mm from the LCD glass corner"
+pr_btn_boss_d,6,mm,"printed button board standoff"
+pr_main_boss_d,6,mm,"printed main board standoff"

@@ -7,6 +7,10 @@
 - Архитектура и принятые решения: `docs/superpowers/specs/2026-12-09-bifrost-architecture-design.md`
 - План работ, текущее состояние и журнал: `docs/superpowers/plans/2026-12-09-bifrost-midi-controller.md`
 - Справка по железу (характеристики, провода, результаты измерений): `docs/hardware/`
+- Железо и корпус пульта: спек `docs/superpowers/specs/2026-12-11-bifrost-hardware-prototype-design.md`,
+  план `docs/superpowers/plans/2026-12-12-bifrost-hardware-prototype.md`
+- Все размеры и координаты панели и корпуса -- только в `cad/params.csv`; шаблон сверления
+  и 3D-модели строятся из него
 - Работа идёт по одной задаче плана за сессию. Перед началом прочитать раздел плана
   "Как по этому плану работать" и таблицу "Состояние".
 - Прошивает донгл и проверяет на железе владелец: собрать, сказать что нажать и что
@@ -32,6 +36,7 @@ make test     # тесты bifrost-core и tools/midimon на хосте
 make flash    # собрать + прошить (донгл должен быть в DFU-режиме)
 make log      # читать USB-лог прошивки
 make monitor  # MIDI-монитор (tools/midimon), ARGS='Bifrost 30' -- слушать 30 с
+make panel    # шаблон сверления панели и подложка из cad/params.csv
 make clean    # почистить
 ```
 - MIDI-вывод агент может проверять сам: запустить `make monitor ARGS='Bifrost 30'` в фоне

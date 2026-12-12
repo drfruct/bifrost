@@ -15,7 +15,7 @@ MIDIMON  = tools/midimon/Cargo.toml
 # make monitor ARGS='Bifrost 60'
 ARGS    ?=
 
-.PHONY: build flash log test monitor clean
+.PHONY: build flash log test monitor panel clean
 
 build:
 	cargo build --release -p bifrost-fw
@@ -26,6 +26,15 @@ build:
 test:
 	cargo test -p bifrost-core --target $(HOST)
 	cargo test --manifest-path $(MIDIMON) --target $(HOST)
+	python3 -m unittest discover -s tools/panel
+
+# Panel drilling template and label sheet from cad/params.csv (fails on layout violations)
+PANEL_OUT = docs/hardware/panel
+panel:
+	python3 tools/panel/panel.py cad/params.csv $(PANEL_OUT)
+	rsvg-convert -f pdf $(PANEL_OUT)/drill-template.svg -o $(PANEL_OUT)/drill-template.pdf
+	rsvg-convert -f pdf $(PANEL_OUT)/labels.svg -o $(PANEL_OUT)/labels.pdf
+	@echo "Шаблоны готовы: $(PANEL_OUT)/drill-template.pdf и labels.pdf. Печатать в масштабе 100%."
 
 # MIDI input monitor (macOS / Linux / Windows), listens to "Bifrost" by default
 monitor:

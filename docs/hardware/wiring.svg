@@ -1,105 +1,164 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600" font-family="Helvetica, Arial, sans-serif" font-size="14">
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="920" viewBox="0 0 1400 920" font-family="Helvetica, Arial, sans-serif" font-size="14">
   <title>Bifrost: схема подключения</title>
-  <rect width="1000" height="600" fill="#ffffff"/>
+  <rect width="1400" height="920" fill="#ffffff"/>
 
-  <text x="500" y="32" text-anchor="middle" font-size="20" font-weight="bold" fill="#222">Bifrost: схема подключения</text>
+  <text x="700" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#222">Bifrost: схема подключения</text>
+
+  <!-- USB chain: panel Type-C socket -> USB-A socket -> dongle plug (planned) -->
+  <g stroke-dasharray="6 4">
+    <rect x="130" y="55" width="230" height="60" rx="8" fill="#fbfbfb" stroke="#999" stroke-width="2"/>
+    <rect x="470" y="55" width="200" height="60" rx="8" fill="#fbfbfb" stroke="#999" stroke-width="2"/>
+  </g>
+  <text x="245" y="80" text-anchor="middle" font-weight="bold" fill="#777">Гнездо Type-C</text>
+  <text x="245" y="98" text-anchor="middle" font-size="11" fill="#777">JRC-B006, задняя стенка</text>
+  <text x="570" y="80" text-anchor="middle" font-weight="bold" fill="#777">Гнездо USB-A</text>
+  <text x="570" y="98" text-anchor="middle" font-size="11" fill="#777">в него воткнут донгл</text>
+  <line x1="360" y1="85" x2="470" y2="85" stroke="#999" stroke-width="3" stroke-dasharray="6 4"/>
+  <text x="415" y="77" text-anchor="middle" font-size="11" fill="#777">V, D-, D+, G</text>
+  <text x="415" y="134" text-anchor="middle" font-size="11" fill="#777">4 провода до 15-20 см, D+ и D- свиты</text>
 
   <!-- Dongle -->
-  <rect x="370" y="70" width="300" height="400" rx="10" fill="#e8f0fa" stroke="#2b5d9b" stroke-width="2"/>
-  <rect x="490" y="52" width="60" height="18" rx="3" fill="#bbb" stroke="#666"/>
-  <text x="520" y="65" text-anchor="middle" font-size="11" fill="#333">USB</text>
-  <text x="520" y="95" text-anchor="middle" font-weight="bold" fill="#2b5d9b">nRF52840 Dongle</text>
-  <text x="520" y="113" text-anchor="middle" font-size="12" fill="#2b5d9b">PCA10059</text>
-  <text x="520" y="440" text-anchor="middle" font-size="11" fill="#555">подтяжки вверх</text>
-  <text x="520" y="455" text-anchor="middle" font-size="11" fill="#555">внутренние, на всех входах</text>
+  <rect x="420" y="150" width="300" height="500" rx="10" fill="#e8f0fa" stroke="#2b5d9b" stroke-width="2"/>
+  <rect x="540" y="115" width="60" height="35" rx="3" fill="#bbb" stroke="#666"/>
+  <text x="570" y="137" text-anchor="middle" font-size="11" fill="#333">USB</text>
+  <text x="570" y="175" text-anchor="middle" font-weight="bold" fill="#2b5d9b">nRF52840 Dongle</text>
+  <text x="570" y="193" text-anchor="middle" font-size="12" fill="#2b5d9b">PCA10059</text>
+  <text x="570" y="600" text-anchor="middle" font-size="11" fill="#999">P0.29, P0.31 -- только для медленных сигналов</text>
+  <text x="570" y="614" text-anchor="middle" font-size="11" fill="#555">подтяжки вверх внутренние</text>
+  <text x="570" y="627" text-anchor="middle" font-size="11" fill="#555">на P0.13, P0.15, P0.17, P1.10</text>
+  <text x="570" y="642" text-anchor="middle" font-size="11" fill="#555">VDD OUT: 3.0-3.3 В, измерить первым</text>
 
-  <!-- Dongle pins, left side (Task 5) -->
+  <!-- Dongle pins, left side: optical encoder (connected) -->
   <g font-size="13" fill="#222">
-    <circle cx="370" cy="140" r="5" fill="#2b5d9b"/><text x="382" y="145">VBUS (5 В)</text>
-    <circle cx="370" cy="190" r="5" fill="#2b5d9b"/><text x="382" y="195">GND</text>
-    <circle cx="370" cy="270" r="5" fill="#2b5d9b"/><text x="382" y="275">P0.13  QDEC</text>
-    <circle cx="370" cy="330" r="5" fill="#2b5d9b"/><text x="382" y="335">P0.15  QDEC</text>
-    <circle cx="370" cy="390" r="5" fill="#2b5d9b"/><text x="382" y="395">P0.17  счётчик A</text>
+    <circle cx="420" cy="220" r="5" fill="#2b5d9b"/><text x="432" y="225">VBUS (5 В)</text>
+    <circle cx="420" cy="270" r="5" fill="#2b5d9b"/><text x="432" y="275">GND</text>
+    <circle cx="420" cy="350" r="5" fill="#2b5d9b"/><text x="432" y="355">P0.13  QDEC</text>
+    <circle cx="420" cy="410" r="5" fill="#2b5d9b"/><text x="432" y="415">P0.15  QDEC</text>
+    <circle cx="420" cy="470" r="5" fill="#2b5d9b"/><text x="432" y="475">P0.17  счётчик A</text>
   </g>
 
-  <!-- Dongle pins, right side (Task 7) -->
+  <!-- Dongle pins, right side (planned) -->
   <g font-size="13" fill="#222" text-anchor="end">
-    <circle cx="670" cy="140" r="5" fill="#2b5d9b"/><text x="658" y="145">GND</text>
-    <circle cx="670" cy="185" r="5" fill="#2b5d9b"/><text x="658" y="190">zoom A  P0.20</text>
-    <circle cx="670" cy="215" r="5" fill="#2b5d9b"/><text x="658" y="220">zoom B  P0.22</text>
-    <circle cx="670" cy="245" r="5" fill="#2b5d9b"/><text x="658" y="250">кнопка zoom  P0.24</text>
-    <circle cx="670" cy="320" r="5" fill="#2b5d9b"/><text x="658" y="325">шумодав A  P1.00</text>
-    <circle cx="670" cy="350" r="5" fill="#2b5d9b"/><text x="658" y="355">шумодав B  P0.31</text>
-    <circle cx="670" cy="380" r="5" fill="#2b5d9b"/><text x="658" y="385">кнопка шумодава  P0.29</text>
+    <circle cx="720" cy="215" r="5" fill="#2b5d9b"/><text x="708" y="220">VDD OUT</text>
+    <circle cx="720" cy="245" r="5" fill="#2b5d9b"/><text x="708" y="250">GND</text>
+    <circle cx="720" cy="290" r="5" fill="#2b5d9b"/><text x="708" y="295">SDA  P0.20</text>
+    <circle cx="720" cy="320" r="5" fill="#2b5d9b"/><text x="708" y="325">SCL  P0.22</text>
+    <circle cx="720" cy="337" r="5" fill="#2b5d9b"/><text x="708" y="342">INT  P1.10</text>
+    <circle cx="720" cy="430" r="5" fill="#2b5d9b"/><text x="708" y="435">/CS  P1.15</text>
+    <circle cx="720" cy="455" r="5" fill="#2b5d9b"/><text x="708" y="460">RES  P1.13</text>
+    <circle cx="720" cy="480" r="5" fill="#2b5d9b"/><text x="708" y="485">RS  P0.02</text>
+    <circle cx="720" cy="505" r="5" fill="#2b5d9b"/><text x="708" y="510">SCK  P1.00</text>
+    <circle cx="720" cy="530" r="5" fill="#2b5d9b"/><text x="708" y="535">SI  P0.24</text>
   </g>
-
-  <!-- Optical encoder -->
-  <rect x="30" y="110" width="170" height="310" rx="10" fill="#f4f4f4" stroke="#444" stroke-width="2"/>
-  <text x="115" y="250" text-anchor="middle" font-weight="bold" fill="#222">Оптический</text>
-  <text x="115" y="268" text-anchor="middle" font-weight="bold" fill="#222">энкодер</text>
-  <text x="115" y="290" text-anchor="middle" font-size="11" fill="#555">LPD3806-400BM-G5-24C</text>
-  <text x="115" y="305" text-anchor="middle" font-size="11" fill="#555">400 имп/об, открытый</text>
-  <text x="115" y="320" text-anchor="middle" font-size="11" fill="#555">коллектор, 5-24 В</text>
-
-  <!-- red: power -->
-  <line x1="200" y1="140" x2="370" y2="140" stroke="#d62728" stroke-width="4"/>
-  <text x="208" y="133" font-size="12" fill="#d62728">красный, питание</text>
-  <!-- black: ground -->
-  <line x1="200" y1="190" x2="370" y2="190" stroke="#222" stroke-width="4"/>
-  <text x="208" y="183" font-size="12" fill="#222">чёрный, земля</text>
-  <!-- shield -> ground -->
-  <polyline points="200,220 330,220 330,190" fill="none" stroke="#888" stroke-width="3" stroke-dasharray="2 3"/>
-  <circle cx="330" cy="190" r="4" fill="#222"/>
-  <text x="208" y="236" font-size="12" fill="#777">оплётка (экран)</text>
-  <!-- green: channel A, also jumpered to the counter pin -->
-  <line x1="200" y1="270" x2="370" y2="270" stroke="#2ca02c" stroke-width="4"/>
-  <text x="208" y="263" font-size="12" fill="#2ca02c">зелёный, канал A</text>
-  <polyline points="350,270 350,390 370,390" fill="none" stroke="#2ca02c" stroke-width="4"/>
-  <circle cx="350" cy="270" r="5" fill="#2ca02c"/>
-  <text x="344" y="365" font-size="12" fill="#2ca02c" text-anchor="end">перемычка</text>
-  <!-- white: channel B (drawn outlined) -->
-  <line x1="200" y1="330" x2="370" y2="330" stroke="#555" stroke-width="6"/>
-  <line x1="200" y1="330" x2="370" y2="330" stroke="#ffffff" stroke-width="3"/>
-  <text x="208" y="323" font-size="12" fill="#555">белый, канал B</text>
-
-  <!-- Task 7: EC11 encoders (planned) -->
-  <g stroke-dasharray="6 4">
-    <rect x="790" y="165" width="180" height="125" rx="10" fill="#fbfbfb" stroke="#999" stroke-width="2"/>
-    <rect x="790" y="300" width="180" height="125" rx="10" fill="#fbfbfb" stroke="#999" stroke-width="2"/>
+  <g font-size="12" fill="#999" text-anchor="end">
+    <circle cx="720" cy="560" r="4" fill="#fff" stroke="#999"/><text x="708" y="564">свободен  P0.29</text>
+    <circle cx="720" cy="580" r="4" fill="#fff" stroke="#999"/><text x="708" y="584">свободен  P0.31</text>
   </g>
-  <text x="890" y="160" text-anchor="middle" font-weight="bold" fill="#777">EC11 zoom</text>
-  <text x="890" y="445" text-anchor="middle" font-weight="bold" fill="#777">EC11 шумодав</text>
   <g font-size="12" fill="#777">
-    <text x="800" y="190">A</text><text x="800" y="220">B</text>
-    <text x="800" y="250">кнопка</text><text x="800" y="280">C и 2-й вывод кнопки</text>
-    <text x="800" y="325">A</text><text x="800" y="355">B</text>
-    <text x="800" y="385">кнопка</text><text x="800" y="415">C и 2-й вывод кнопки</text>
+    <text x="732" y="211">-&gt; U1, U2, экран</text>
+    <text x="732" y="241">-&gt; общая земля</text>
   </g>
+
+  <!-- Optical encoder (connected) -->
+  <rect x="60" y="190" width="190" height="310" rx="10" fill="#f4f4f4" stroke="#444" stroke-width="2"/>
+  <text x="155" y="330" text-anchor="middle" font-weight="bold" fill="#222">Оптический</text>
+  <text x="155" y="348" text-anchor="middle" font-weight="bold" fill="#222">энкодер (VFO)</text>
+  <text x="155" y="370" text-anchor="middle" font-size="11" fill="#555">LPD3806-400BM-G5-24C</text>
+  <text x="155" y="385" text-anchor="middle" font-size="11" fill="#555">400 имп/об, открытый</text>
+  <text x="155" y="400" text-anchor="middle" font-size="11" fill="#555">коллектор, 5-24 В</text>
+  <text x="155" y="420" text-anchor="middle" font-size="11" fill="#555">кабель укоротить до 15 см</text>
+  <line x1="250" y1="220" x2="420" y2="220" stroke="#d62728" stroke-width="4"/>
+  <text x="258" y="213" font-size="12" fill="#d62728">красный, питание</text>
+  <line x1="250" y1="270" x2="420" y2="270" stroke="#222" stroke-width="4"/>
+  <text x="258" y="263" font-size="12" fill="#222">чёрный, земля</text>
+  <polyline points="250,300 380,300 380,270" fill="none" stroke="#888" stroke-width="3" stroke-dasharray="2 3"/>
+  <circle cx="380" cy="270" r="4" fill="#222"/>
+  <text x="258" y="316" font-size="12" fill="#777">оплётка (экран)</text>
+  <line x1="250" y1="350" x2="420" y2="350" stroke="#2ca02c" stroke-width="4"/>
+  <text x="258" y="343" font-size="12" fill="#2ca02c">зелёный, канал A</text>
+  <polyline points="400,350 400,470 420,470" fill="none" stroke="#2ca02c" stroke-width="4"/>
+  <circle cx="400" cy="350" r="5" fill="#2ca02c"/>
+  <text x="394" y="445" font-size="12" fill="#2ca02c" text-anchor="end">перемычка</text>
+  <line x1="250" y1="410" x2="420" y2="410" stroke="#555" stroke-width="6"/>
+  <line x1="250" y1="410" x2="420" y2="410" stroke="#ffffff" stroke-width="3"/>
+  <text x="258" y="403" font-size="12" fill="#555">белый, канал B</text>
+
+  <!-- I2C bus to U1 and U2 (planned) -->
   <g stroke="#999" stroke-width="3" stroke-dasharray="6 4" fill="none">
-    <line x1="670" y1="185" x2="790" y2="185"/>
-    <line x1="670" y1="215" x2="790" y2="215"/>
-    <line x1="670" y1="245" x2="790" y2="245"/>
-    <line x1="670" y1="320" x2="790" y2="320"/>
-    <line x1="670" y1="350" x2="790" y2="350"/>
-    <line x1="670" y1="380" x2="790" y2="380"/>
-    <!-- common ground bus -->
-    <polyline points="670,140 730,140 730,410"/>
-    <line x1="730" y1="275" x2="790" y2="275"/>
-    <line x1="730" y1="410" x2="790" y2="410"/>
+    <polyline points="720,290 850,290"/>
+    <polyline points="850,170 850,350"/>
+    <line x1="850" y1="170" x2="900" y2="170"/><line x1="850" y1="350" x2="900" y2="350"/>
+    <polyline points="720,320 865,320"/>
+    <polyline points="865,195 865,375"/>
+    <line x1="865" y1="195" x2="900" y2="195"/><line x1="865" y1="375" x2="900" y2="375"/>
+    <polyline points="720,337 880,337"/>
+    <polyline points="880,220 880,400"/>
+    <line x1="880" y1="220" x2="900" y2="220"/><line x1="880" y1="400" x2="900" y2="400"/>
   </g>
-  <circle cx="730" cy="275" r="4" fill="#999"/>
-  <text x="736" y="133" font-size="12" fill="#777">общая земля</text>
+  <g fill="#999">
+    <circle cx="850" cy="290" r="4"/><circle cx="865" cy="320" r="4"/><circle cx="880" cy="337" r="4"/>
+  </g>
+
+  <!-- U1: encoders -->
+  <rect x="900" y="145" width="470" height="150" rx="8" fill="#fbfbfb" stroke="#999" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="1135" y="139" text-anchor="middle" font-weight="bold" fill="#777">U1  PCF8575, адрес 0x20 (A0-A2 на GND)</text>
+  <g font-size="12" fill="#777">
+    <text x="908" y="174">SDA</text><text x="908" y="199">SCL</text><text x="908" y="224">INT</text>
+    <text x="908" y="249">VDD -- VDD OUT</text><text x="908" y="274">GND</text>
+    <text x="1030" y="174">P00 P01 P02 -- E1 Громкость: A, B, кнопка</text>
+    <text x="1030" y="196">P03 P04 P05 -- E2 Zoom: A, B, кнопка</text>
+    <text x="1030" y="218">P06 P07 P10 -- E3 NR: A, B, кнопка</text>
+    <text x="1030" y="240">P11 P12 P13 -- E4 Фильтр: A, B, кнопка</text>
+    <text x="1030" y="262">P14-P17 -- свободны</text>
+    <text x="1030" y="284">C и второй вывод кнопки EC11 -- на GND</text>
+  </g>
+
+  <!-- U2: buttons -->
+  <rect x="900" y="325" width="470" height="150" rx="8" fill="#fbfbfb" stroke="#999" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="1135" y="319" text-anchor="middle" font-weight="bold" fill="#777">U2  PCF8575, адрес 0x21 (A0 на VDD)</text>
+  <g font-size="12" fill="#777">
+    <text x="908" y="354">SDA</text><text x="908" y="379">SCL</text><text x="908" y="404">INT</text>
+    <text x="908" y="429">VDD -- VDD OUT</text><text x="908" y="454">GND</text>
+    <text x="1030" y="354">P00 SHIFT   P01 STEP   P02 LOCK</text>
+    <text x="1030" y="376">P03 NB   P04 AGC   P05 A/B</text>
+    <text x="1030" y="398">P06 MODE-   P07 MODE+</text>
+    <text x="1030" y="420">P10 BAND-   P11 BAND+</text>
+    <text x="1030" y="442">P12-P17 -- свободны</text>
+    <text x="1030" y="464">второй вывод каждой кнопки -- на GND</text>
+  </g>
+
+  <!-- LCD (planned) -->
+  <g stroke="#999" stroke-width="3" stroke-dasharray="6 4" fill="none">
+    <polyline points="720,430 885,430 885,550 900,550"/>
+    <polyline points="720,455 874,455 874,575 900,575"/>
+    <polyline points="720,480 863,480 863,600 900,600"/>
+    <polyline points="720,505 852,505 852,625 900,625"/>
+    <polyline points="720,530 841,530 841,650 900,650"/>
+  </g>
+  <rect x="900" y="525" width="470" height="245" rx="8" fill="#fbfbfb" stroke="#999" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="1135" y="519" text-anchor="middle" font-weight="bold" fill="#777">Экран GMG12864-06D (ST7565R, SPI)</text>
+  <g font-size="12" fill="#777">
+    <text x="908" y="554">1 /CS</text><text x="908" y="579">2 RES</text><text x="908" y="604">3 RS</text>
+    <text x="908" y="629">4 SCK</text><text x="908" y="654">5 SI</text>
+    <text x="908" y="679">6 VDD -- VDD OUT</text><text x="908" y="704">7 GND</text>
+    <text x="908" y="729">8 LEDA -- VBUS через резистор 100-220 Ом</text>
+    <text x="908" y="754">9 LEDK -- GND</text>
+    <text x="1170" y="554">10-13 IC_SCK, IC_CS,</text>
+    <text x="1170" y="572">IC_SDO, IC_SDI -- микросхема</text>
+    <text x="1170" y="590">шрифта, не подключать</text>
+  </g>
 
   <!-- Legend and notes -->
-  <line x1="40" y1="505" x2="90" y2="505" stroke="#222" stroke-width="4"/>
-  <text x="100" y="510" font-size="13" fill="#222">подключено (Task 5)</text>
-  <line x1="300" y1="505" x2="350" y2="505" stroke="#999" stroke-width="3" stroke-dasharray="6 4"/>
-  <text x="360" y="510" font-size="13" fill="#222">планируется (Task 7)</text>
-  <circle cx="560" cy="505" r="4" fill="#222"/>
-  <text x="572" y="510" font-size="13" fill="#222">соединение проводов</text>
+  <line x1="40" y1="815" x2="90" y2="815" stroke="#222" stroke-width="4"/>
+  <text x="100" y="820" font-size="13" fill="#222">подключено</text>
+  <line x1="230" y1="815" x2="280" y2="815" stroke="#999" stroke-width="3" stroke-dasharray="6 4"/>
+  <text x="290" y="820" font-size="13" fill="#222">планируется (спек железа 2026-12-11)</text>
+  <circle cx="610" cy="815" r="4" fill="#222"/>
+  <text x="622" y="820" font-size="13" fill="#222">соединение проводов (пересечение без точки -- не соединены)</text>
   <g font-size="12" fill="#555">
-    <text x="40" y="540">Схема логическая: где площадки на плате, сверять с шелкографией донгла. Цвета проводов энкодера сверять с наклейкой на корпусе.</text>
-    <text x="40" y="558">Если по часовой приходит 63 вместо 65 -- поменять местами A и B. Подробности по энкодеру: lpd3806-400bm-g5-24c.md.</text>
-    <text x="40" y="576">Резисторов и диодов нет: выходы энкодеров только тянут линию к земле, подтяжка внутри nRF52840.</text>
+    <text x="40" y="850">Схема логическая: где площадки на плате, сверять с шелкографией донгла. Цвета проводов энкодера сверять с наклейкой на корпусе.</text>
+    <text x="40" y="868">PCF8575: перемычка VCC-VDD на обороте запаяна, питание от VDD OUT донгла; на VCC модуля 5 В не подавать. Подтяжки шины уже на модулях.</text>
+    <text x="40" y="886">Энкодеры и кнопки только тянут линию к земле: подтяжки внутри PCF8575 и nRF52840, резисторов нет (кроме резистора подсветки экрана).</text>
+    <text x="40" y="904">Подробности по деталям: docs/hardware/README.md. Пины и адреса -- из спека docs/superpowers/specs/2026-12-11-bifrost-hardware-prototype-design.md.</text>
   </g>
 </svg>

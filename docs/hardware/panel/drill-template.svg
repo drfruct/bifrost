@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="240mm" height="140mm" viewBox="0 0 240 140">
+<title>Bifrost: шаблон сверления панели 1:1</title>
+<style>text{font-family:Helvetica,Arial,sans-serif;fill:#000} .thin{stroke:#000;stroke-width:0.15;fill:none}</style>
+<rect x="0" y="0" width="240" height="140" class="thin"/>
+<g class="hole" id="hole-E1"><circle cx="115" cy="30" r="3.6" class="thin"/><path d="M111 30H119M115 26V34" class="thin"/><text x="119.4" y="25.9" font-size="2.2">E1 7.2</text></g>
+<g class="hole" id="hole-E2"><circle cx="150" cy="30" r="3.6" class="thin"/><path d="M146 30H154M150 26V34" class="thin"/><text x="154.4" y="25.9" font-size="2.2">E2 7.2</text></g>
+<g class="hole" id="hole-E3"><circle cx="185" cy="30" r="3.6" class="thin"/><path d="M181 30H189M185 26V34" class="thin"/><text x="189.4" y="25.9" font-size="2.2">E3 7.2</text></g>
+<g class="hole" id="hole-E4"><circle cx="220" cy="30" r="3.6" class="thin"/><path d="M216 30H224M220 26V34" class="thin"/><text x="224.4" y="25.9" font-size="2.2">E4 7.2</text></g>
+<g class="hole" id="hole-VFO"><circle cx="150" cy="95" r="10.1" class="thin"/><path d="M146 95H154M150 91V99" class="thin"/><text x="160.9" y="84.4" font-size="2.2">VFO 20.2</text></g>
+<g class="hole" id="hole-VFOB1"><circle cx="150" cy="80" r="1.6" class="thin"/><path d="M146.9 80H153.1M150 76.9V83.1" class="thin"/><text x="152.4" y="77.9" font-size="2.2">VFOB1 3.2</text></g>
+<g class="hole" id="hole-VFOB2"><circle cx="137.01" cy="102.5" r="1.6" class="thin"/><path d="M133.91 102.5H140.11M137.01 99.4V105.6" class="thin"/><text x="134.61" y="100.4" font-size="2.2" text-anchor="end">VFOB2 3.2</text></g>
+<g class="hole" id="hole-VFOB3"><circle cx="162.99" cy="102.5" r="1.6" class="thin"/><path d="M159.89 102.5H166.09M162.99 99.4V105.6" class="thin"/><text x="165.39" y="100.4" font-size="2.2">VFOB3 3.2</text></g>
+<g class="hole" id="hole-NB"><circle cx="22" cy="103" r="6.25" class="thin"/><path d="M18 103H26M22 99V107" class="thin"/><text x="22" y="112.25" font-size="2.2" text-anchor="middle">NB 12.5</text></g>
+<g class="hole" id="hole-AGC"><circle cx="44.86" cy="103" r="6.25" class="thin"/><path d="M40.86 103H48.86M44.86 99V107" class="thin"/><text x="44.86" y="112.25" font-size="2.2" text-anchor="middle">AGC 12.5</text></g>
+<g class="hole" id="hole-A/B"><circle cx="67.72" cy="103" r="6.25" class="thin"/><path d="M63.72 103H71.72M67.72 99V107" class="thin"/><text x="67.72" y="112.25" font-size="2.2" text-anchor="middle">A/B 12.5</text></g>
+<g class="hole" id="hole-SHIFT"><circle cx="22" cy="80.14" r="6.25" class="thin"/><path d="M18 80.14H26M22 76.14V84.14" class="thin"/><text x="22" y="89.39" font-size="2.2" text-anchor="middle">SHIFT 12.5</text></g>
+<g class="hole" id="hole-STEP"><circle cx="44.86" cy="80.14" r="6.25" class="thin"/><path d="M40.86 80.14H48.86M44.86 76.14V84.14" class="thin"/><text x="44.86" y="89.39" font-size="2.2" text-anchor="middle">STEP 12.5</text></g>
+<g class="hole" id="hole-LOCK"><circle cx="67.72" cy="80.14" r="6.25" class="thin"/><path d="M63.72 80.14H71.72M67.72 76.14V84.14" class="thin"/><text x="67.72" y="89.39" font-size="2.2" text-anchor="middle">LOCK 12.5</text></g>
+<g class="hole" id="hole-BAND-"><circle cx="197" cy="103" r="6.25" class="thin"/><path d="M193 103H201M197 99V107" class="thin"/><text x="197" y="112.25" font-size="2.2" text-anchor="middle">BAND- 12.5</text></g>
+<g class="hole" id="hole-BAND+"><circle cx="219.86" cy="103" r="6.25" class="thin"/><path d="M215.86 103H223.86M219.86 99V107" class="thin"/><text x="219.86" y="112.25" font-size="2.2" text-anchor="middle">BAND+ 12.5</text></g>
+<g class="hole" id="hole-MODE-"><circle cx="197" cy="80.14" r="6.25" class="thin"/><path d="M193 80.14H201M197 76.14V84.14" class="thin"/><text x="197" y="89.39" font-size="2.2" text-anchor="middle">MODE- 12.5</text></g>
+<g class="hole" id="hole-MODE+"><circle cx="219.86" cy="80.14" r="6.25" class="thin"/><path d="M215.86 80.14H223.86M219.86 76.14V84.14" class="thin"/><text x="219.86" y="89.39" font-size="2.2" text-anchor="middle">MODE+ 12.5</text></g>
+<g class="hole" id="hole-LCD1"><circle cx="17.85" cy="58.25" r="1.1" class="thin"/><path d="M15.25 58.25H20.45M17.85 55.65V60.85" class="thin"/><text x="19.75" y="56.65" font-size="2.2">LCD1 2.2</text></g>
+<g class="hole" id="hole-LCD2"><circle cx="76.15" cy="58.25" r="1.1" class="thin"/><path d="M73.55 58.25H78.75M76.15 55.65V60.85" class="thin"/><text x="78.05" y="56.65" font-size="2.2">LCD2 2.2</text></g>
+<g class="hole" id="hole-LCD3"><circle cx="76.15" cy="15.75" r="1.1" class="thin"/><path d="M73.55 15.75H78.75M76.15 13.15V18.35" class="thin"/><text x="78.05" y="14.15" font-size="2.2">LCD3 2.2</text></g>
+<g class="hole" id="hole-LCD4"><circle cx="17.85" cy="15.75" r="1.1" class="thin"/><path d="M15.25 15.75H20.45M17.85 13.15V18.35" class="thin"/><text x="19.75" y="14.15" font-size="2.2">LCD4 2.2</text></g>
+<g class="hole" id="hole-P1"><circle cx="10" cy="130" r="1.6" class="thin"/><path d="M6.9 130H13.1M10 126.9V133.1" class="thin"/><text x="12.4" y="127.9" font-size="2.2">P1 3.2</text></g>
+<g class="hole" id="hole-P2"><circle cx="230" cy="130" r="1.6" class="thin"/><path d="M226.9 130H233.1M230 126.9V133.1" class="thin"/><text x="227.6" y="127.9" font-size="2.2" text-anchor="end">P2 3.2</text></g>
+<g class="hole" id="hole-P3"><circle cx="230" cy="10" r="1.6" class="thin"/><path d="M226.9 10H233.1M230 6.9V13.1" class="thin"/><text x="227.6" y="7.9" font-size="2.2" text-anchor="end">P3 3.2</text></g>
+<g class="hole" id="hole-P4"><circle cx="10" cy="10" r="1.6" class="thin"/><path d="M6.9 10H13.1M10 6.9V13.1" class="thin"/><text x="12.4" y="7.9" font-size="2.2">P4 3.2</text></g>
+<g class="hole" id="hole-BL1"><circle cx="12.36" cy="114.07" r="1.6" class="thin"/><path d="M9.26 114.07H15.46M12.36 110.97V117.17" class="thin"/><text x="14.76" y="118.27" font-size="2.2">BL1 3.2</text></g>
+<g class="hole" id="hole-BL2"><circle cx="77.36" cy="114.07" r="1.6" class="thin"/><path d="M74.26 114.07H80.46M77.36 110.97V117.17" class="thin"/><text x="79.76" y="118.27" font-size="2.2">BL2 3.2</text></g>
+<g class="hole" id="hole-BL3"><circle cx="77.36" cy="69.07" r="1.6" class="thin"/><path d="M74.26 69.07H80.46M77.36 65.97V72.17" class="thin"/><text x="79.76" y="66.97" font-size="2.2">BL3 3.2</text></g>
+<g class="hole" id="hole-BL4"><circle cx="12.36" cy="69.07" r="1.6" class="thin"/><path d="M9.26 69.07H15.46M12.36 65.97V72.17" class="thin"/><text x="14.76" y="66.97" font-size="2.2">BL4 3.2</text></g>
+<g class="hole" id="hole-BR1"><circle cx="190.93" cy="119.07" r="1.6" class="thin"/><path d="M187.83 119.07H194.03M190.93 115.97V122.17" class="thin"/><text x="193.33" y="123.27" font-size="2.2">BR1 3.2</text></g>
+<g class="hole" id="hole-BR2"><circle cx="225.93" cy="119.07" r="1.6" class="thin"/><path d="M222.83 119.07H229.03M225.93 115.97V122.17" class="thin"/><text x="228.33" y="123.27" font-size="2.2">BR2 3.2</text></g>
+<g class="hole" id="hole-BR3"><circle cx="225.93" cy="64.07" r="1.6" class="thin"/><path d="M222.83 64.07H229.03M225.93 60.97V67.17" class="thin"/><text x="228.33" y="61.97" font-size="2.2">BR3 3.2</text></g>
+<g class="hole" id="hole-BR4"><circle cx="190.93" cy="64.07" r="1.6" class="thin"/><path d="M187.83 64.07H194.03M190.93 60.97V67.17" class="thin"/><text x="193.33" y="61.97" font-size="2.2">BR4 3.2</text></g>
+<g id="scale-100mm"><path d="M20 138H120M20 136.5V139.5M120 136.5V139.5" style="stroke:#000;stroke-width:0.3;fill:none"/><text x="20" y="135.8" font-size="2.6">100 мм -- печатать 100%, проверить линейкой</text></g>
+<text x="125" y="138.5" font-size="2.2">Bifrost, панель 240 x 140, вид сверху. Размеры отверстий в мм.</text>
+</svg>
