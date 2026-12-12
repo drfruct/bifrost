@@ -101,8 +101,8 @@ make log
   [docs/hardware/panel/](docs/hardware/panel/README.md).
 - Все размеры и координаты -- одна таблица [cad/params.csv](cad/params.csv); шаблон и
   3D-модели строятся из неё.
-- 3D-модели листового и печатного корпуса (SolidCraft) -- в `cad/`, файлы для печати --
-  в `cad/export/`, итоги проверок, раскрой и картинки -- в
+- 3D-модели листового и печатного корпуса (SolidCraft) -- в `cad/`, STEP сборок -- в `cad/export/`,
+  детали для печати (крышка и дно отдельно) -- в [cad/print/](cad/print/README.md), итоги проверок, раскрой и картинки -- в
   [docs/hardware/case/](docs/hardware/case/README.md).
 
 ## Подключение
