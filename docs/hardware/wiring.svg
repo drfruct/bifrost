@@ -26,7 +26,7 @@
   <text x="570" y="600" text-anchor="middle" font-size="11" fill="#999">P0.29, P0.31 -- только для медленных сигналов</text>
   <text x="570" y="614" text-anchor="middle" font-size="11" fill="#555">подтяжки вверх внутренние</text>
   <text x="570" y="627" text-anchor="middle" font-size="11" fill="#555">на P0.13, P0.15, P0.17, P1.10</text>
-  <text x="570" y="642" text-anchor="middle" font-size="11" fill="#555">VDD OUT: 3.0-3.3 В, измерить первым</text>
+  <text x="570" y="642" text-anchor="middle" font-size="11" fill="#555">VDD OUT: 3.3 В (замер 2026-12-16)</text>
 
   <!-- Dongle pins, left side: optical encoder (connected) -->
   <g font-size="13" fill="#222">
