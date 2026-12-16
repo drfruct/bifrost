@@ -74,7 +74,7 @@ make log
 | Модули PCF8575 | 2 | [pcf8575](docs/hardware/pcf8575/README.md) |
 | Кнопки 12 x 12 мм с круглым колпачком | 20 | [b3f](docs/hardware/b3f/README.md) |
 | Набор паяных макетных плат 2x8, 3x7, 4x6, 5x7, 6x8 см | 1 | -- |
-| Гнездо Type-C на панель, платка JRC-B006 | 1-2 | [type-c-jrc-b006](docs/hardware/type-c-jrc-b006/README.md) |
+| Гнездо Type-C на панель, платка JRC-B008 | 1-2 | [type-c-jrc-b008](docs/hardware/type-c-jrc-b008/README.md) |
 | Стойки M3, провода, гребёнки 2.54 мм, мультиметр | есть | -- |
 
 Докупить:
