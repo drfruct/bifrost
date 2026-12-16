@@ -3,3 +3,13 @@
 *.hex
 *.zip
 /tools/*/target
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+*.egg-info/
