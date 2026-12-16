@@ -85,6 +85,25 @@ class PanelTest(unittest.TestCase):
         gap = (P["lcd_hole_dy"] - P["lcd_glass_d"]) / 2 - P["pr_lcd_boss_d"] / 2
         self.assertGreaterEqual(gap, 0.3)
 
+    def test_lcd_window_is_display_glass(self):
+        """Ver 2.2 glass measured on the part: 62 x 32 above the dark COG ledge; the 58 x 28
+        V.A on the drawing belongs to another glass."""
+        import re
+        m = re.search(r'<rect x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)"'
+                      r' class="thin" id="lcd-window"/>', labels_svg(P))
+        x, y, w, h = map(float, m.groups())
+        self.assertEqual((w, h), (62, 32))
+        self.assertAlmostEqual(x + w / 2, 47)
+        self.assertAlmostEqual(P["panel_d"] - (y + h / 2), 103 + 2.9)
+
+    def test_lcd_window_clears_bosses(self):
+        """The window must not cut into the LCD screw bosses under the panel."""
+        win_top = P["lcd_win_dy"] + P["lcd_win_d"] / 2
+        win_bottom = P["lcd_win_dy"] - P["lcd_win_d"] / 2
+        boss_r = P["pr_lcd_boss_d"] / 2
+        self.assertGreaterEqual(P["lcd_hole_dy"] / 2 - boss_r - win_top, 0.3)
+        self.assertGreaterEqual(win_bottom - (-P["lcd_hole_dy"] / 2 + boss_r), 0.3)
+
     def test_dfu_hole_follows_dongle_height(self):
         import csv
         with open(os.path.join(ROOT, "cad", "params.csv"), newline="", encoding="utf-8") as f:

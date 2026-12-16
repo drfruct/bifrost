@@ -64,9 +64,12 @@ lcd_hole_dy,42.5,mm,
 lcd_hole,2.2,mm,
 lcd_va_w,58,mm,
 lcd_va_d,28,mm,
-lcd_va_dy,3,mm,"visible area centre above board centre"
+lcd_va_dy,3,mm,"visible area centre above board centre (datasheet V.A; another glass, see lcd_win_*)"
+lcd_win_w,62,mm,"panel window = Ver 2.2 display glass, measured"
+lcd_win_d,32,mm,"display glass above the dark COG ledge, measured"
+lcd_win_dy,2.9,mm,"window centre above board centre: glass 9.8-41.8 from board bottom"
 lcd_glass_h,5.2,mm,
-lcd_glass_w,58.3,mm,"LCD glass outline, centred on the board"
+lcd_glass_w,62,mm,"LCD glass outline with the COG ledge, centred on the board; Ver 2.2 measured"
 lcd_glass_d,37.8,mm,
 main_x,130,mm,"main board centre"
 main_y,103,mm,

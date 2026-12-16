@@ -267,8 +267,8 @@ def labels_svg(p: dict) -> str:
             else:
                 ly = y + p["btn_cap_d"] / 2 + 3.5
             s.append(f'<text x="{_f(x)}" y="{_f(ly)}" font-size="3" text-anchor="middle">{label}</text>')
-    va_w, va_d = p["lcd_va_w"], p["lcd_va_d"]
-    cx, cy = p["lcd_x"], D - (p["lcd_y"] + p["lcd_va_dy"])
+    va_w, va_d = p["lcd_win_w"], p["lcd_win_d"]
+    cx, cy = p["lcd_x"], D - (p["lcd_y"] + p["lcd_win_dy"])
     s.append(f'<rect x="{_f(cx - va_w / 2)}" y="{_f(cy - va_d / 2)}" width="{_f(va_w)}"'
              f' height="{_f(va_d)}" class="thin" id="lcd-window"/>')
     s.append("</svg>")
