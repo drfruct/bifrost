@@ -17,7 +17,7 @@ P = load_params(os.path.join(ROOT, "cad", "params.csv"))
 class PanelTest(unittest.TestCase):
     def test_derived_params(self):
         self.assertAlmostEqual(P["h_inner"], 36.2)
-        self.assertAlmostEqual(P["btn_board_gap"], 7.25)
+        self.assertAlmostEqual(P["btn_board_gap"], 8.5)
 
     def test_hole_count_and_kinds(self):
         kinds = Counter(h.kind for h in holes(P))
@@ -55,6 +55,12 @@ class PanelTest(unittest.TestCase):
     def test_ec11_nut_has_wrench_room(self):
         bad = dict(P, lcd_x=80)  # LCD board slides under E1
         self.assertTrue(any("E1" in v for v in check_layout(bad)))
+
+    def test_button_not_preloaded_by_panel(self):
+        # With 8 mm standoffs the cap skirt (top 8.05 mm above the board) presses into
+        # the panel underside; a tact switch travels only about 0.25 mm.
+        bad = dict(P, btn_board_gap=8.0)
+        self.assertTrue(any("юбка" in v for v in check_layout(bad)))
 
     def test_hole_follows_parameter(self):
         self.assertEqual({h.d for h in holes(dict(P, btn_hole=13.0)) if h.kind == "btn"}, {13.0})
@@ -108,7 +114,21 @@ class PanelTest(unittest.TestCase):
         import csv
         with open(os.path.join(ROOT, "cad", "params.csv"), newline="", encoding="utf-8") as f:
             exprs = {r["name"]: r["expression"] for r in csv.DictReader(f)}
-        self.assertIn("main_stack", exprs["dfu_z"])
+        # the DFU button sits on the dongle board edge: dongle in PBS sockets on PLS pins
+        for name in ("pbs_h", "pls_base", "dongle_t"):
+            self.assertIn(name, exprs["dfu_z"])
+        self.assertNotIn("main_stack", exprs["dfu_z"])
+
+    def test_button_boards_match_main_board(self):
+        """Owner, 2026-12-18: button perfboards come from the main board batch: 2.2 mm holes,
+        centre 2 mm from the edges, M2 only (M3 would leave 0.4 mm to the edge)."""
+        self.assertEqual(P["brd_hole"], P["main_hole"])
+        self.assertEqual(P["brd_hole_inset"], P["main_hole_inset"])
+
+    def test_main_stack_is_pcf_module(self):
+        """The tallest part under the EC11 encoders is a PCF8575 module in its sockets."""
+        self.assertAlmostEqual(P["main_stack"],
+                               P["pbs_h"] + P["pls_base"] + P["board_t"] + P["pcf_top"])
 
 
 def _segments(svg_path):

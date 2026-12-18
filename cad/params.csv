@@ -39,13 +39,16 @@ btn_pitch,22.86,mm,"9 x 2.54 perfboard grid"
 btn_left_x,22,mm,
 btn_right_x,197,mm,
 btn_y,37,mm,"lower row; upper row = btn_y + btn_pitch"
-btn_hole,12.5,mm,"provisional"
+btn_hole,12,mm,"btn_cap_d + 0.5"
 btn_body,12,mm,
 btn_body_h,3.3,mm,
-btn_cap_d,12,mm,"provisional"
-btn_skirt_d,13,mm,"provisional"
-btn_cap_top,12,mm,"provisional; cap top above the board"
-btn_protrude,1.75,mm,
+btn_cap_d,11.5,mm,"measured 2026-12-18"
+btn_skirt_d,12.85,mm,"measured 2026-12-18"
+btn_cap_top,12.4,mm,"cap top above the board, measured 2026-12-18"
+btn_protrude,0.9,mm,"btn_board_gap = 8 mm M2 standoff + 0.5 mm M3 washer as a spacer; skirt clears the panel"
+btn_cap_h,5.5,mm,"cap height, measured 2026-12-18"
+btn_skirt_h,1.15,mm,"skirt height, measured 2026-12-18"
+btn_travel,0.25,mm,"tact switch travel; skirt must clear the panel by more"
 btn_board_gap,btn_cap_top - panel_t - btn_protrude,mm,"panel underside to button board top"
 btn_pins,3.7,mm,
 board_t,1.6,mm,
@@ -53,8 +56,8 @@ brd_l_w,70,mm,"left button board along X"
 brd_l_d,50,mm,
 brd_r_w,40,mm,"right button board along X"
 brd_r_d,60,mm,
-brd_hole_inset,2.5,mm,"provisional; mounting hole centre from board edges"
-brd_hole,3.2,mm,
+brd_hole_inset,2,mm,"same batch as the main board (owner, 2026-12-18)"
+brd_hole,2.2,mm,"M2; same batch as the main board"
 lcd_x,47,mm,"LCD board centre"
 lcd_y,103,mm,
 lcd_pcb_w,61.8,mm,
@@ -101,8 +104,9 @@ dongle_pad0,5.715,mm,"pad 1 centre from the far (DFU) end"
 dongle_t,1,mm,"provisional"
 dongle_top,2.5,mm,"provisional; parts on the dongle above its board"
 m2_head_d,3.8,mm,"M2 screw head or standoff keep-out"
+m2_standoff_d,4.62,mm,"M2 brass hex standoff, 4 mm across flats, as its circumscribed cylinder"
 main_standoff,3,mm,"main board standoffs; 3 keeps 5.6 mm above the dongle stack for EC11 pin wiring"
-main_stack,16,mm,"provisional; main board top to dongle top in sockets"
+main_stack,pbs_h + pls_base + board_t + pcf_top,mm,"tallest part under the EC11s: PCF8575 module in sockets"
 usbc_flange_w,20,mm,
 usbc_flange_h,6,mm,
 usbc_cut_w,10,mm,"provisional"
@@ -110,8 +114,11 @@ usbc_cut_h,4.5,mm,"provisional"
 usbc_x,195,mm,"provisional; socket centre on the back wall, clear of the main board stack"
 usbc_depth,16,mm,"provisional; socket body depth behind the flange"
 usbc_flange_t,2,mm,"provisional"
+usbc_screw_dx,15.5,mm,"flange hole spacing, owner measured ~15.5 (2026-12-18); holes 2.2, no thread: M2 + nut"
+usbc_slot_w,2.4,mm,"M2 clearance"
+usbc_slot_l,3.4,mm,"slot along X absorbs +-0.5 mm of usbc_screw_dx; stays under the 20 mm flange"
 dfu_x,main_x - main_w / 2 + main_grid_x0 + 13 * main_pitch,mm,"dongle centre: main board column 14 (tools/mainboard)"
-dfu_z,-(panel_t + h_inner) + main_standoff + board_t + main_stack - 3,mm,"provisional; dongle DFU button on its board edge, 3 mm below the stack top"
+dfu_z,-(panel_t + h_inner) + main_standoff + board_t + pbs_h + pls_base + dongle_t + 1,mm,"dongle DFU button on its board edge, 1 mm above the dongle board"
 pillar_d,pillar_af * 1.155,mm,"hex standoff modelled as its circumscribed cylinder"
 tilt,0,deg,"printed case bottom tilt; 0 = flat box, the tilt comes from legs (owner, 2026-12-12)"
 pr_wall,2.4,mm,"printed case wall"
@@ -121,3 +128,5 @@ pr_fillet,3,mm,"printed case outer vertical edges"
 pr_lcd_boss_d,4,mm,"printed LCD screw boss; 0.35 mm from the LCD glass corner"
 pr_btn_boss_d,6,mm,"printed button board standoff"
 pr_main_boss_d,6,mm,"printed main board standoff"
+pr_m2_tap,1.7,mm,"hole for an M2 self-tapping screw in a printed boss"
+pr_hole_comp,0.3,mm,"printed through holes are this much larger: FDM undersizes holes"

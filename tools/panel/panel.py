@@ -187,6 +187,12 @@ def check_layout(p: dict) -> list:
             if gap < 2:
                 v.append(f"винт экрана {s.name} и стойка {q.name}: зазор {gap:.2f} мм, нужно 2")
 
+    skirt_top = p["btn_cap_top"] - p["btn_cap_h"] + p["btn_skirt_h"]
+    gap = p["btn_board_gap"] - skirt_top
+    if gap < p["btn_travel"] + 0.1:
+        v.append(f"кнопки: юбка колпачка в {gap:.2f} мм от низа панели, нужно не меньше"
+                 f" {p['btn_travel'] + 0.1:.2f} (иначе панель поджимает кнопку)")
+
     inner = (wall, wall, W - wall, D - wall)
     for name, cx, cy, w, d in _boards(p):
         r = _centered(cx, cy, w, d)
