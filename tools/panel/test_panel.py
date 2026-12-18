@@ -134,7 +134,8 @@ class PanelTest(unittest.TestCase):
 def _segments(svg_path):
     """Horizontal and vertical wire segments of the wiring diagram, one list per element."""
     import re
-    text = open(svg_path, encoding="utf-8").read()
+    with open(svg_path, encoding="utf-8") as f:
+        text = f.read()
     out = []
     for m in re.finditer(r'<line x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)"', text):
         x1, y1, x2, y2 = map(float, m.groups())
