@@ -4,23 +4,23 @@
 
   <text x="700" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#222">Bifrost: схема подключения</text>
 
-  <!-- USB chain: panel Type-C socket -> USB-A socket -> dongle plug (planned) -->
+  <!-- USB chain: panel Type-C socket -> main board F19-I19 / F18-I18 -> tail to the dongle back pads (planned) -->
   <g stroke-dasharray="6 4">
     <rect x="130" y="55" width="230" height="60" rx="8" fill="#fbfbfb" stroke="#999" stroke-width="2"/>
     <rect x="470" y="55" width="200" height="60" rx="8" fill="#fbfbfb" stroke="#999" stroke-width="2"/>
   </g>
   <text x="245" y="80" text-anchor="middle" font-weight="bold" fill="#777">Гнездо Type-C</text>
   <text x="245" y="98" text-anchor="middle" font-size="11" fill="#777">JRC-B008, задняя стенка</text>
-  <text x="570" y="80" text-anchor="middle" font-weight="bold" fill="#777">Гнездо USB-A</text>
-  <text x="570" y="98" text-anchor="middle" font-size="11" fill="#777">в него воткнут донгл</text>
+  <text x="570" y="80" text-anchor="middle" font-weight="bold" fill="#777">Оборот донгла</text>
+  <text x="570" y="98" text-anchor="middle" font-size="11" fill="#777">площадки VBUS, D+, D-, UGND</text>
   <line x1="360" y1="85" x2="470" y2="85" stroke="#999" stroke-width="3" stroke-dasharray="6 4"/>
   <text x="415" y="77" text-anchor="middle" font-size="11" fill="#777">V, D-, D+, G</text>
-  <text x="415" y="134" text-anchor="middle" font-size="11" fill="#777">4 провода до 15-20 см, D+ и D- свиты</text>
+  <text x="245" y="134" text-anchor="middle" font-size="11" fill="#777">через основную плату (F19 -> F18), D+ и D- свиты</text>
 
   <!-- Dongle -->
   <rect x="420" y="150" width="300" height="500" rx="10" fill="#e8f0fa" stroke="#2b5d9b" stroke-width="2"/>
   <rect x="540" y="115" width="60" height="35" rx="3" fill="#bbb" stroke="#666"/>
-  <text x="570" y="137" text-anchor="middle" font-size="11" fill="#333">USB</text>
+  <text x="570" y="137" text-anchor="middle" font-size="10" fill="#333">вилка -- нет</text>
   <text x="570" y="175" text-anchor="middle" font-weight="bold" fill="#2b5d9b">nRF52840 Dongle</text>
   <text x="570" y="193" text-anchor="middle" font-size="12" fill="#2b5d9b">PCA10059</text>
   <text x="570" y="600" text-anchor="middle" font-size="11" fill="#999">P0.29, P0.31 -- только для медленных сигналов</text>
@@ -159,6 +159,6 @@
     <text x="40" y="850">Схема логическая: где площадки на плате, сверять с шелкографией донгла. Цвета проводов энкодера сверять с наклейкой на корпусе.</text>
     <text x="40" y="868">PCF8575: перемычка VCC-VDD на обороте запаяна, питание от VDD OUT донгла; на VCC модуля 5 В не подавать. Подтяжки шины уже на модулях.</text>
     <text x="40" y="886">Энкодеры и кнопки только тянут линию к земле: подтяжки внутри PCF8575 и nRF52840, резисторов нет (кроме резистора подсветки экрана).</text>
-    <text x="40" y="904">Подробности по деталям: docs/hardware/README.md. Пины и адреса -- из спека docs/superpowers/specs/2026-12-11-bifrost-hardware-prototype-design.md.</text>
+    <text x="40" y="904">Подробности по деталям: docs/hardware/README.md, раскладка платы: docs/hardware/mainboard/. Пины и адреса -- из спека docs/superpowers/specs/2026-12-11-bifrost-hardware-prototype-design.md.</text>
   </g>
 </svg>

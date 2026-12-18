@@ -15,7 +15,7 @@ MIDIMON  = tools/midimon/Cargo.toml
 # make monitor ARGS='Bifrost 60'
 ARGS    ?=
 
-.PHONY: build flash log test monitor panel clean
+.PHONY: build flash log test monitor panel mainboard clean
 
 build:
 	cargo build --release -p bifrost-fw
@@ -27,6 +27,7 @@ test:
 	cargo test -p bifrost-core --target $(HOST)
 	cargo test --manifest-path $(MIDIMON) --target $(HOST)
 	python3 -m unittest discover -s tools/panel
+	python3 -m unittest discover -s tools/mainboard
 
 # Panel drilling template and label sheet from cad/params.csv (fails on layout violations)
 PANEL_OUT = docs/hardware/panel
@@ -35,6 +36,14 @@ panel:
 	rsvg-convert -f pdf $(PANEL_OUT)/drill-template.svg -o $(PANEL_OUT)/drill-template.pdf
 	rsvg-convert -f pdf $(PANEL_OUT)/labels.svg -o $(PANEL_OUT)/labels.pdf
 	@echo "Шаблоны готовы: $(PANEL_OUT)/drill-template.pdf и labels.pdf. Печатать в масштабе 100%."
+
+# Main board layout 1:1 (top and solder side) and the wire table from cad/params.csv
+MAINBOARD_OUT = docs/hardware/mainboard
+mainboard:
+	python3 tools/mainboard/mainboard.py cad/params.csv $(MAINBOARD_OUT)
+	rsvg-convert -f pdf $(MAINBOARD_OUT)/top.svg -o $(MAINBOARD_OUT)/top.pdf
+	rsvg-convert -f pdf $(MAINBOARD_OUT)/bottom.svg -o $(MAINBOARD_OUT)/bottom.pdf
+	@echo "Раскладка готова: $(MAINBOARD_OUT)/top.pdf, bottom.pdf и wires.md. Печатать в масштабе 100%."
 
 # MIDI input monitor (macOS / Linux / Windows), listens to "Bifrost" by default
 monitor:

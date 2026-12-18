@@ -28,5 +28,6 @@
 | [type-c-jrc-b008](type-c-jrc-b008/README.md) | гнездо USB Type-C на панель | разъём кабеля |
 | [mcp23017](mcp23017/README.md) | модуль расширителя портов I2C | не используется, рассматривался |
 
-Схема соединений: [wiring.svg](wiring.svg). Проект железа и корпуса:
+Схема соединений: [wiring.svg](wiring.svg). Раскладка основной платы, провода и порядок
+сборки: [mainboard](mainboard/README.md). Проект железа и корпуса:
 [2026-12-11-bifrost-hardware-prototype-design.md](../superpowers/specs/2026-12-11-bifrost-hardware-prototype-design.md).
