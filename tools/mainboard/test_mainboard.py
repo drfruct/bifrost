@@ -50,7 +50,7 @@ class ParamsTest(unittest.TestCase):
         for name, value in {"pbs_h": 8.5, "pls_base": 2.5, "dupont_h": 14, "pls_r_reach": 8.5,
                             "pcf_w": 21, "pcf_l": 32, "pcf_edge": 1.55, "pcf_end": 7.49,
                             "pcf_top": 3, "dongle_l": 46.04, "dongle_w": 15.24,
-                            "dongle_pad0": 5.715, "dongle_t": 1, "dongle_top": 2.5,
+                            "dongle_pad0": 5.715, "dongle_t": 1.6, "dongle_top": 2.5,
                             "m2_head_d": 3.8, "dfu_x": 130}.items():
             self.assertAlmostEqual(P[name], value, msg=name)
 
@@ -177,6 +177,28 @@ class OutputTest(unittest.TestCase):
         md = wires_md(P)
         rows = [line for line in md.splitlines() if re.match(r"^\| \d+ \|", line)]
         self.assertEqual(len(rows), len(WIRES))
+
+    def test_every_wire_on_one_sheet(self):
+        """The solder side is split into sheets; each wire is bold on exactly one of them,
+        and the sheets go in assembly order (wire numbers never go back)."""
+        import mainboard as m
+        sheets = [m.wire_sheet(w) for w in m._ordered_wires()]
+        self.assertEqual(len(sheets), len(WIRES))
+        self.assertEqual(sorted(set(sheets)), list(range(len(m.SHEETS))))
+        stages = [m._wire_stage(w) for w in m._ordered_wires()]
+        self.assertEqual(stages, sorted(stages))
+        for k in range(len(m.SHEETS)):
+            bold = len(re.findall(r'font-weight="bold">\d+</text>', bottom_svg(P, k)))
+            self.assertEqual(bold, sheets.count(k), m.SHEETS[k][0])
+
+    def test_schematic_names_every_net(self):
+        """Every net on the board appears on the schematic at least twice: a lone label
+        would be a wire to nowhere."""
+        import mainboard as m
+        svg = m.schematic_svg(P)
+        nets = {n for part in PARTS.values() for n in part.nets.values() if n}
+        for n in nets:
+            self.assertGreaterEqual(len(re.findall(rf'font-weight="bold">{re.escape(n)}</text>', svg)), 2, n)
 
     def test_bridges_are_offcuts(self):
         """Four side-by-side blobs on F-I 18-19 would join VBUS to D+."""

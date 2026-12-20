@@ -15,7 +15,7 @@ MIDIMON  = tools/midimon/Cargo.toml
 # make monitor ARGS='Bifrost 60'
 ARGS    ?=
 
-.PHONY: build flash log test monitor panel mainboard clean
+.PHONY: build flash log test monitor panel mainboard harness pack clean
 
 build:
 	cargo build --release -p bifrost-fw
@@ -28,6 +28,7 @@ test:
 	cargo test --manifest-path $(MIDIMON) --target $(HOST)
 	python3 -m unittest discover -s tools/panel
 	python3 -m unittest discover -s tools/mainboard
+	python3 -m unittest discover -s tools/harness
 
 # Panel drilling template and label sheet from cad/params.csv (fails on layout violations)
 PANEL_OUT = docs/hardware/panel
@@ -43,7 +44,39 @@ mainboard:
 	python3 tools/mainboard/mainboard.py cad/params.csv $(MAINBOARD_OUT)
 	rsvg-convert -f pdf $(MAINBOARD_OUT)/top.svg -o $(MAINBOARD_OUT)/top.pdf
 	rsvg-convert -f pdf $(MAINBOARD_OUT)/bottom.svg -o $(MAINBOARD_OUT)/bottom.pdf
-	@echo "Раскладка готова: $(MAINBOARD_OUT)/top.pdf, bottom.pdf и wires.md. Печатать в масштабе 100%."
+	python3 tools/mainboard/schematic.py cad/params.csv $(MAINBOARD_OUT)
+	rsvg-convert -f pdf $(MAINBOARD_OUT)/schematic.svg -o $(MAINBOARD_OUT)/schematic.pdf
+	rsvg-convert -f pdf $(MAINBOARD_OUT)/schematic-[0-9].svg -o $(MAINBOARD_OUT)/schematic-sheets.pdf
+	rsvg-convert -f pdf $(MAINBOARD_OUT)/bottom-[0-9][0-9].svg -o $(MAINBOARD_OUT)/bottom-sheets.pdf
+	@echo "Раскладка готова: $(MAINBOARD_OUT)/top.pdf, schematic-sheets.pdf (схема по листам), schematic.pdf (обзор), bottom-sheets.pdf (монтаж по листам), wires.md. Печатать в масштабе 100%."
+
+# Button boards 1:1, harness tables J1-J8 and the encoder wiring from cad/params.csv
+HARNESS_OUT = docs/hardware/harness
+harness:
+	python3 tools/harness/harness.py cad/params.csv $(HARNESS_OUT)
+	rsvg-convert -f pdf $(HARNESS_OUT)/buttons-top.svg -o $(HARNESS_OUT)/buttons-top.pdf
+	rsvg-convert -f pdf $(HARNESS_OUT)/buttons-bottom.svg -o $(HARNESS_OUT)/buttons-bottom.pdf
+	rsvg-convert -f pdf $(HARNESS_OUT)/encoder.svg -o $(HARNESS_OUT)/encoder.pdf
+	rsvg-convert -f pdf $(HARNESS_OUT)/encoders.svg -o $(HARNESS_OUT)/encoders.pdf
+	@echo "Платы кнопок и шлейфы готовы: $(HARNESS_OUT)/. Платы печатать в масштабе 100%."
+
+# Everything to print on paper, one PDF per case variant, every sheet on A4 at 1:1
+PACK = docs/hardware/print-pack.pdf
+PACK_SHEET = docs/hardware/print-pack-sheet.pdf
+pack: panel mainboard harness
+	mkdir -p target/pack
+	rsvg-convert -f pdf --page-width 210mm --page-height 297mm --left 15mm --top 15mm \
+		$(MAINBOARD_OUT)/top.svg -o target/pack/1.pdf
+	rsvg-convert -f pdf --page-width 297mm --page-height 210mm --left 5mm --top 5mm \
+		$(MAINBOARD_OUT)/schematic-[0-9].svg $(MAINBOARD_OUT)/schematic.svg -o target/pack/2.pdf
+	rsvg-convert -f pdf --page-width 210mm --page-height 297mm --left 15mm --top 15mm \
+		$(MAINBOARD_OUT)/bottom-pair-*.svg \
+		$(HARNESS_OUT)/buttons-top.svg $(HARNESS_OUT)/buttons-bottom.svg $(HARNESS_OUT)/encoder.svg \
+		$(HARNESS_OUT)/encoders.svg -o target/pack/3.pdf
+	pdfunite target/pack/1.pdf target/pack/2.pdf target/pack/3.pdf $(PACK)
+	rsvg-convert -f pdf --page-width 297mm --page-height 210mm --left 28mm --top 35mm \
+		$(PANEL_OUT)/drill-template.svg $(PANEL_OUT)/labels.svg -o $(PACK_SHEET)
+	@echo "Пакет печати: $(PACK) (18 листов A4), для листового корпуса ещё $(PACK_SHEET) (2 листа A4 альбомом). Масштаб 100%."
 
 # MIDI input monitor (macOS / Linux / Windows), listens to "Bifrost" by default
 monitor:

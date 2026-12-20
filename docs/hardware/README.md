@@ -29,5 +29,7 @@
 | [mcp23017](mcp23017/README.md) | модуль расширителя портов I2C | не используется, рассматривался |
 
 Схема соединений: [wiring.svg](wiring.svg). Раскладка основной платы, провода и порядок
-сборки: [mainboard](mainboard/README.md). Проект железа и корпуса:
+сборки: [mainboard](mainboard/README.md). Платы кнопок, энкодеры и все шлейфы:
+[harness](harness/README.md). Что купить и что напечатать одним заходом:
+[package.md](package.md). Проект железа и корпуса:
 [2026-12-11-bifrost-hardware-prototype-design.md](../superpowers/specs/2026-12-11-bifrost-hardware-prototype-design.md).

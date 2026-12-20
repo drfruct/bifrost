@@ -704,124 +704,124 @@
 <text x="45.49" y="74.22" font-size="1.8" text-anchor="middle">J8 оптика</text>
 <text x="69.62" y="74.22" font-size="1.8" text-anchor="middle">R подсветки</text>
 <text x="50.57" y="69.035" font-size="1.5" text-anchor="middle">USB</text>
-<line x1="69.62" y1="45.65" x2="74.7" y2="48.19" stroke="#000" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="71.144" y="46.912" font-size="1.4" text-anchor="middle" fill="#000" stroke="#fff" stroke-width="0.35" paint-order="stroke">1</text>
-<line x1="74.7" y1="48.19" x2="95.02" y2="48.19" stroke="#000" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="88.924" y="48.69" font-size="1.4" text-anchor="middle" fill="#000" stroke="#fff" stroke-width="0.35" paint-order="stroke">2</text>
-<line x1="95.02" y1="48.19" x2="95.02" y2="43.11" stroke="#000" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="95.02" y="47.166" font-size="1.4" text-anchor="middle" fill="#000" stroke="#fff" stroke-width="0.35" paint-order="stroke">3</text>
-<line x1="95.02" y1="48.19" x2="95.02" y2="73.59" stroke="#000" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="95.02" y="66.47" font-size="1.4" text-anchor="middle" fill="#000" stroke="#fff" stroke-width="0.35" paint-order="stroke">4</text>
-<line x1="95.02" y1="73.59" x2="79.78" y2="76.13" stroke="#000" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="90.448" y="74.852" font-size="1.4" text-anchor="middle" fill="#000" stroke="#fff" stroke-width="0.35" paint-order="stroke">5</text>
-<line x1="51.84" y1="58.35" x2="49.3" y2="58.35" stroke="#000" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="50.062" y="58.85" font-size="1.4" text-anchor="middle" fill="#000" stroke="#fff" stroke-width="0.35" paint-order="stroke">6</text>
-<line x1="51.84" y1="58.35" x2="69.62" y2="45.65" stroke="#000" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="57.174" y="55.04" font-size="1.4" text-anchor="middle" fill="#000" stroke="#fff" stroke-width="0.35" paint-order="stroke">7</text>
-<line x1="49.3" y1="58.35" x2="49.3" y2="48.19" stroke="#000" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="49.3" y="51.738" font-size="1.4" text-anchor="middle" fill="#000" stroke="#fff" stroke-width="0.35" paint-order="stroke">8</text>
-<line x1="49.3" y1="48.19" x2="28.98" y2="45.65" stroke="#000" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="43.204" y="47.928" font-size="1.4" text-anchor="middle" fill="#000" stroke="#fff" stroke-width="0.35" paint-order="stroke">9</text>
-<line x1="28.98" y1="45.65" x2="28.98" y2="35.49" stroke="#000" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="28.98" y="39.038" font-size="1.4" text-anchor="middle" fill="#000" stroke="#fff" stroke-width="0.35" paint-order="stroke">10</text>
-<line x1="28.98" y1="45.65" x2="28.98" y2="63.43" stroke="#000" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="28.98" y="51.484" font-size="1.4" text-anchor="middle" fill="#000" stroke="#fff" stroke-width="0.35" paint-order="stroke">11</text>
-<line x1="28.98" y1="63.43" x2="28.98" y2="68.51" stroke="#000" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="28.98" y="67.486" font-size="1.4" text-anchor="middle" fill="#000" stroke="#fff" stroke-width="0.35" paint-order="stroke">12</text>
-<line x1="28.98" y1="68.51" x2="49.3" y2="76.13" stroke="#000" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="35.076" y="71.296" font-size="1.4" text-anchor="middle" fill="#000" stroke="#fff" stroke-width="0.35" paint-order="stroke">13</text>
-<line x1="41.68" y1="76.13" x2="51.84" y2="58.35" stroke="#000" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="48.792" y="64.184" font-size="1.4" text-anchor="middle" fill="#000" stroke="#fff" stroke-width="0.35" paint-order="stroke">14</text>
-<line x1="69.62" y1="48.19" x2="74.7" y2="45.65" stroke="#d97a00" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="71.144" y="47.928" font-size="1.4" text-anchor="middle" fill="#d97a00" stroke="#fff" stroke-width="0.35" paint-order="stroke">15</text>
-<line x1="74.7" y1="45.65" x2="95.02" y2="40.57" stroke="#d97a00" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="88.924" y="42.594" font-size="1.4" text-anchor="middle" fill="#d97a00" stroke="#fff" stroke-width="0.35" paint-order="stroke">16</text>
-<line x1="69.62" y1="48.19" x2="49.3" y2="45.65" stroke="#d97a00" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="63.524" y="47.928" font-size="1.4" text-anchor="middle" fill="#d97a00" stroke="#fff" stroke-width="0.35" paint-order="stroke">17</text>
-<line x1="51.84" y1="65.97" x2="49.3" y2="65.97" stroke="#d00" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="50.062" y="66.47" font-size="1.4" text-anchor="middle" fill="#d00" stroke="#fff" stroke-width="0.35" paint-order="stroke">18</text>
-<line x1="51.84" y1="63.43" x2="49.3" y2="63.43" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="51.078" y="63.93" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.35" paint-order="stroke">19</text>
-<line x1="51.84" y1="60.89" x2="49.3" y2="60.89" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="50.062" y="61.39" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.35" paint-order="stroke">20</text>
-<line x1="49.3" y1="65.97" x2="51.84" y2="76.13" stroke="#d00" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="50.062" y="69.518" font-size="1.4" text-anchor="middle" fill="#d00" stroke="#fff" stroke-width="0.35" paint-order="stroke">21</text>
-<line x1="54.38" y1="43.11" x2="51.84" y2="53.27" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="52.602" y="50.722" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.35" paint-order="stroke">22</text>
-<line x1="54.38" y1="43.11" x2="72.16" y2="53.27" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="59.714" y="46.658" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.35" paint-order="stroke">23</text>
-<line x1="54.38" y1="40.57" x2="51.84" y2="50.73" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="52.602" y="48.182" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.35" paint-order="stroke">24</text>
-<line x1="54.38" y1="40.57" x2="72.16" y2="50.73" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="59.714" y="44.118" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.35" paint-order="stroke">25</text>
-<line x1="69.62" y1="30.41" x2="72.16" y2="48.19" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="71.398" y="43.356" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.35" paint-order="stroke">26</text>
-<line x1="72.16" y1="48.19" x2="51.84" y2="48.19" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="66.064" y="48.69" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.35" paint-order="stroke">27</text>
-<line x1="51.84" y1="65.97" x2="64.54" y2="71.05" stroke="#d00" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="60.73" y="70.026" font-size="1.4" text-anchor="middle" fill="#d00" stroke="#fff" stroke-width="0.35" paint-order="stroke">28</text>
-<line x1="54.38" y1="35.49" x2="95.02" y2="35.49" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="66.572" y="35.99" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.35" paint-order="stroke">29</text>
-<line x1="54.38" y1="38.03" x2="95.02" y2="38.03" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="82.828" y="38.53" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.35" paint-order="stroke">30</text>
-<line x1="69.62" y1="35.49" x2="95.02" y2="27.87" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="77.24" y="33.704" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.35" paint-order="stroke">31</text>
-<line x1="69.62" y1="32.95" x2="95.02" y2="30.41" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="87.4" y="31.672" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.35" paint-order="stroke">32</text>
-<line x1="69.62" y1="38.03" x2="95.02" y2="32.95" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="77.24" y="37.006" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.35" paint-order="stroke">33</text>
-<line x1="74.7" y1="71.05" x2="95.02" y2="45.65" stroke="#d00" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="88.924" y="53.77" font-size="1.4" text-anchor="middle" fill="#d00" stroke="#fff" stroke-width="0.35" paint-order="stroke">34</text>
-<line x1="54.38" y1="50.73" x2="54.38" y2="45.65" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="54.38" y="49.706" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.35" paint-order="stroke">35</text>
-<line x1="54.38" y1="50.73" x2="46.76" y2="76.13" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="49.046" y="69.01" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.35" paint-order="stroke">36</text>
-<line x1="54.38" y1="48.19" x2="44.22" y2="76.13" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="51.332" y="57.072" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.35" paint-order="stroke">37</text>
-<line x1="31.52" y1="43.11" x2="28.98" y2="43.11" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="29.742" y="43.61" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.35" paint-order="stroke">38</text>
-<line x1="31.52" y1="40.57" x2="28.98" y2="40.57" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="30.758" y="41.07" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.35" paint-order="stroke">39</text>
-<line x1="31.52" y1="38.03" x2="28.98" y2="38.03" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="29.742" y="38.53" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.35" paint-order="stroke">40</text>
-<line x1="31.52" y1="35.49" x2="28.98" y2="32.95" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="30.758" y="35.228" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.35" paint-order="stroke">41</text>
-<line x1="31.52" y1="32.95" x2="28.98" y2="30.41" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="29.742" y="31.672" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.35" paint-order="stroke">42</text>
-<line x1="31.52" y1="30.41" x2="28.98" y2="27.87" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="30.758" y="30.148" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.35" paint-order="stroke">43</text>
-<line x1="31.52" y1="27.87" x2="28.98" y2="60.89" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="29.742" y="51.484" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.35" paint-order="stroke">44</text>
-<line x1="31.52" y1="25.33" x2="28.98" y2="58.35" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="30.758" y="35.736" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.35" paint-order="stroke">45</text>
-<line x1="49.3" y1="25.33" x2="28.98" y2="55.81" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="35.076" y="47.166" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.35" paint-order="stroke">46</text>
-<line x1="49.3" y1="27.87" x2="28.98" y2="71.05" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="43.204" y="41.324" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.35" paint-order="stroke">47</text>
-<line x1="49.3" y1="30.41" x2="28.98" y2="73.59" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="35.076" y="61.136" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.35" paint-order="stroke">48</text>
-<line x1="49.3" y1="32.95" x2="28.98" y2="76.13" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="43.204" y="46.404" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.35" paint-order="stroke">49</text>
-<line x1="74.7" y1="43.11" x2="95.02" y2="71.05" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="88.924" y="63.168" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.35" paint-order="stroke">50</text>
-<line x1="74.7" y1="40.57" x2="95.02" y2="68.51" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="80.796" y="49.452" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.35" paint-order="stroke">51</text>
-<line x1="74.7" y1="38.03" x2="95.02" y2="65.97" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="88.924" y="58.088" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.35" paint-order="stroke">52</text>
-<line x1="74.7" y1="35.49" x2="95.02" y2="63.43" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="80.796" y="44.372" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.35" paint-order="stroke">53</text>
-<line x1="74.7" y1="32.95" x2="95.02" y2="60.89" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="88.924" y="53.008" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.35" paint-order="stroke">54</text>
-<line x1="74.7" y1="30.41" x2="95.02" y2="58.35" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="80.796" y="39.292" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.35" paint-order="stroke">55</text>
-<line x1="74.7" y1="27.87" x2="82.32" y2="76.13" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="80.034" y="62.152" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.35" paint-order="stroke">56</text>
-<line x1="74.7" y1="25.33" x2="84.86" y2="76.13" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="77.748" y="41.07" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.35" paint-order="stroke">57</text>
-<line x1="92.48" y1="25.33" x2="87.4" y2="76.13" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="88.924" y="61.39" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.35" paint-order="stroke">58</text>
-<line x1="92.48" y1="27.87" x2="89.94" y2="76.13" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.8"/>
-<text x="91.718" y="42.848" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.35" paint-order="stroke">59</text>
+<path d="M69.62 45.65L74.7 48.19" fill="none" stroke="#000" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="71.144" y="47.112" font-size="1.4" text-anchor="middle" fill="#000" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">1</text>
+<path d="M74.7 48.19L95.02 48.19" fill="none" stroke="#000" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="88.924" y="48.89" font-size="1.4" text-anchor="middle" fill="#000" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">2</text>
+<path d="M95.02 48.19L95.02 43.11" fill="none" stroke="#000" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="95.02" y="47.366" font-size="1.4" text-anchor="middle" fill="#000" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">3</text>
+<path d="M95.02 48.19L95.02 73.59" fill="none" stroke="#000" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="95.02" y="66.67" font-size="1.4" text-anchor="middle" fill="#000" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">4</text>
+<path d="M95.02 73.59L79.78 76.13" fill="none" stroke="#000" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="90.448" y="75.052" font-size="1.4" text-anchor="middle" fill="#000" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">5</text>
+<path d="M51.84 58.35L49.3 58.35" fill="none" stroke="#000" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="50.062" y="59.05" font-size="1.4" text-anchor="middle" fill="#000" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">6</text>
+<path d="M51.84 58.35L69.62 45.65" fill="none" stroke="#000" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="57.174" y="55.24" font-size="1.4" text-anchor="middle" fill="#000" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">7</text>
+<path d="M49.3 58.35L49.3 48.19" fill="none" stroke="#000" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="49.3" y="51.938" font-size="1.4" text-anchor="middle" fill="#000" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">8</text>
+<path d="M49.3 48.19L28.98 45.65" fill="none" stroke="#000" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="43.204" y="48.128" font-size="1.4" text-anchor="middle" fill="#000" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">9</text>
+<path d="M28.98 45.65L28.98 35.49" fill="none" stroke="#000" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="28.98" y="39.238" font-size="1.4" text-anchor="middle" fill="#000" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">10</text>
+<path d="M28.98 45.65L28.98 63.43" fill="none" stroke="#000" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="28.98" y="51.684" font-size="1.4" text-anchor="middle" fill="#000" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">11</text>
+<path d="M28.98 63.43L28.98 68.51" fill="none" stroke="#000" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="28.98" y="67.686" font-size="1.4" text-anchor="middle" fill="#000" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">12</text>
+<path d="M28.98 68.51L49.3 76.13" fill="none" stroke="#000" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="35.076" y="71.496" font-size="1.4" text-anchor="middle" fill="#000" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">13</text>
+<path d="M41.68 76.13L51.84 58.35" fill="none" stroke="#000" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="48.792" y="64.384" font-size="1.4" text-anchor="middle" fill="#000" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">14</text>
+<path d="M69.62 48.19L74.7 45.65" fill="none" stroke="#d97a00" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="71.144" y="48.128" font-size="1.4" text-anchor="middle" fill="#d97a00" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">15</text>
+<path d="M74.7 45.65L95.02 40.57" fill="none" stroke="#d97a00" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="88.924" y="42.794" font-size="1.4" text-anchor="middle" fill="#d97a00" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">16</text>
+<path d="M69.62 48.19L49.3 45.65" fill="none" stroke="#d97a00" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="63.524" y="48.128" font-size="1.4" text-anchor="middle" fill="#d97a00" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">17</text>
+<path d="M51.84 65.97L49.3 65.97" fill="none" stroke="#d00" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="50.062" y="66.67" font-size="1.4" text-anchor="middle" fill="#d00" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">18</text>
+<path d="M51.84 63.43L49.3 63.43" fill="none" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="51.078" y="64.13" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">19</text>
+<path d="M51.84 60.89L49.3 60.89" fill="none" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="50.062" y="61.59" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">20</text>
+<path d="M49.3 65.97L51.84 76.13" fill="none" stroke="#d00" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="50.062" y="69.718" font-size="1.4" text-anchor="middle" fill="#d00" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">21</text>
+<path d="M54.38 43.11L51.84 53.27" fill="none" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="52.602" y="50.922" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">22</text>
+<path d="M54.38 43.11L72.16 53.27" fill="none" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="59.714" y="46.858" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">23</text>
+<path d="M54.38 40.57L51.84 50.73" fill="none" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="52.602" y="48.382" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">24</text>
+<path d="M54.38 40.57L72.16 50.73" fill="none" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="59.714" y="44.318" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">25</text>
+<path d="M69.62 30.41L72.16 48.19" fill="none" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="71.398" y="43.556" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">26</text>
+<path d="M72.16 48.19L51.84 48.19" fill="none" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="66.064" y="48.89" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">27</text>
+<path d="M51.84 65.97L64.54 71.05" fill="none" stroke="#d00" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="60.73" y="70.226" font-size="1.4" text-anchor="middle" fill="#d00" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">28</text>
+<path d="M54.38 35.49L95.02 35.49" fill="none" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="66.572" y="36.19" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">29</text>
+<path d="M54.38 38.03L95.02 38.03" fill="none" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="82.828" y="38.73" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">30</text>
+<path d="M69.62 35.49L95.02 27.87" fill="none" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="77.24" y="33.904" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">31</text>
+<path d="M69.62 32.95L95.02 30.41" fill="none" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="87.4" y="31.872" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">32</text>
+<path d="M69.62 38.03L95.02 32.95" fill="none" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="77.24" y="37.206" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">33</text>
+<path d="M74.7 71.05L95.02 45.65" fill="none" stroke="#d00" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="88.924" y="53.97" font-size="1.4" text-anchor="middle" fill="#d00" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">34</text>
+<path d="M54.38 50.73L54.38 45.65" fill="none" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="54.38" y="49.906" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">35</text>
+<path d="M54.38 50.73L46.76 76.13" fill="none" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="49.046" y="69.21" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">36</text>
+<path d="M54.38 48.19L44.22 76.13" fill="none" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="51.332" y="57.272" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">37</text>
+<path d="M31.52 43.11L28.98 43.11" fill="none" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="29.742" y="43.81" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">38</text>
+<path d="M31.52 40.57L28.98 40.57" fill="none" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="30.758" y="41.27" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">39</text>
+<path d="M31.52 38.03L28.98 38.03" fill="none" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="29.742" y="38.73" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">40</text>
+<path d="M31.52 35.49L28.98 32.95" fill="none" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="30.758" y="35.428" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">41</text>
+<path d="M31.52 32.95L28.98 30.41" fill="none" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="29.742" y="31.872" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">42</text>
+<path d="M31.52 30.41L28.98 27.87" fill="none" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="30.758" y="30.348" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">43</text>
+<path d="M31.52 27.87L28.98 60.89" fill="none" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="29.742" y="51.684" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">44</text>
+<path d="M31.52 25.33L28.98 58.35" fill="none" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="30.758" y="35.936" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">45</text>
+<path d="M49.3 25.33L28.98 55.81" fill="none" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="35.076" y="47.366" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">46</text>
+<path d="M49.3 27.87L28.98 71.05" fill="none" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="43.204" y="41.524" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">47</text>
+<path d="M49.3 30.41L28.98 73.59" fill="none" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="35.076" y="61.336" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">48</text>
+<path d="M49.3 32.95L28.98 76.13" fill="none" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="43.204" y="46.604" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">49</text>
+<path d="M74.7 43.11L95.02 71.05" fill="none" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="88.924" y="63.368" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">50</text>
+<path d="M74.7 40.57L95.02 68.51" fill="none" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="80.796" y="49.652" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">51</text>
+<path d="M74.7 38.03L95.02 65.97" fill="none" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="88.924" y="58.288" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">52</text>
+<path d="M74.7 35.49L95.02 63.43" fill="none" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="80.796" y="44.572" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">53</text>
+<path d="M74.7 32.95L95.02 60.89" fill="none" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="88.924" y="53.208" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">54</text>
+<path d="M74.7 30.41L95.02 58.35" fill="none" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="80.796" y="39.492" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">55</text>
+<path d="M74.7 27.87L82.32 76.13" fill="none" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="80.034" y="62.352" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">56</text>
+<path d="M74.7 25.33L84.86 76.13" fill="none" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="77.748" y="41.27" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">57</text>
+<path d="M92.48 25.33L87.4 76.13" fill="none" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="88.924" y="61.59" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">58</text>
+<path d="M92.48 27.87L89.94 76.13" fill="none" stroke="#1565c0" stroke-width="0.35" stroke-opacity="0.85"/>
+<text x="91.718" y="43.048" font-size="1.4" text-anchor="middle" fill="#1565c0" stroke="#fff" stroke-width="0.45" paint-order="stroke" font-weight="bold">59</text>
 <circle cx="54.38" cy="27.87" r="0.7" fill="#000"/>
 <circle cx="54.38" cy="30.41" r="0.7" fill="#999"/>
 <circle cx="54.38" cy="32.95" r="0.7" fill="#999"/>

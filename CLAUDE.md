@@ -40,6 +40,9 @@ make flash    # собрать + прошить (донгл должен быт�
 make log      # читать USB-лог прошивки
 make monitor  # MIDI-монитор (tools/midimon), ARGS='Bifrost 30' -- слушать 30 с
 make panel    # шаблон сверления панели и подложка из cad/params.csv
+make mainboard # раскладка основной платы 1:1 и таблица проводов
+make harness  # платы кнопок 1:1, шлейфы J1-J8, распайка EC11
+make pack     # всё для печати на бумаге: docs/hardware/print-pack*.pdf
 make clean    # почистить
 ```
 - MIDI-вывод агент может проверять сам: запустить `make monitor ARGS='Bifrost 30'` в фоне

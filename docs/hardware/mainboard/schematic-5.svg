@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="287mm" height="200mm" viewBox="0 0 287 200">
+<style>text{font-family:Helvetica,Arial,sans-serif;fill:#000}</style>
+<text x="8" y="10" font-size="4">Основная плата, схема 5 из 6: Энкодеры</text>
+<text x="8" y="15.5" font-size="2.3" fill="#444">Точка -- соединение, пересечение без точки -- провода не соединены. Серым у вывода -- отверстие на макетке, справа -- что на другом конце шлейфа.</text>
+<rect x="30" y="34" width="44" height="64" fill="#fafafa" stroke="#000" stroke-width="0.4"/>
+<text x="52" y="32" font-size="3" text-anchor="middle" font-weight="bold">U1 PCF8575, 0x20</text>
+<line x1="74" y1="38" x2="79" y2="38" stroke="#000" stroke-width="0.35"/>
+<text x="73" y="38.9" font-size="2.6" text-anchor="end">P00</text>
+<text x="74.5" y="37.2" font-size="1.7" fill="#888">O26</text>
+<line x1="74" y1="43" x2="79" y2="43" stroke="#000" stroke-width="0.35"/>
+<text x="73" y="43.9" font-size="2.6" text-anchor="end">P01</text>
+<text x="74.5" y="42.2" font-size="1.7" fill="#888">P26</text>
+<line x1="74" y1="48" x2="79" y2="48" stroke="#000" stroke-width="0.35"/>
+<text x="73" y="48.9" font-size="2.6" text-anchor="end">P02</text>
+<text x="74.5" y="47.2" font-size="1.7" fill="#888">Q26</text>
+<line x1="74" y1="53" x2="79" y2="53" stroke="#000" stroke-width="0.35"/>
+<text x="73" y="53.9" font-size="2.6" text-anchor="end">P03</text>
+<text x="74.5" y="52.2" font-size="1.7" fill="#888">R26</text>
+<line x1="74" y1="58" x2="79" y2="58" stroke="#000" stroke-width="0.35"/>
+<text x="73" y="58.9" font-size="2.6" text-anchor="end">P04</text>
+<text x="74.5" y="57.2" font-size="1.7" fill="#888">S26</text>
+<line x1="74" y1="63" x2="79" y2="63" stroke="#000" stroke-width="0.35"/>
+<text x="73" y="63.9" font-size="2.6" text-anchor="end">P05</text>
+<text x="74.5" y="62.2" font-size="1.7" fill="#888">T26</text>
+<line x1="74" y1="68" x2="79" y2="68" stroke="#000" stroke-width="0.35"/>
+<text x="73" y="68.9" font-size="2.6" text-anchor="end">P06</text>
+<text x="74.5" y="67.2" font-size="1.7" fill="#888">U26</text>
+<line x1="74" y1="73" x2="79" y2="73" stroke="#000" stroke-width="0.35"/>
+<text x="73" y="73.9" font-size="2.6" text-anchor="end">P07</text>
+<text x="74.5" y="72.2" font-size="1.7" fill="#888">V26</text>
+<line x1="74" y1="78" x2="79" y2="78" stroke="#000" stroke-width="0.35"/>
+<text x="73" y="78.9" font-size="2.6" text-anchor="end">P10</text>
+<text x="74.5" y="77.2" font-size="1.7" fill="#888">V19</text>
+<line x1="74" y1="83" x2="79" y2="83" stroke="#000" stroke-width="0.35"/>
+<text x="73" y="83.9" font-size="2.6" text-anchor="end">P11</text>
+<text x="74.5" y="82.2" font-size="1.7" fill="#888">U19</text>
+<line x1="74" y1="88" x2="79" y2="88" stroke="#000" stroke-width="0.35"/>
+<text x="73" y="88.9" font-size="2.6" text-anchor="end">P12</text>
+<text x="74.5" y="87.2" font-size="1.7" fill="#888">T19</text>
+<line x1="74" y1="93" x2="79" y2="93" stroke="#000" stroke-width="0.35"/>
+<text x="73" y="93.9" font-size="2.6" text-anchor="end">P13</text>
+<text x="74.5" y="92.2" font-size="1.7" fill="#888">S19</text>
+<rect x="205" y="36.5" width="16" height="24" fill="#fafafa" stroke="#000" stroke-width="0.4"/>
+<text x="205" y="34.9" font-size="3" font-weight="bold">J4 к E1 Громкость</text>
+<line x1="200" y1="40.5" x2="205" y2="40.5" stroke="#000" stroke-width="0.35"/>
+<text x="206" y="41.4" font-size="2.6">1</text>
+<text x="200.3" y="39.7" font-size="1.7" fill="#888">N27</text>
+<text x="223" y="41.4" font-size="2.4" fill="#333">E1 C и D</text>
+<line x1="200" y1="40.5" x2="194" y2="40.5" stroke="#000" stroke-width="0.35"/>
+<line x1="194" y1="38.1" x2="194" y2="42.9" stroke="#000" stroke-width="0.35"/>
+<line x1="193.1" y1="38.9" x2="193.1" y2="42.1" stroke="#000" stroke-width="0.35"/>
+<line x1="192.2" y1="39.7" x2="192.2" y2="41.3" stroke="#000" stroke-width="0.35"/>
+<line x1="200" y1="45.5" x2="205" y2="45.5" stroke="#000" stroke-width="0.35"/>
+<text x="206" y="46.4" font-size="2.6">2</text>
+<text x="200.3" y="44.7" font-size="1.7" fill="#888">O27</text>
+<text x="223" y="46.4" font-size="2.4" fill="#333">E1 A</text>
+<line x1="200" y1="50.5" x2="205" y2="50.5" stroke="#000" stroke-width="0.35"/>
+<text x="206" y="51.4" font-size="2.6">3</text>
+<text x="200.3" y="49.7" font-size="1.7" fill="#888">P27</text>
+<text x="223" y="51.4" font-size="2.4" fill="#333">E1 B</text>
+<line x1="200" y1="55.5" x2="205" y2="55.5" stroke="#000" stroke-width="0.35"/>
+<text x="206" y="56.4" font-size="2.6">4</text>
+<text x="200.3" y="54.7" font-size="1.7" fill="#888">Q27</text>
+<text x="223" y="56.4" font-size="2.4" fill="#333">E1 E</text>
+<rect x="205" y="72.5" width="16" height="24" fill="#fafafa" stroke="#000" stroke-width="0.4"/>
+<text x="205" y="70.9" font-size="3" font-weight="bold">J5 к E2 Zoom</text>
+<line x1="200" y1="76.5" x2="205" y2="76.5" stroke="#000" stroke-width="0.35"/>
+<text x="206" y="77.4" font-size="2.6">1</text>
+<text x="200.3" y="75.7" font-size="1.7" fill="#888">R27</text>
+<text x="223" y="77.4" font-size="2.4" fill="#333">E2 C и D</text>
+<line x1="200" y1="76.5" x2="194" y2="76.5" stroke="#000" stroke-width="0.35"/>
+<line x1="194" y1="74.1" x2="194" y2="78.9" stroke="#000" stroke-width="0.35"/>
+<line x1="193.1" y1="74.9" x2="193.1" y2="78.1" stroke="#000" stroke-width="0.35"/>
+<line x1="192.2" y1="75.7" x2="192.2" y2="77.3" stroke="#000" stroke-width="0.35"/>
+<line x1="200" y1="81.5" x2="205" y2="81.5" stroke="#000" stroke-width="0.35"/>
+<text x="206" y="82.4" font-size="2.6">2</text>
+<text x="200.3" y="80.7" font-size="1.7" fill="#888">S27</text>
+<text x="223" y="82.4" font-size="2.4" fill="#333">E2 A</text>
+<line x1="200" y1="86.5" x2="205" y2="86.5" stroke="#000" stroke-width="0.35"/>
+<text x="206" y="87.4" font-size="2.6">3</text>
+<text x="200.3" y="85.7" font-size="1.7" fill="#888">T27</text>
+<text x="223" y="87.4" font-size="2.4" fill="#333">E2 B</text>
+<line x1="200" y1="91.5" x2="205" y2="91.5" stroke="#000" stroke-width="0.35"/>
+<text x="206" y="92.4" font-size="2.6">4</text>
+<text x="200.3" y="90.7" font-size="1.7" fill="#888">U27</text>
+<text x="223" y="92.4" font-size="2.4" fill="#333">E2 E</text>
+<rect x="205" y="108.5" width="16" height="24" fill="#fafafa" stroke="#000" stroke-width="0.4"/>
+<text x="205" y="106.9" font-size="3" font-weight="bold">J6 к E3 NR</text>
+<line x1="200" y1="112.5" x2="205" y2="112.5" stroke="#000" stroke-width="0.35"/>
+<text x="206" y="113.4" font-size="2.6">1</text>
+<text x="200.3" y="111.7" font-size="1.7" fill="#888">G27</text>
+<text x="223" y="113.4" font-size="2.4" fill="#333">E3 C и D</text>
+<line x1="200" y1="112.5" x2="194" y2="112.5" stroke="#000" stroke-width="0.35"/>
+<line x1="194" y1="110.1" x2="194" y2="114.9" stroke="#000" stroke-width="0.35"/>
+<line x1="193.1" y1="110.9" x2="193.1" y2="114.1" stroke="#000" stroke-width="0.35"/>
+<line x1="192.2" y1="111.7" x2="192.2" y2="113.3" stroke="#000" stroke-width="0.35"/>
+<line x1="200" y1="117.5" x2="205" y2="117.5" stroke="#000" stroke-width="0.35"/>
+<text x="206" y="118.4" font-size="2.6">2</text>
+<text x="200.3" y="116.7" font-size="1.7" fill="#888">H27</text>
+<text x="223" y="118.4" font-size="2.4" fill="#333">E3 A</text>
+<line x1="200" y1="122.5" x2="205" y2="122.5" stroke="#000" stroke-width="0.35"/>
+<text x="206" y="123.4" font-size="2.6">3</text>
+<text x="200.3" y="121.7" font-size="1.7" fill="#888">I27</text>
+<text x="223" y="123.4" font-size="2.4" fill="#333">E3 B</text>
+<line x1="200" y1="127.5" x2="205" y2="127.5" stroke="#000" stroke-width="0.35"/>
+<text x="206" y="128.4" font-size="2.6">4</text>
+<text x="200.3" y="126.7" font-size="1.7" fill="#888">J27</text>
+<text x="223" y="128.4" font-size="2.4" fill="#333">E3 E</text>
+<rect x="205" y="144.5" width="16" height="24" fill="#fafafa" stroke="#000" stroke-width="0.4"/>
+<text x="205" y="142.9" font-size="3" font-weight="bold">J7 к E4 Фильтр</text>
+<line x1="200" y1="148.5" x2="205" y2="148.5" stroke="#000" stroke-width="0.35"/>
+<text x="206" y="149.4" font-size="2.6">1</text>
+<text x="200.3" y="147.7" font-size="1.7" fill="#888">E27</text>
+<text x="223" y="149.4" font-size="2.4" fill="#333">E4 C и D</text>
+<line x1="200" y1="148.5" x2="194" y2="148.5" stroke="#000" stroke-width="0.35"/>
+<line x1="194" y1="146.1" x2="194" y2="150.9" stroke="#000" stroke-width="0.35"/>
+<line x1="193.1" y1="146.9" x2="193.1" y2="150.1" stroke="#000" stroke-width="0.35"/>
+<line x1="192.2" y1="147.7" x2="192.2" y2="149.3" stroke="#000" stroke-width="0.35"/>
+<line x1="200" y1="153.5" x2="205" y2="153.5" stroke="#000" stroke-width="0.35"/>
+<text x="206" y="154.4" font-size="2.6">2</text>
+<text x="200.3" y="152.7" font-size="1.7" fill="#888">D27</text>
+<text x="223" y="154.4" font-size="2.4" fill="#333">E4 A</text>
+<line x1="200" y1="158.5" x2="205" y2="158.5" stroke="#000" stroke-width="0.35"/>
+<text x="206" y="159.4" font-size="2.6">3</text>
+<text x="200.3" y="157.7" font-size="1.7" fill="#888">C27</text>
+<text x="223" y="159.4" font-size="2.4" fill="#333">E4 B</text>
+<line x1="200" y1="163.5" x2="205" y2="163.5" stroke="#000" stroke-width="0.35"/>
+<text x="206" y="164.4" font-size="2.6">4</text>
+<text x="200.3" y="162.7" font-size="1.7" fill="#888">B27</text>
+<text x="223" y="164.4" font-size="2.4" fill="#333">E4 E</text>
+<line x1="170" y1="38" x2="170" y2="45.5" stroke="#1565c0" stroke-width="0.45"/>
+<line x1="79" y1="38" x2="170" y2="38" stroke="#1565c0" stroke-width="0.45"/>
+<line x1="200" y1="45.5" x2="170" y2="45.5" stroke="#1565c0" stroke-width="0.45"/>
+<text x="170.8" y="42.55" font-size="2" fill="#1565c0" stroke="#fff" stroke-width="0.4" paint-order="stroke">E1_A</text>
+<line x1="162.82" y1="43" x2="162.82" y2="50.5" stroke="#1565c0" stroke-width="0.45"/>
+<line x1="79" y1="43" x2="162.82" y2="43" stroke="#1565c0" stroke-width="0.45"/>
+<line x1="200" y1="50.5" x2="162.82" y2="50.5" stroke="#1565c0" stroke-width="0.45"/>
+<text x="163.62" y="47.55" font-size="2" fill="#1565c0" stroke="#fff" stroke-width="0.4" paint-order="stroke">E1_B</text>
+<line x1="155.64" y1="48" x2="155.64" y2="55.5" stroke="#1565c0" stroke-width="0.45"/>
+<line x1="79" y1="48" x2="155.64" y2="48" stroke="#1565c0" stroke-width="0.45"/>
+<line x1="200" y1="55.5" x2="155.64" y2="55.5" stroke="#1565c0" stroke-width="0.45"/>
+<text x="156.44" y="52.55" font-size="2" fill="#1565c0" stroke="#fff" stroke-width="0.4" paint-order="stroke">E1_SW</text>
+<line x1="148.45" y1="53" x2="148.45" y2="81.5" stroke="#1565c0" stroke-width="0.45"/>
+<line x1="79" y1="53" x2="148.45" y2="53" stroke="#1565c0" stroke-width="0.45"/>
+<line x1="200" y1="81.5" x2="148.45" y2="81.5" stroke="#1565c0" stroke-width="0.45"/>
+<text x="149.25" y="68.05" font-size="2" fill="#1565c0" stroke="#fff" stroke-width="0.4" paint-order="stroke">E2_A</text>
+<line x1="141.27" y1="58" x2="141.27" y2="86.5" stroke="#1565c0" stroke-width="0.45"/>
+<line x1="79" y1="58" x2="141.27" y2="58" stroke="#1565c0" stroke-width="0.45"/>
+<line x1="200" y1="86.5" x2="141.27" y2="86.5" stroke="#1565c0" stroke-width="0.45"/>
+<text x="142.07" y="73.05" font-size="2" fill="#1565c0" stroke="#fff" stroke-width="0.4" paint-order="stroke">E2_B</text>
+<line x1="134.09" y1="63" x2="134.09" y2="91.5" stroke="#1565c0" stroke-width="0.45"/>
+<line x1="79" y1="63" x2="134.09" y2="63" stroke="#1565c0" stroke-width="0.45"/>
+<line x1="200" y1="91.5" x2="134.09" y2="91.5" stroke="#1565c0" stroke-width="0.45"/>
+<text x="134.89" y="78.05" font-size="2" fill="#1565c0" stroke="#fff" stroke-width="0.4" paint-order="stroke">E2_SW</text>
+<line x1="126.91" y1="68" x2="126.91" y2="117.5" stroke="#1565c0" stroke-width="0.45"/>
+<line x1="79" y1="68" x2="126.91" y2="68" stroke="#1565c0" stroke-width="0.45"/>
+<line x1="200" y1="117.5" x2="126.91" y2="117.5" stroke="#1565c0" stroke-width="0.45"/>
+<text x="127.71" y="93.55" font-size="2" fill="#1565c0" stroke="#fff" stroke-width="0.4" paint-order="stroke">E3_A</text>
+<line x1="119.73" y1="73" x2="119.73" y2="122.5" stroke="#1565c0" stroke-width="0.45"/>
+<line x1="79" y1="73" x2="119.73" y2="73" stroke="#1565c0" stroke-width="0.45"/>
+<line x1="200" y1="122.5" x2="119.73" y2="122.5" stroke="#1565c0" stroke-width="0.45"/>
+<text x="120.53" y="98.55" font-size="2" fill="#1565c0" stroke="#fff" stroke-width="0.4" paint-order="stroke">E3_B</text>
+<line x1="112.55" y1="78" x2="112.55" y2="127.5" stroke="#1565c0" stroke-width="0.45"/>
+<line x1="79" y1="78" x2="112.55" y2="78" stroke="#1565c0" stroke-width="0.45"/>
+<line x1="200" y1="127.5" x2="112.55" y2="127.5" stroke="#1565c0" stroke-width="0.45"/>
+<text x="113.35" y="103.55" font-size="2" fill="#1565c0" stroke="#fff" stroke-width="0.4" paint-order="stroke">E3_SW</text>
+<line x1="105.36" y1="83" x2="105.36" y2="153.5" stroke="#1565c0" stroke-width="0.45"/>
+<line x1="79" y1="83" x2="105.36" y2="83" stroke="#1565c0" stroke-width="0.45"/>
+<line x1="200" y1="153.5" x2="105.36" y2="153.5" stroke="#1565c0" stroke-width="0.45"/>
+<text x="106.16" y="119.05" font-size="2" fill="#1565c0" stroke="#fff" stroke-width="0.4" paint-order="stroke">E4_A</text>
+<line x1="98.18" y1="88" x2="98.18" y2="158.5" stroke="#1565c0" stroke-width="0.45"/>
+<line x1="79" y1="88" x2="98.18" y2="88" stroke="#1565c0" stroke-width="0.45"/>
+<line x1="200" y1="158.5" x2="98.18" y2="158.5" stroke="#1565c0" stroke-width="0.45"/>
+<text x="98.98" y="124.05" font-size="2" fill="#1565c0" stroke="#fff" stroke-width="0.4" paint-order="stroke">E4_B</text>
+<line x1="91" y1="93" x2="91" y2="163.5" stroke="#1565c0" stroke-width="0.45"/>
+<line x1="79" y1="93" x2="91" y2="93" stroke="#1565c0" stroke-width="0.45"/>
+<line x1="200" y1="163.5" x2="91" y2="163.5" stroke="#1565c0" stroke-width="0.45"/>
+<text x="91.8" y="129.05" font-size="2" fill="#1565c0" stroke="#fff" stroke-width="0.4" paint-order="stroke">E4_SW</text>
+<text x="8" y="194" font-size="2.4" fill="#444">Подтяжки внутри PCF8575; контакт замыкает линию на землю. P14-P17 U1 свободны.</text>
+</svg>

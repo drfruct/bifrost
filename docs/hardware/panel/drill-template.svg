@@ -33,10 +33,10 @@
 <g class="hole" id="hole-BL2"><circle cx="77.86" cy="114.57" r="1.1" class="thin"/><path d="M75.26 114.57H80.46M77.86 111.97V117.17" class="thin"/><text x="79.76" y="118.27" font-size="2.2">BL2 2.2</text></g>
 <g class="hole" id="hole-BL3"><circle cx="77.86" cy="68.57" r="1.1" class="thin"/><path d="M75.26 68.57H80.46M77.86 65.97V71.17" class="thin"/><text x="79.76" y="66.97" font-size="2.2">BL3 2.2</text></g>
 <g class="hole" id="hole-BL4"><circle cx="11.86" cy="68.57" r="1.1" class="thin"/><path d="M9.26 68.57H14.46M11.86 65.97V71.17" class="thin"/><text x="13.76" y="66.97" font-size="2.2">BL4 2.2</text></g>
-<g class="hole" id="hole-BR1"><circle cx="190.43" cy="119.57" r="1.1" class="thin"/><path d="M187.83 119.57H193.03M190.43 116.97V122.17" class="thin"/><text x="192.33" y="123.27" font-size="2.2">BR1 2.2</text></g>
-<g class="hole" id="hole-BR2"><circle cx="226.43" cy="119.57" r="1.1" class="thin"/><path d="M223.83 119.57H229.03M226.43 116.97V122.17" class="thin"/><text x="228.33" y="123.27" font-size="2.2">BR2 2.2</text></g>
-<g class="hole" id="hole-BR3"><circle cx="226.43" cy="63.57" r="1.1" class="thin"/><path d="M223.83 63.57H229.03M226.43 60.97V66.17" class="thin"/><text x="228.33" y="61.97" font-size="2.2">BR3 2.2</text></g>
-<g class="hole" id="hole-BR4"><circle cx="190.43" cy="63.57" r="1.1" class="thin"/><path d="M187.83 63.57H193.03M190.43 60.97V66.17" class="thin"/><text x="192.33" y="61.97" font-size="2.2">BR4 2.2</text></g>
+<g class="hole" id="hole-BR1"><circle cx="190.43" cy="120.84" r="1.1" class="thin"/><path d="M187.83 120.84H193.03M190.43 118.24V123.44" class="thin"/><text x="192.33" y="124.54" font-size="2.2">BR1 2.2</text></g>
+<g class="hole" id="hole-BR2"><circle cx="226.43" cy="120.84" r="1.1" class="thin"/><path d="M223.83 120.84H229.03M226.43 118.24V123.44" class="thin"/><text x="228.33" y="124.54" font-size="2.2">BR2 2.2</text></g>
+<g class="hole" id="hole-BR3"><circle cx="226.43" cy="64.84" r="1.1" class="thin"/><path d="M223.83 64.84H229.03M226.43 62.24V67.44" class="thin"/><text x="228.33" y="63.24" font-size="2.2">BR3 2.2</text></g>
+<g class="hole" id="hole-BR4"><circle cx="190.43" cy="64.84" r="1.1" class="thin"/><path d="M187.83 64.84H193.03M190.43 62.24V67.44" class="thin"/><text x="192.33" y="63.24" font-size="2.2">BR4 2.2</text></g>
 <g id="scale-100mm"><path d="M20 138H120M20 136.5V139.5M120 136.5V139.5" style="stroke:#000;stroke-width:0.3;fill:none"/><text x="20" y="135.8" font-size="2.6">100 мм -- печатать 100%, проверить линейкой</text></g>
 <text x="125" y="138.5" font-size="2.2">Bifrost, панель 240 x 140, вид сверху. Размеры отверстий в мм.</text>
 </svg>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="287mm" height="200mm" viewBox="0 0 287 200">
+<style>text{font-family:Helvetica,Arial,sans-serif;fill:#000}</style>
+<text x="8" y="10" font-size="4">Основная плата, схема 4 из 6: Оптика (VFO)</text>
+<text x="8" y="15.5" font-size="2.3" fill="#444">Точка -- соединение, пересечение без точки -- провода не соединены. Серым у вывода -- отверстие на макетке, справа -- что на другом конце шлейфа.</text>
+<rect x="30" y="34" width="44" height="19" fill="#fafafa" stroke="#000" stroke-width="0.4"/>
+<text x="52" y="32" font-size="3" text-anchor="middle" font-weight="bold">донгл nRF52840</text>
+<line x1="74" y1="38" x2="79" y2="38" stroke="#000" stroke-width="0.35"/>
+<text x="73" y="38.9" font-size="2.6" text-anchor="end">P0.13</text>
+<text x="74.5" y="37.2" font-size="1.7" fill="#888">L17</text>
+<line x1="74" y1="43" x2="79" y2="43" stroke="#000" stroke-width="0.35"/>
+<text x="73" y="43.9" font-size="2.6" text-anchor="end">P0.17</text>
+<text x="74.5" y="42.2" font-size="1.7" fill="#888">N17</text>
+<line x1="74" y1="48" x2="79" y2="48" stroke="#000" stroke-width="0.35"/>
+<text x="73" y="48.9" font-size="2.6" text-anchor="end">P0.15</text>
+<text x="74.5" y="47.2" font-size="1.7" fill="#888">M17</text>
+<rect x="205" y="36.5" width="16" height="34" fill="#fafafa" stroke="#000" stroke-width="0.4"/>
+<text x="205" y="34.9" font-size="3" font-weight="bold">J8 к оптике (VFO)</text>
+<line x1="200" y1="40.5" x2="205" y2="40.5" stroke="#000" stroke-width="0.35"/>
+<text x="206" y="41.4" font-size="2.6">1</text>
+<text x="200.3" y="39.7" font-size="1.7" fill="#888">B18</text>
+<text x="223" y="41.4" font-size="2.4" fill="#333">красный</text>
+<line x1="200" y1="40.5" x2="194" y2="40.5" stroke="#c00" stroke-width="0.35"/>
+<line x1="194" y1="38.5" x2="194" y2="42.5" stroke="#c00" stroke-width="0.5"/>
+<text x="192.8" y="41.4" font-size="2.6" text-anchor="end" fill="#c00" font-weight="bold">+5 В</text>
+<line x1="200" y1="45.5" x2="205" y2="45.5" stroke="#000" stroke-width="0.35"/>
+<text x="206" y="46.4" font-size="2.6">2</text>
+<text x="200.3" y="44.7" font-size="1.7" fill="#888">B19</text>
+<text x="223" y="46.4" font-size="2.4" fill="#333">чёрный</text>
+<line x1="200" y1="45.5" x2="194" y2="45.5" stroke="#000" stroke-width="0.35"/>
+<line x1="194" y1="43.1" x2="194" y2="47.9" stroke="#000" stroke-width="0.35"/>
+<line x1="193.1" y1="43.9" x2="193.1" y2="47.1" stroke="#000" stroke-width="0.35"/>
+<line x1="192.2" y1="44.7" x2="192.2" y2="46.3" stroke="#000" stroke-width="0.35"/>
+<line x1="200" y1="50.5" x2="205" y2="50.5" stroke="#000" stroke-width="0.35"/>
+<text x="206" y="51.4" font-size="2.6">3</text>
+<text x="200.3" y="49.7" font-size="1.7" fill="#888">B20</text>
+<text x="223" y="51.4" font-size="2.4" fill="#333">зелёный</text>
+<line x1="200" y1="55.5" x2="205" y2="55.5" stroke="#000" stroke-width="0.35"/>
+<text x="206" y="56.4" font-size="2.6">4</text>
+<text x="200.3" y="54.7" font-size="1.7" fill="#888">B21</text>
+<text x="223" y="56.4" font-size="2.4" fill="#333">белый</text>
+<line x1="200" y1="60.5" x2="205" y2="60.5" stroke="#000" stroke-width="0.35"/>
+<text x="206" y="61.4" font-size="2.6">5</text>
+<text x="200.3" y="59.7" font-size="1.7" fill="#888">B22</text>
+<text x="223" y="61.4" font-size="2.4" fill="#333">оплётка</text>
+<line x1="200" y1="60.5" x2="194" y2="60.5" stroke="#000" stroke-width="0.35"/>
+<line x1="194" y1="58.1" x2="194" y2="62.9" stroke="#000" stroke-width="0.35"/>
+<line x1="193.1" y1="58.9" x2="193.1" y2="62.1" stroke="#000" stroke-width="0.35"/>
+<line x1="192.2" y1="59.7" x2="192.2" y2="61.3" stroke="#000" stroke-width="0.35"/>
+<line x1="200" y1="65.5" x2="205" y2="65.5" stroke="#000" stroke-width="0.35"/>
+<text x="206" y="66.4" font-size="2.6">6</text>
+<text x="200.3" y="64.7" font-size="1.7" fill="#888">B23</text>
+<text x="199" y="66.4" font-size="2.2" text-anchor="end" fill="#999">ключ</text>
+<line x1="170" y1="38" x2="170" y2="50.5" stroke="#1565c0" stroke-width="0.45"/>
+<line x1="79" y1="38" x2="170" y2="38" stroke="#1565c0" stroke-width="0.45"/>
+<line x1="79" y1="43" x2="170" y2="43" stroke="#1565c0" stroke-width="0.45"/>
+<circle cx="170" cy="43" r="0.9" fill="#1565c0"/>
+<line x1="200" y1="50.5" x2="170" y2="50.5" stroke="#1565c0" stroke-width="0.45"/>
+<text x="170.8" y="45.05" font-size="2" fill="#1565c0" stroke="#fff" stroke-width="0.4" paint-order="stroke">OPT_A</text>
+<line x1="91" y1="48" x2="91" y2="55.5" stroke="#1565c0" stroke-width="0.45"/>
+<line x1="79" y1="48" x2="91" y2="48" stroke="#1565c0" stroke-width="0.45"/>
+<line x1="200" y1="55.5" x2="91" y2="55.5" stroke="#1565c0" stroke-width="0.45"/>
+<text x="91.8" y="52.55" font-size="2" fill="#1565c0" stroke="#fff" stroke-width="0.4" paint-order="stroke">OPT_B</text>
+<text x="8" y="194" font-size="2.4" fill="#444">Канал A оптики идёт на две ноги донгла: P0.13 считает аппаратный декодер, P0.17 -- прерывание.</text>
+</svg>

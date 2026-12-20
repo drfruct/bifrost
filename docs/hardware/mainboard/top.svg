@@ -829,6 +829,48 @@
 <circle cx="74.7" cy="58.35" r="0.7" fill="#000"/>
 <circle cx="49.3" cy="71.05" r="0.7" fill="#d00"/>
 <circle cx="59.46" cy="71.05" r="0.7" fill="#d00"/>
+<text x="30.08" y="28.27" font-size="1.05" fill="#1565c0">CS</text>
+<text x="30.08" y="30.81" font-size="1.05" fill="#1565c0">RES</text>
+<text x="30.08" y="33.35" font-size="1.05" fill="#1565c0">RS</text>
+<text x="30.08" y="35.89" font-size="1.05" fill="#1565c0">SCK</text>
+<text x="30.08" y="38.43" font-size="1.05" fill="#1565c0">SI</text>
+<text x="30.08" y="40.97" font-size="1.05" fill="#d97a00">VDD</text>
+<text x="30.08" y="43.51" font-size="1.05" fill="#000">GND</text>
+<text x="30.08" y="46.05" font-size="1.05" fill="#d00">LEDA</text>
+<text x="30.08" y="48.59" font-size="1.05" fill="#000">GND</text>
+<text x="30.08" y="73.99" font-size="1.05" fill="#000">GND</text>
+<text x="30.08" y="71.45" font-size="1.05" fill="#1565c0">SHIFT</text>
+<text x="30.08" y="68.91" font-size="1.05" fill="#1565c0">STEP</text>
+<text x="30.08" y="66.37" font-size="1.05" fill="#1565c0">LOCK</text>
+<text x="30.08" y="63.83" font-size="1.05" fill="#1565c0">NB</text>
+<text x="30.08" y="61.29" font-size="1.05" fill="#1565c0">AGC</text>
+<text x="30.08" y="58.75" font-size="1.05" fill="#1565c0">AB</text>
+<text x="44.72" y="77.53" font-size="1.05" text-anchor="end" fill="#000" transform="rotate(-90 44.72 77.53)">GND</text>
+<text x="42.18" y="77.53" font-size="1.05" text-anchor="end" fill="#1565c0" transform="rotate(-90 42.18 77.53)">MODEM</text>
+<text x="39.64" y="77.53" font-size="1.05" text-anchor="end" fill="#1565c0" transform="rotate(-90 39.64 77.53)">MODEP</text>
+<text x="37.1" y="77.53" font-size="1.05" text-anchor="end" fill="#1565c0" transform="rotate(-90 37.1 77.53)">BANDM</text>
+<text x="34.56" y="77.53" font-size="1.05" text-anchor="end" fill="#1565c0" transform="rotate(-90 34.56 77.53)">BANDP</text>
+<text x="93.92" y="46.05" font-size="1.05" text-anchor="end" fill="#000">GND</text>
+<text x="93.92" y="43.51" font-size="1.05" text-anchor="end" fill="#1565c0">E1_A</text>
+<text x="93.92" y="40.97" font-size="1.05" text-anchor="end" fill="#1565c0">E1_B</text>
+<text x="93.92" y="38.43" font-size="1.05" text-anchor="end" fill="#1565c0">E1_SW</text>
+<text x="93.92" y="35.89" font-size="1.05" text-anchor="end" fill="#000">GND</text>
+<text x="93.92" y="33.35" font-size="1.05" text-anchor="end" fill="#1565c0">E2_A</text>
+<text x="93.92" y="30.81" font-size="1.05" text-anchor="end" fill="#1565c0">E2_B</text>
+<text x="93.92" y="28.27" font-size="1.05" text-anchor="end" fill="#1565c0">E2_SW</text>
+<text x="93.92" y="63.83" font-size="1.05" text-anchor="end" fill="#000">GND</text>
+<text x="93.92" y="61.29" font-size="1.05" text-anchor="end" fill="#1565c0">E3_A</text>
+<text x="93.92" y="58.75" font-size="1.05" text-anchor="end" fill="#1565c0">E3_B</text>
+<text x="93.92" y="56.21" font-size="1.05" text-anchor="end" fill="#1565c0">E3_SW</text>
+<text x="93.92" y="68.91" font-size="1.05" text-anchor="end" fill="#000">GND</text>
+<text x="93.92" y="71.45" font-size="1.05" text-anchor="end" fill="#1565c0">E4_A</text>
+<text x="93.92" y="73.99" font-size="1.05" text-anchor="end" fill="#1565c0">E4_B</text>
+<text x="93.92" y="76.53" font-size="1.05" text-anchor="end" fill="#1565c0">E4_SW</text>
+<text x="72.66" y="77.53" font-size="1.05" text-anchor="end" fill="#d00" transform="rotate(-90 72.66 77.53)">VBUS</text>
+<text x="75.2" y="77.53" font-size="1.05" text-anchor="end" fill="#000" transform="rotate(-90 75.2 77.53)">GND</text>
+<text x="77.74" y="77.53" font-size="1.05" text-anchor="end" fill="#1565c0" transform="rotate(-90 77.74 77.53)">A</text>
+<text x="80.28" y="77.53" font-size="1.05" text-anchor="end" fill="#1565c0" transform="rotate(-90 80.28 77.53)">B</text>
+<text x="82.82" y="77.53" font-size="1.05" text-anchor="end" fill="#000" transform="rotate(-90 82.82 77.53)">GND</text>
 <text x="22" y="8" font-size="3">Основная плата, вид сверху (сторона деталей)</text>
 <text x="22" y="12.5" font-size="2">Квадрат -- первый контакт, красный крест -- штыря нет (ключ или откушен). J1, J8 -- гнёзда.</text>
 <text x="22" y="15.5" font-size="2">USB: F18-I18 -- хвост USB донгла, F19-I19 -- провода Type-C (VBUS, D+, D-, GND снизу вверх).</text>

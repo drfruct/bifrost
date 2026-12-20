@@ -74,7 +74,7 @@ def _boards(p):
     pitch, y = p["btn_pitch"], p["btn_y"]
     return [
         ("BL", p["btn_left_x"] + pitch, y + pitch / 2, p["brd_l_w"], p["brd_l_d"]),
-        ("BR", p["btn_right_x"] + pitch / 2, y + pitch / 2, p["brd_r_w"], p["brd_r_d"]),
+        ("BR", p["btn_right_x"] + pitch / 2, y + pitch / 2 + p["brd_r_dy"], p["brd_r_w"], p["brd_r_d"]),
     ]
 
 

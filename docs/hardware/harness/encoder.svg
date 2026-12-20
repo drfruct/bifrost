@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="120mm" height="105mm" viewBox="0 0 120 105">
+<style>text{font-family:Helvetica,Arial,sans-serif;fill:#000}.edge{fill:#eef3ea;stroke:#000;stroke-width:0.2}.hole{fill:#fff;stroke:#999;stroke-width:0.1}.mount{fill:#fff;stroke:#000;stroke-width:0.25}.body{fill:none;stroke:#555;stroke-width:0.2;stroke-dasharray:0.8 0.5}.cap{fill:none;stroke:#888;stroke-width:0.15}.gnd{fill:#000}.sig{fill:#c00}.nc{fill:#fff;stroke:#000;stroke-width:0.25}.entry{fill:none;stroke:#06c;stroke-width:0.35}.wire{stroke:#000;stroke-width:0.6}.bridge{stroke:#c00;stroke-width:1.0}.silk{font-size:1.1px;text-anchor:middle;fill:#666}.name{font-size:2.4px;text-anchor:middle;font-weight:bold}.tag{font-size:2px;fill:#06c}.t{font-size:3px}.s{font-size:2.2px}</style>
+<text x="6" y="8" class="t">EC11: вид снизу, со стороны выводов. Передний край пульта -- внизу.</text>
+<g transform="translate(36 50) scale(3)">
+<rect x="-5.9" y="-5.9" width="11.8" height="11.8" class="body"/>
+<circle cx="2.5" cy="7.25" r="0.6" class="sig"/>
+<text x="2.5" y="9.45" style="font-size:1.4px;text-anchor:middle;font-weight:bold">A</text>
+<circle cx="0" cy="7.25" r="0.6" class="gnd"/>
+<text x="0" y="9.45" style="font-size:1.4px;text-anchor:middle;font-weight:bold">C</text>
+<circle cx="-2.5" cy="7.25" r="0.6" class="sig"/>
+<text x="-2.5" y="9.45" style="font-size:1.4px;text-anchor:middle;font-weight:bold">B</text>
+<circle cx="2.5" cy="-7.25" r="0.6" class="gnd"/>
+<text x="2.5" y="-8.45" style="font-size:1.4px;text-anchor:middle;font-weight:bold">D</text>
+<circle cx="-2.5" cy="-7.25" r="0.6" class="sig"/>
+<text x="-2.5" y="-8.45" style="font-size:1.4px;text-anchor:middle;font-weight:bold">E</text>
+<line x1="0" y1="7.25" x2="2.5" y2="-7.25" style="stroke:#000;stroke-width:0.25"/>
+<text x="3.2" y="0.5" style="font-size:1.1px">перемычка C-D</text>
+</g>
+<text x="70" y="24" class="s">позиция 1 (GND) -- вывод C</text>
+<text x="70" y="32" class="s">позиция 2 (A) -- вывод A</text>
+<text x="70" y="40" class="s">позиция 3 (B) -- вывод B</text>
+<text x="70" y="48" class="s">позиция 4 (кнопка) -- вывод E</text>
+<text x="70" y="60" class="s">шлейф: E1 -- J4, E2 -- J5, E3 -- J6, E4 -- J7</text>
+<text x="6" y="92" class="s">Сверху сквозь панель: ряд A-C-B -- к оператору, A слева. На этом виде снизу A справа.</text>
+<text x="6" y="96" class="s">D и E -- контакты кнопки, равноправные: любой из них перемычкой на C, другой -- на позицию 4.</text>
+<text x="6" y="100" class="s">Ручка считает не в ту сторону -- поменять местами провода позиций 2 и 3.</text>
+</svg>

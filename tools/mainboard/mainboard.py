@@ -488,6 +488,29 @@ def _pins(s, p, X, Y):
                          f' fill="{_colour(net)}"/>')
 
 
+def _pin_names(s, p, X, Y):
+    """Signal names next to the harness header pins, on the side away from the board."""
+    W = p["main_w"]
+    for name in ("J1", "J2", "J3", "J4", "J5", "J6", "J7", "J8"):
+        part = PARTS[name]
+        for pin, h in part.pins.items():
+            net = part.nets[pin]
+            if net is None:
+                continue
+            x, y = hole_xy(p, h)
+            label = net.replace("BTN_", "").replace("OPT_", "")
+            if h.startswith(("A", "B")) and name in ("J3", "J8"):   # row B: below, rotated
+                s.append(f'<text x="{_f(X(x) + 0.5)}" y="{_f(Y(y) + 1.4)}" font-size="1.05"'
+                         f' text-anchor="end" fill="{_colour(net)}"'
+                         f' transform="rotate(-90 {_f(X(x) + 0.5)} {_f(Y(y) + 1.4)})">{label}</text>')
+            elif x < W / 2:
+                s.append(f'<text x="{_f(X(x) + 1.1)}" y="{_f(Y(y) + 0.4)}" font-size="1.05"'
+                         f' fill="{_colour(net)}">{label}</text>')
+            else:
+                s.append(f'<text x="{_f(X(x) - 1.1)}" y="{_f(Y(y) + 0.4)}" font-size="1.05"'
+                         f' text-anchor="end" fill="{_colour(net)}">{label}</text>')
+
+
 def top_svg(p: dict) -> str:
     """Component side, 1:1: parts, pins, pin 1 (square) and keys (red cross)."""
     s, X, Y, CW, CH = _svg(p, "Bifrost: основная плата, вид сверху", False)
@@ -495,6 +518,7 @@ def top_svg(p: dict) -> str:
         s.append(_box_rect(b, X, Y, ".pbs" in b.name))
     _labels(s, p, X, Y)
     _pins(s, p, X, Y)
+    _pin_names(s, p, X, Y)
     s.append(f'<text x="{_f(MARGIN)}" y="{_f(MARGIN - 14)}" font-size="3">'
              'Основная плата, вид сверху (сторона деталей)</text>')
     s.append(f'<text x="{_f(MARGIN)}" y="{_f(MARGIN - 9.5)}" font-size="2">'
@@ -508,26 +532,132 @@ def top_svg(p: dict) -> str:
     return "\n".join(s) + "\n"
 
 
-def bottom_svg(p: dict) -> str:
-    """Solder side, mirrored, 1:1: wires numbered as in wires.md."""
+# Solder side sheets: each shows one group of wires bold, in assembly order.
+SHEETS = [
+    ("земля", lambda w, n: _wire_stage(w) == 0 and n == "GND"),
+    ("3.3 В", lambda w, n: _wire_stage(w) == 0 and n == "VDD"),
+    ("USB и 5 В", lambda w, n: _wire_stage(w) == 0),
+    ("I2C и INT", lambda w, n: _wire_stage(w) == 1),
+    ("экран", lambda w, n: _wire_stage(w) == 2),
+    ("оптика", lambda w, n: _wire_stage(w) == 3),
+    ("энкодер E1", lambda w, n: n.startswith("E1_")),
+    ("энкодер E2", lambda w, n: n.startswith("E2_")),
+    ("энкодер E3", lambda w, n: n.startswith("E3_")),
+    ("энкодер E4", lambda w, n: n.startswith("E4_")),
+    ("кнопки, левая плата (J2)", lambda w, n: n in set(PARTS["J2"].nets.values())),
+    ("кнопки, правая плата (J3)", lambda w, n: True),
+]
+
+
+def wire_sheet(w) -> int:
+    net = _net_of(w[0])
+    return next(i for i, (_, f) in enumerate(SHEETS) if f(w, net))
+
+
+def _normal(xa, ya, xb, yb):
+    """Unit normal of a segment, always pointing up the sheet (or left for a vertical one),
+    so that bowed wires of one sheet bend the same way and never cross each other."""
+    dx, dy = xb - xa, yb - ya
+    ln = (dx * dx + dy * dy) ** 0.5
+    nx, ny = -dy / ln, dx / ln
+    if ny > 0 or (ny == 0 and nx > 0):
+        nx, ny = -nx, -ny
+    return nx, ny
+
+
+def _path(X, Y, a, b, bow):
+    """A wire as drawn: straight, or bowed sideways when it would run over another wire's
+    end on the same sheet."""
+    (xa, ya), (xb, yb) = (X(a[0]), Y(a[1])), (X(b[0]), Y(b[1]))
+    if not bow:
+        return f"M{_f(xa)} {_f(ya)}L{_f(xb)} {_f(yb)}"
+    nx, ny = _normal(xa, ya, xb, yb)
+    cx, cy = (xa + xb) / 2 + nx * bow, (ya + yb) / 2 + ny * bow
+    return f"M{_f(xa)} {_f(ya)}Q{_f(cx)} {_f(cy)} {_f(xb)} {_f(yb)}"
+
+
+def _seg_dist(pt, a, b):
+    (px, py), (ax, ay), (bx, by) = pt, a, b
+    dx, dy = bx - ax, by - ay
+    t = max(0.0, min(1.0, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy)))
+    return ((px - ax - t * dx) ** 2 + (py - ay - t * dy) ** 2) ** 0.5
+
+
+def _crowded(p, sheet):
+    """Wires of a sheet whose straight line runs over an end of another wire of the same
+    sheet (and so would look joined to it): only these are drawn bowed."""
+    ws = [w for w in WIRES if wire_sheet(w) == sheet]
+    out = set()
+    for w in ws:
+        a, b = hole_xy(p, w[0]), hole_xy(p, w[1])
+        for v in ws:
+            if v == w:
+                continue
+            for h in v:
+                if h in w:
+                    continue
+                if _seg_dist(hole_xy(p, h), a, b) < 1.0:
+                    out.add(w)
+    return out
+
+
+def bottom_svg(p: dict, sheet: int = None) -> str:
+    """Solder side, mirrored, 1:1: wires numbered as in wires.md. With a sheet, only that
+    sheet's wires are drawn bold, bowed apart, with the holes at their ends named; earlier
+    sheets (already soldered) stay faint, later ones are left out."""
     s, X, Y, CW, CH = _svg(p, "Bifrost: основная плата, вид снизу", True)
     for b in boxes(p):
         if b.z0 == 0:
             s.append(_box_rect(b, X, Y, True))
     _labels(s, p, X, Y)
+    named = set()
+    k = 0
+    crowded = _crowded(p, sheet) if sheet is not None else set()
     for n, (a, b) in enumerate(_ordered_wires(), 1):
-        (xa, ya), (xb, yb) = hole_xy(p, a), hole_xy(p, b)
+        sh = wire_sheet((a, b))
+        if sheet is not None and sh > sheet:
+            continue
+        faint = sheet is not None and sh < sheet
+        ha, hb = hole_xy(p, a), hole_xy(p, b)
         net = _net_of(a)
-        s.append(f'<line x1="{_f(X(xa))}" y1="{_f(Y(ya))}" x2="{_f(X(xb))}" y2="{_f(Y(yb))}"'
-                 f' stroke="{_colour(net)}" stroke-width="0.35" stroke-opacity="0.8"/>')
+        (ra, ca), (rb, cb) = _rc(a), _rc(b)
+        neighbours = abs(ra - rb) + abs(ca - cb) == 1
+        bow = 0
+        if (a, b) in crowded and not faint and not neighbours:
+            k += 1
+            span = ((ha[0] - hb[0]) ** 2 + (ha[1] - hb[1]) ** 2) ** 0.5
+            bow = max(1.6, 0.14 * span) + 1.3 * (k - 1)
+        colour = "#c8c8c8" if faint else _colour(net)
+        width = "0.3" if faint else ("0.35" if sheet is None else "0.55")
+        s.append(f'<path d="{_path(X, Y, ha, hb, bow)}" fill="none" stroke="{colour}"'
+                 f' stroke-width="{width}" stroke-opacity="0.85"/>')
+        if faint:
+            continue
+        (xa, ya), (xb, yb) = ha, hb
         t = 0.3 if n % 2 else 0.7
         tx, ty = X(xa) + (X(xb) - X(xa)) * t, Y(ya) + (Y(yb) - Y(ya)) * t
-        s.append(f'<text x="{_f(tx)}" y="{_f(ty + 0.5)}" font-size="1.4" text-anchor="middle"'
-                 f' fill="{_colour(net)}" stroke="#fff" stroke-width="0.35"'
-                 f' paint-order="stroke">{n}</text>')
+        if bow:
+            nx, ny = _normal(X(xa), Y(ya), X(xb), Y(yb))
+            f2 = 2 * t * (1 - t) * bow   # quadratic curve: offset at t is 2t(1-t) of the bow
+            tx, ty = tx + nx * f2, ty + ny * f2
+        size = "1.4" if sheet is None else "2"
+        s.append(f'<text x="{_f(tx)}" y="{_f(ty + 0.7)}" font-size="{size}" text-anchor="middle"'
+                 f' fill="{_colour(net)}" stroke="#fff" stroke-width="0.45"'
+                 f' paint-order="stroke" font-weight="bold">{n}</text>')
+        if sheet is not None:
+            for h, (hx, hy) in ((a, ha), (b, hb)):
+                if h in named:
+                    continue
+                named.add(h)
+                s.append(f'<text x="{_f(X(hx) + 0.9)}" y="{_f(Y(hy) - 0.9)}" font-size="1.4"'
+                         f' fill="#222" stroke="#fff" stroke-width="0.35" paint-order="stroke">{h}</text>')
     _pins(s, p, X, Y)
-    s.append(f'<text x="{_f(MARGIN)}" y="{_f(MARGIN - 14)}" font-size="3">'
-             'Основная плата, вид снизу (сторона пайки, зеркально)</text>')
+    head = ("Основная плата, вид снизу (сторона пайки, зеркально)" if sheet is None else
+            f"Основная плата снизу, лист {sheet + 1} из {len(SHEETS)}: {SHEETS[sheet][0]}")
+    s.append(f'<text x="{_f(MARGIN)}" y="{_f(MARGIN - 14)}" font-size="3">{head}</text>')
+    if sheet is not None:
+        s.append(f'<text x="{_f(MARGIN)}" y="{_f(MARGIN - 3)}" font-size="1.8" fill="#555">'
+                 'Серые -- уже припаянные этапы. У концов проводов -- имена отверстий.</text>')
     s.append(f'<text x="{_f(MARGIN)}" y="{_f(MARGIN - 9.5)}" font-size="2">'
              'Номера проводов -- как в wires.md. Чёрный -- GND, оранжевый -- 3.3 В,'
              ' красный -- 5 В. Перед -- снизу.</text>')
@@ -578,6 +708,119 @@ def wires_md(p: dict) -> str:
     return "\n".join(out) + "\n"
 
 
+# ---- schematic ------------------------------------------------------------------------
+
+DEST = {"J1": "к экрану", "J2": "к левой плате кнопок", "J3": "к правой плате кнопок",
+        "J4": "к E1 Громкость", "J5": "к E2 Zoom", "J6": "к E3 NR", "J7": "к E4 Фильтр",
+        "J8": "к оптике (VFO)"}
+PITCH_S = 3.2   # schematic pin spacing, mm
+STUB = 7.0
+
+
+def _sym(s, x, y, w, title, left, right, note=""):
+    """Box with pins: left/right are lists of (pin name, net or None). Net labels sit at
+    the stub ends; equal names are one net. Returns the box height."""
+    n = max(len(left), len(right))
+    h = n * PITCH_S + 2
+    s.append(f'<rect x="{_f(x)}" y="{_f(y)}" width="{_f(w)}" height="{_f(h)}"'
+             ' fill="#fafafa" stroke="#000" stroke-width="0.3"/>')
+    s.append(f'<text x="{_f(x + w / 2)}" y="{_f(y - 1.4)}" font-size="2.6" text-anchor="middle"'
+             f' font-weight="bold">{title}</text>')
+    if note:
+        s.append(f'<text x="{_f(x + w / 2)}" y="{_f(y + h + 3)}" font-size="1.9"'
+                 f' text-anchor="middle" fill="#555">{note}</text>')
+    for side, pins in ((-1, left), (1, right)):
+        for i, (name, net) in enumerate(pins):
+            py = y + 2 + i * PITCH_S + PITCH_S / 2
+            px = x if side < 0 else x + w
+            ex = px + side * STUB
+            colour = _colour(net)
+            s.append(f'<line x1="{_f(px)}" y1="{_f(py)}" x2="{_f(ex)}" y2="{_f(py)}"'
+                     f' stroke="{colour if net else "#bbb"}" stroke-width="0.3"/>')
+            s.append(f'<text x="{_f(px - side * 1)}" y="{_f(py + 0.7)}" font-size="1.9"'
+                     f' text-anchor="{"start" if side < 0 else "end"}">{name}</text>')
+            label = net if net else "--"
+            if net == "ключ":
+                colour = "#999"
+            s.append(f'<text x="{_f(ex + side * 0.8)}" y="{_f(py + 0.7)}" font-size="1.9"'
+                     f' text-anchor="{"end" if side < 0 else "start"}" fill="{colour}"'
+                     f' font-weight="bold">{label}</text>')
+    return h
+
+
+def schematic_svg(p: dict) -> str:
+    """Main board as a circuit diagram with net labels, A4 landscape."""
+    W, H = 287, 200
+    s = ['<?xml version="1.0" encoding="UTF-8"?>',
+         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}mm" height="{H}mm" viewBox="0 0 {W} {H}">',
+         '<style>text{font-family:Helvetica,Arial,sans-serif;fill:#000}</style>',
+         '<text x="4" y="7" font-size="3.4">Bifrost, основная плата: принципиальная схема</text>',
+         '<text x="4" y="11.5" font-size="2.1" fill="#444">Одинаковые имена цепей у выводов -- '
+         'один провод. Где он идёт по плате -- листы монтажа по этапам и wires.md.</text>']
+    d = PARTS["D"]
+    dn = dict(d.nets)
+    left = [("VBUS (оборот)", "VBUS"), ("D+ (оборот)", "D+"), ("D- (оборот)", "D-"),
+            ("GND", "GND"), ("VDD OUT 3.3 В", "VDD")]
+    right = [(pin, dn[pin]) for pin in ("P0.20", "P0.22", "P1.10", "P1.15", "P1.13", "P0.02",
+                                        "P1.00", "P0.24", "P0.13", "P0.17", "P0.15")]
+    _sym(s, 22, 26, 34, "донгл nRF52840", left, right,
+         "P0.13 и P0.17 -- оба на канал A оптики")
+    _sym(s, 22, 98, 26, "гнездо Type-C", [], [("V", "VBUS"), ("D+", "D+"), ("D-", "D-"), ("G", "GND")],
+         "провода в F19-I19")
+    s.append('<text x="22" y="132" font-size="2.6" font-weight="bold">R подсветки 47-220 Ом</text>')
+    s.append('<line x1="22" y1="137" x2="30" y2="137" stroke="#d00" stroke-width="0.3"/>'
+             '<rect x="30" y="135.5" width="10" height="3" fill="none" stroke="#000" stroke-width="0.3"/>'
+             '<line x1="40" y1="137" x2="48" y2="137" stroke="#d00" stroke-width="0.3"/>'
+             '<text x="21" y="137.7" font-size="1.9" text-anchor="end" fill="#d00" font-weight="bold">VBUS</text>'
+             '<text x="49" y="137.7" font-size="1.9" fill="#d00" font-weight="bold">LEDA</text>'
+             '<text x="22" y="142" font-size="1.9" fill="#555">D13 -- D9, лёжа на плате</text>')
+    for k, (key, addr) in enumerate((("U1", "0x20, A0-A2 на GND"), ("U2", "0x21, A0 на VDD"))):
+        u = PARTS[key]
+        lines = dict(u.nets)
+        left = [("VDD", "VDD"), ("GND", "GND"), ("SDA", "SDA"), ("SCL", "SCL"), ("INT", "INT")]
+        right = [(f"P0{i}", lines.get(f"P0{i}")) for i in range(8)] + \
+                [(f"P1{i}", lines.get(f"P1{i}")) for i in range(8)]
+        _sym(s, 100, 26 + k * 86, 26, u.label, left, right,
+             f"PCF8575, адрес {addr}; SDA, SCL, INT -- хвостом J{10 + k} на торцевой разъём")
+    x0, y = 178, 22
+    col = 0
+    for name in ("J1", "J2", "J3", "J8", "J4", "J5", "J6", "J7"):
+        part = PARTS[name]
+        pins = [(f"{pin}", part.nets[pin] if part.nets[pin] else ("ключ" if part.key else None))
+                for pin in sorted(part.pins, key=int)]
+        hgt = len(pins) * PITCH_S + 2
+        if name == "J4":   # the four encoder headers together in the second column
+            col += 1
+            y = 22
+        bx = x0 + col * 56
+        _sym(s, bx, y + 4, 10, name, [], pins, "")
+        s.append(f'<text x="{_f(bx + 5)}" y="{_f(y + 4 + hgt + 2.8)}" font-size="1.9"'
+                 f' text-anchor="middle" fill="#555">{DEST[name]}</text>')
+        y += hgt + 12
+    s.append("</svg>")
+    return "\n".join(s) + "\n"
+
+
+def pair_svg(a: str, b: str) -> str:
+    """Two 1:1 sheets one above the other on an A4 page area (180 x 267 mm)."""
+    out = ['<?xml version="1.0" encoding="UTF-8"?>',
+           '<svg xmlns="http://www.w3.org/2000/svg" width="180mm" height="267mm" viewBox="0 0 180 267">']
+    for k, text in enumerate((a, b)):
+        if not text:
+            continue
+        body = text.split("\n", 1)[1]                     # drop the XML declaration
+        head, rest = body.split(">", 1)
+        import re
+        w = float(re.search(r'width="([\d.]+)mm"', head).group(1))
+        h = float(re.search(r'height="([\d.]+)mm"', head).group(1))
+        head = re.sub(r'width="[\d.]+mm"', f'width="{_f(w)}"', head)
+        head = re.sub(r'height="[\d.]+mm"', f'height="{_f(h)}"', head)
+        head = head.replace("<svg ", f'<svg x="{_f((180 - w) / 2)}" y="{_f(2 + k * 133)}" ', 1)
+        out.append(head + ">" + rest)
+    out.append("</svg>")
+    return "\n".join(out) + "\n"
+
+
 def main(argv):
     if len(argv) != 3:
         print(__doc__)
@@ -590,8 +833,13 @@ def main(argv):
             print("  " + m)
         return 1
     os.makedirs(argv[2], exist_ok=True)
-    for name, text in (("top.svg", top_svg(p)), ("bottom.svg", bottom_svg(p)),
-                       ("wires.md", wires_md(p))):
+    files = [("top.svg", top_svg(p)), ("bottom.svg", bottom_svg(p)),
+             ("schematic.svg", schematic_svg(p)), ("wires.md", wires_md(p))]
+    sheets = [bottom_svg(p, i) for i in range(len(SHEETS))]
+    files += [(f"bottom-{i + 1:02d}.svg", t) for i, t in enumerate(sheets)]
+    files += [(f"bottom-pair-{k // 2 + 1}.svg", pair_svg(sheets[k], sheets[k + 1] if k + 1 < len(sheets) else ""))
+              for k in range(0, len(sheets), 2)]
+    for name, text in files:
         with open(os.path.join(argv[2], name), "w", encoding="utf-8") as f:
             f.write(text)
     return 0
