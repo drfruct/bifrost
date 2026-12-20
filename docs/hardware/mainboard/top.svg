@@ -696,7 +696,7 @@
 <text x="40.47" y="40.45" font-size="2.2" text-anchor="middle">U2 кнопки</text>
 <text x="83.54" y="64.125" font-size="2.2" text-anchor="middle">J10</text>
 <text x="40.36" y="64.125" font-size="2.2" text-anchor="middle">J11</text>
-<text x="62" y="45.945" font-size="2.2" text-anchor="middle" transform="rotate(-90 62 45.175)">донгл</text>
+<text x="62" y="45.945" font-size="2.2" text-anchor="middle" transform="rotate(-90 62 45.175)">A1 донгл</text>
 <text x="62" y="25.715" font-size="1.6" text-anchor="middle">торец DFU</text>
 <text x="62" y="65.755" font-size="1.6" text-anchor="middle">вилка USB</text>
 <text x="16.605" y="39.965" font-size="1.9" text-anchor="middle" transform="rotate(-90 16.605 39.3)">J1 экран</text>
@@ -707,7 +707,7 @@
 <text x="107.395" y="72.985" font-size="1.9" text-anchor="middle" transform="rotate(-90 107.395 72.32)">J7 E4</text>
 <text x="39.14" y="74.22" font-size="1.8" text-anchor="middle">J3 кнопки справа</text>
 <text x="78.51" y="74.22" font-size="1.8" text-anchor="middle">J8 оптика</text>
-<text x="54.38" y="74.22" font-size="1.8" text-anchor="middle">R подсветки</text>
+<text x="54.38" y="74.22" font-size="1.8" text-anchor="middle">R1 подсветка</text>
 <text x="73.43" y="69.035" font-size="1.5" text-anchor="middle">USB</text>
 <circle cx="69.62" cy="27.87" r="0.7" fill="#000"/>
 <circle cx="69.62" cy="30.41" r="0.7" fill="#999"/>
@@ -873,7 +873,7 @@
 <text x="82.82" y="77.53" font-size="1.05" text-anchor="end" fill="#000" transform="rotate(-90 82.82 77.53)">GND</text>
 <text x="22" y="8" font-size="3">Основная плата, вид сверху (сторона деталей)</text>
 <text x="22" y="12.5" font-size="2">Квадрат -- первый контакт, красный крест -- штыря нет (ключ или откушен). J1, J8 -- гнёзда.</text>
-<text x="22" y="15.5" font-size="2">USB: F18-I18 -- хвост USB донгла, F19-I19 -- провода Type-C (VBUS, D+, D-, GND снизу вверх).</text>
+<text x="22" y="15.5" font-size="2">USB: F18-I18 -- A1 хвост USB, F19-I19 -- J9 Type-C (VBUS, D+, D-, GND снизу вверх).</text>
 <line x1="22" y1="93" x2="72" y2="93" stroke="#000" stroke-width="0.3"/>
 <line x1="22" y1="91.8" x2="22" y2="93" stroke="#000" stroke-width="0.2"/>
 <line x1="32" y1="91.8" x2="32" y2="93" stroke="#000" stroke-width="0.2"/>

@@ -60,8 +60,11 @@ def _header(name, far):
 
 
 def _btn_far(pin, net):
-    return "земля кнопок" if net == "GND" else net.replace("BTN_", "").replace("MODEM", "MODE-") \
-        .replace("MODEP", "MODE+").replace("BANDM", "BAND-").replace("BANDP", "BAND+").replace("AB", "A/B")
+    if net == "GND":
+        return "земля кнопок"
+    name = net.replace("BTN_", "").replace("MODEM", "MODE-").replace("MODEP", "MODE+") \
+        .replace("BANDM", "BAND-").replace("BANDP", "BAND+").replace("AB", "A/B")
+    return f"{mb.SW[net]} {name}"
 
 
 def sheets():
@@ -69,26 +72,26 @@ def sheets():
     d = "D"
     return [
         ("Питание и USB",
-         dict(name="TYPEC", title="гнездо Type-C", pins=[
+         dict(name="TYPEC", title="J9 Type-C", pins=[
              dict(label="V", net="VBUS", hole="F19", far=""), dict(label="D+", net="D+", hole="G19", far=""),
              dict(label="D-", net="D-", hole="H19", far=""), dict(label="G", net="GND", hole="I19", far="")]),
-         [dict(name="USB", title="донгл, площадки оборота", pins=[
+         [dict(name="USB", title="A1 донгл, площадки оборота", pins=[
              dict(label="VBUS", net="VBUS", hole="F18", far=""), dict(label="D+", net="D+", hole="G18", far=""),
              dict(label="D-", net="D-", hole="H18", far=""), dict(label="UGND", net="GND", hole="I18", far="")]),
-          dict(name="DV", title="донгл, край", pins=[
+          dict(name="DV", title="A1 донгл, край", pins=[
               _pin(d, "VDD_OUT", "VDD OUT", "питает U1, U2, экран"), _pin(d, "GND", "GND")])],
          {"VBUS", "GND"}),
         ("I2C и прерывание",
-         dict(name="D", title="донгл nRF52840", pins=[_pin(d, "P0.20"), _pin(d, "P0.22"), _pin(d, "P1.10")]),
+         dict(name="D", title="A1 донгл nRF52840", pins=[_pin(d, "P0.20"), _pin(d, "P0.22"), _pin(d, "P1.10")]),
          [dict(name="U1", title="U1 PCF8575, 0x20", pins=_tail("T10", "U1")),
           dict(name="U2", title="U2 PCF8575, 0x21", pins=_tail("T11", "U2"))],
          set()),
         ("Экран",
-         dict(name="D", title="донгл nRF52840", pins=[_pin(d, n) for n in ("P1.15", "P1.13", "P0.02", "P1.00", "P0.24")]),
+         dict(name="D", title="A1 донгл nRF52840", pins=[_pin(d, n) for n in ("P1.15", "P1.13", "P0.02", "P1.00", "P0.24")]),
          [_header("J1", lambda pin, net: LCD_FAR.get(net, "9 LEDK" if pin == "9" else "7 GND" if net == "GND" else ""))],
          set()),
         ("Оптика (VFO)",
-         dict(name="D", title="донгл nRF52840", pins=[_pin(d, n) for n in ("P0.13", "P0.17", "P0.15")]),
+         dict(name="D", title="A1 донгл nRF52840", pins=[_pin(d, n) for n in ("P0.13", "P0.17", "P0.15")]),
          [_header("J8", lambda pin, net: "оплётка" if pin == "5" else OPT_FAR.get(net, "чёрный" if net == "GND" else ""))],
          set()),
         ("Энкодеры",

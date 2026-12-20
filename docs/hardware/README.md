@@ -28,7 +28,8 @@
 | [type-c-jrc-b008](type-c-jrc-b008/README.md) | гнездо USB Type-C на панель | разъём кабеля |
 | [mcp23017](mcp23017/README.md) | модуль расширителя портов I2C | не используется, рассматривался |
 
-Схема соединений: [wiring.svg](wiring.svg). Раскладка основной платы, провода и порядок
+Схема соединений: [wiring.svg](wiring.svg). Схема всего пульта по IEC 60617:
+[schematic](schematic/README.md). Раскладка основной платы, провода и порядок
 сборки: [mainboard](mainboard/README.md). Платы кнопок, энкодеры и все шлейфы:
 [harness](harness/README.md). Что купить и что напечатать одним заходом:
 [package.md](package.md). Проект железа и корпуса:

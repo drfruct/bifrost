@@ -100,6 +100,11 @@ def btn_net(name: str) -> str:
     return NET_OF_BUTTON.get(name, f"BTN_{name}")
 
 
+def btn_title(name: str) -> str:
+    """Designator and name, as on every drawing: "SW1 SHIFT"."""
+    return f"{mb.SW[btn_net(name)]} {name}"
+
+
 def _hole(b, xy):
     ij = hole_at(b, *xy)
     if ij is None:
@@ -155,7 +160,7 @@ def harness(p: dict) -> dict:
             else:
                 n = next(k for k in L["buttons"] if btn_net(k) == net)
                 ij = L["buttons"][n]["entry"]
-                far = f"{hole_name(b, *ij)} ({n})"
+                far = f"{hole_name(b, *ij)} ({btn_title(n)})"
             x, y = hole_xy(b, *ij)
             rows.append((pos, net, part.pins[pos], far,
                          _length(_main_xyz(p, part.pins[pos]), (x, y, zb)), ""))
@@ -181,7 +186,7 @@ def harness(p: dict) -> dict:
         if net is None:
             rows.append((pos, "ключ", part.pins[pos], "--", 0, "гнездо в корпусе заглушить"))
             continue
-        far = f"модуль, вывод {LCD_PIN.get(net, '7 GND' if pos == '7' else '9 LEDK')}"
+        far = f"A2 экран, вывод {LCD_PIN.get(net, '7 GND' if pos == '7' else '9 LEDK')}"
         rows.append((pos, net, part.pins[pos], far, _length(_main_xyz(p, part.pins[pos]), lcd), ""))
     out["J1"] = rows
     part = mb.PARTS["J8"]
@@ -196,7 +201,7 @@ def harness(p: dict) -> dict:
             rows.append((pos, "ключ", part.pins[pos], "--", 0, "гнездо в корпусе заглушить"))
             continue
         colour = "оплётка (экран)" if pos == "5" else OPT_COLOURS[net]
-        rows.append((pos, net, part.pins[pos], f"кабель оптики: {colour}",
+        rows.append((pos, net, part.pins[pos], f"A3 оптика, кабель: {colour}",
                      _length(_main_xyz(p, part.pins[pos]), gland), "от ввода кабеля"))
     out["J8"] = rows
     return out
@@ -295,6 +300,8 @@ def _board_svg(p, bname, L, ox, oy, mirror, wires):
             s.append(f'<rect x="{_f(sx(bx) - hb)}" y="{_f(sy(by) - hb)}" width="{_f(2 * hb)}" '
                      f'height="{_f(2 * hb)}" class="body"/>')
             s.append(f'<circle cx="{_f(sx(bx))}" cy="{_f(sy(by))}" r="{_f(p["btn_cap_d"] / 2)}" class="cap"/>')
+        s.append(f'<text x="{_f(sx(bx))}" y="{_f(sy(by) - 2.2)}" class="tag" text-anchor="middle">'
+                 f'{mb.SW[btn_net(n)]}</text>')
         s.append(f'<text x="{_f(sx(bx))}" y="{_f(sy(by) + 0.9)}" class="name">{n}</text>')
         for k, ij in v["pins"].items():
             x, y = hole_xy(b, *ij)
@@ -502,7 +509,7 @@ def harness_md(p: dict) -> str:
               "| --- | --- | --- | --- |"]
         for n, v in L["buttons"].items():
             pn = v["pins"]
-            o.append(f"| {n} | {hole_name(b, *pn['GND'])} | {hole_name(b, *pn['SIG'])} | "
+            o.append(f"| {btn_title(n)} | {hole_name(b, *pn['GND'])} | {hole_name(b, *pn['SIG'])} | "
                      f"{hole_name(b, *pn['NC1'])}, {hole_name(b, *pn['NC2'])} -- только пайка |")
         o += ["", "Сторона пайки:", "", "| N | Откуда | Куда | Цепь | Чем | Длина, мм |",
               "| --- | --- | --- | --- | --- | --- |"]

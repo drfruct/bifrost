@@ -3,6 +3,7 @@
 import os
 import re
 import sys
+import tempfile
 import unittest
 from collections import Counter
 
@@ -195,10 +196,37 @@ class OutputTest(unittest.TestCase):
         """Every net on the board appears on the schematic at least twice: a lone label
         would be a wire to nowhere."""
         import mainboard as m
-        svg = m.schematic_svg(P)
+        svg = m.nets_svg(P)
         nets = {n for part in PARTS.values() for n in part.nets.values() if n}
         for n in nets:
             self.assertGreaterEqual(len(re.findall(rf'font-weight="bold">{re.escape(n)}</text>', svg)), 2, n)
+
+    def test_designators(self):
+        """Every document names a part the same way: designator first, as on the IEC schematic."""
+        import mainboard as m
+        self.assertEqual(m.REF, {"D": "A1", "USB": "A1", "TYPEC": "J9", "RL": "R1",
+                                 "T10": "J10", "T11": "J11"})
+        for key, ref in m.REF.items():
+            self.assertEqual(m.PARTS[key].label.split()[0], ref, key)
+        self.assertEqual(m.PARTS["D"].label, "A1 донгл")
+        self.assertEqual(m.PARTS["TYPEC"].label, "J9 Type-C")
+        self.assertEqual(m.PARTS["RL"].label, "R1 подсветка")
+        self.assertEqual(m.SW, {"BTN_SHIFT": "SW1", "BTN_STEP": "SW2", "BTN_LOCK": "SW3",
+                                "BTN_NB": "SW4", "BTN_AGC": "SW5", "BTN_AB": "SW6",
+                                "BTN_MODEM": "SW7", "BTN_MODEP": "SW8", "BTN_BANDM": "SW9",
+                                "BTN_BANDP": "SW10"})
+        self.assertEqual(m.DEST["J1"], "к A2 экрану")
+        self.assertEqual(m.DEST["J8"], "к A3 оптике (VFO)")
+
+    def test_nets_sheet_replaces_overview(self):
+        """The net-label overview is the net map now; the name schematic belongs to the IEC one."""
+        import mainboard as m
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(m.main(["x", os.path.join(ROOT, "cad", "params.csv"), d]), 0)
+            self.assertTrue(os.path.exists(os.path.join(d, "nets.svg")))
+            self.assertFalse(os.path.exists(os.path.join(d, "schematic.svg")))
+            with open(os.path.join(d, "nets.svg"), encoding="utf-8") as f:
+                self.assertIn("карта цепей", f.read())
 
     def test_bridges_are_offcuts(self):
         """Four side-by-side blobs on F-I 18-19 would join VBUS to D+."""

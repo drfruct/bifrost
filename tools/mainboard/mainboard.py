@@ -80,7 +80,7 @@ def _dongle():
     pins += [(n, _hole(r, 11), net) for n, r, net in zip(bot_pins, rows, bot)]
     # The edge VBUS pad is live (same net as the back pads); its header pin is cut so the
     # L11 socket between SCL (L10) and VDD (M11) carries nothing.
-    return _part("донгл", pins, internal=[["GND", "GND1", "GND8"]], cut=["VBUS"])
+    return _part("A1 донгл", pins, internal=[["GND", "GND1", "GND8"]], cut=["VBUS"])
 
 
 def _pcf(label, col_p1, col_p0, lines, wired_side):
@@ -128,12 +128,19 @@ PARTS = {
     # Tails soldered into the board: I2C to the PCF8575 end headers, USB to the dongle.
     "T10": _part("J10", [("SDA", "K18", "SDA"), ("SCL", "L18", "SCL"), ("INT", "M18", "INT")]),
     "T11": _part("J11", [("SDA", "K10", "SDA"), ("SCL", "L10", "SCL"), ("INT", "M10", "INT")]),
-    "USB": _part("хвост USB донгла", [("VBUS", "F18", "VBUS"), ("D+", "G18", "D+"),
+    "USB": _part("A1 хвост USB", [("VBUS", "F18", "VBUS"), ("D+", "G18", "D+"),
                                 ("D-", "H18", "D-"), ("GND", "I18", "GND")]),
-    "TYPEC": _part("провода Type-C", [("V", "F19", "VBUS"), ("D+", "G19", "D+"), ("D-", "H19", "D-"),
+    "TYPEC": _part("J9 Type-C", [("V", "F19", "VBUS"), ("D+", "G19", "D+"), ("D-", "H19", "D-"),
                               ("G", "I19", "GND")]),
-    "RL": _part("R подсветки", [("1", "D9", "LEDA"), ("2", "D13", "VBUS")]),
+    "RL": _part("R1 подсветка", [("1", "D9", "LEDA"), ("2", "D13", "VBUS")]),
 }
+
+# Designators of parts whose PARTS key is not their designator; the IEC schematic and every
+# drawing use these.
+REF = {"D": "A1", "USB": "A1", "TYPEC": "J9", "RL": "R1", "T10": "J10", "T11": "J11"}
+# Button designators follow the U2 lines: P00..P07, then P10, P11.
+SW = {PARTS["U2"].nets[pin]: f"SW{k}" for k, pin in enumerate(
+    sorted(pin for pin, net in PARTS["U2"].nets.items() if net and net.startswith("BTN_")), 1)}
 
 # Wires and bridges on the solder side, in assembly order within each net.
 WIRES = [
@@ -710,9 +717,9 @@ def wires_md(p: dict) -> str:
 
 # ---- schematic ------------------------------------------------------------------------
 
-DEST = {"J1": "к экрану", "J2": "к левой плате кнопок", "J3": "к правой плате кнопок",
+DEST = {"J1": "к A2 экрану", "J2": "к левой плате кнопок", "J3": "к правой плате кнопок",
         "J4": "к E1 Громкость", "J5": "к E2 Zoom", "J6": "к E3 NR", "J7": "к E4 Фильтр",
-        "J8": "к оптике (VFO)"}
+        "J8": "к A3 оптике (VFO)"}
 PITCH_S = 3.2   # schematic pin spacing, mm
 STUB = 7.0
 
@@ -748,13 +755,13 @@ def _sym(s, x, y, w, title, left, right, note=""):
     return h
 
 
-def schematic_svg(p: dict) -> str:
-    """Main board as a circuit diagram with net labels, A4 landscape."""
+def nets_svg(p: dict) -> str:
+    """Main board net map: every part with net labels at its pins, A4 landscape."""
     W, H = 287, 200
     s = ['<?xml version="1.0" encoding="UTF-8"?>',
          f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}mm" height="{H}mm" viewBox="0 0 {W} {H}">',
          '<style>text{font-family:Helvetica,Arial,sans-serif;fill:#000}</style>',
-         '<text x="4" y="7" font-size="3.4">Bifrost, основная плата: принципиальная схема</text>',
+         '<text x="4" y="7" font-size="3.4">Bifrost, основная плата: карта цепей</text>',
          '<text x="4" y="11.5" font-size="2.1" fill="#444">Одинаковые имена цепей у выводов -- '
          'один провод. Где он идёт по плате -- листы монтажа по этапам и wires.md.</text>']
     d = PARTS["D"]
@@ -763,11 +770,11 @@ def schematic_svg(p: dict) -> str:
             ("GND", "GND"), ("VDD OUT 3.3 В", "VDD")]
     right = [(pin, dn[pin]) for pin in ("P0.20", "P0.22", "P1.10", "P1.15", "P1.13", "P0.02",
                                         "P1.00", "P0.24", "P0.13", "P0.17", "P0.15")]
-    _sym(s, 22, 26, 34, "донгл nRF52840", left, right,
+    _sym(s, 22, 26, 34, "A1 донгл nRF52840", left, right,
          "P0.13 и P0.17 -- оба на канал A оптики")
-    _sym(s, 22, 98, 26, "гнездо Type-C", [], [("V", "VBUS"), ("D+", "D+"), ("D-", "D-"), ("G", "GND")],
+    _sym(s, 22, 98, 26, "J9 Type-C", [], [("V", "VBUS"), ("D+", "D+"), ("D-", "D-"), ("G", "GND")],
          "провода в F19-I19")
-    s.append('<text x="22" y="132" font-size="2.6" font-weight="bold">R подсветки 47-220 Ом</text>')
+    s.append('<text x="22" y="132" font-size="2.6" font-weight="bold">R1 подсветка 47-220 Ом</text>')
     s.append('<line x1="22" y1="137" x2="30" y2="137" stroke="#d00" stroke-width="0.3"/>'
              '<rect x="30" y="135.5" width="10" height="3" fill="none" stroke="#000" stroke-width="0.3"/>'
              '<line x1="40" y1="137" x2="48" y2="137" stroke="#d00" stroke-width="0.3"/>'
@@ -834,7 +841,7 @@ def main(argv):
         return 1
     os.makedirs(argv[2], exist_ok=True)
     files = [("top.svg", top_svg(p)), ("bottom.svg", bottom_svg(p)),
-             ("schematic.svg", schematic_svg(p)), ("wires.md", wires_md(p))]
+             ("nets.svg", nets_svg(p)), ("wires.md", wires_md(p))]
     sheets = [bottom_svg(p, i) for i in range(len(SHEETS))]
     files += [(f"bottom-{i + 1:02d}.svg", t) for i, t in enumerate(sheets)]
     files += [(f"bottom-pair-{k // 2 + 1}.svg", pair_svg(sheets[k], sheets[k + 1] if k + 1 < len(sheets) else ""))

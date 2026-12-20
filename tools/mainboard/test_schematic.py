@@ -52,6 +52,10 @@ class SchematicTest(unittest.TestCase):
             else:
                 self.assertEqual(crossings, 0, title)
 
+    def test_buttons_carry_designators(self):
+        self.assertIn("SW1 SHIFT", sc.sheet_svg(5))
+        self.assertIn("SW10 BAND+", sc.sheet_svg(5))
+
     def test_sheets_fit_a4(self):
         for k, (title, left, rights, wired) in enumerate(sc.sheets()):
             pts, lh, boxes = sc._place(left, rights)

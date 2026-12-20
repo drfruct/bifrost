@@ -4,7 +4,7 @@
 <text x="8" y="10" font-size="4">Основная плата, схема 1 из 6: Питание и USB</text>
 <text x="8" y="15.5" font-size="2.3" fill="#444">Точка -- соединение, пересечение без точки -- провода не соединены. Серым у вывода -- отверстие на макетке, справа -- что на другом конце шлейфа.</text>
 <rect x="30" y="34" width="44" height="24" fill="#fafafa" stroke="#000" stroke-width="0.4"/>
-<text x="52" y="32" font-size="3" text-anchor="middle" font-weight="bold">гнездо Type-C</text>
+<text x="52" y="32" font-size="3" text-anchor="middle" font-weight="bold">J9 Type-C</text>
 <line x1="74" y1="38" x2="79" y2="38" stroke="#000" stroke-width="0.35"/>
 <text x="73" y="38.9" font-size="2.6" text-anchor="end">V</text>
 <text x="74.5" y="37.2" font-size="1.7" fill="#888">F19</text>
@@ -18,7 +18,7 @@
 <text x="73" y="53.9" font-size="2.6" text-anchor="end">G</text>
 <text x="74.5" y="52.2" font-size="1.7" fill="#888">I19</text>
 <rect x="205" y="36.5" width="16" height="24" fill="#fafafa" stroke="#000" stroke-width="0.4"/>
-<text x="205" y="34.9" font-size="3" font-weight="bold">донгл, площадки оборота</text>
+<text x="205" y="34.9" font-size="3" font-weight="bold">A1 донгл, площадки оборота</text>
 <line x1="200" y1="40.5" x2="205" y2="40.5" stroke="#000" stroke-width="0.35"/>
 <text x="206" y="41.4" font-size="2.6">VBUS</text>
 <text x="200.3" y="39.7" font-size="1.7" fill="#888">F18</text>
@@ -32,7 +32,7 @@
 <text x="206" y="56.4" font-size="2.6">UGND</text>
 <text x="200.3" y="54.7" font-size="1.7" fill="#888">I18</text>
 <rect x="205" y="72.5" width="16" height="14" fill="#fafafa" stroke="#000" stroke-width="0.4"/>
-<text x="205" y="70.9" font-size="3" font-weight="bold">донгл, край</text>
+<text x="205" y="70.9" font-size="3" font-weight="bold">A1 донгл, край</text>
 <line x1="200" y1="76.5" x2="205" y2="76.5" stroke="#000" stroke-width="0.35"/>
 <text x="206" y="77.4" font-size="2.6">VDD OUT</text>
 <text x="200.3" y="75.7" font-size="1.7" fill="#888">M11</text>

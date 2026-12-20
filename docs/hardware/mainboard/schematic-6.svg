@@ -48,27 +48,27 @@
 <line x1="200" y1="45.5" x2="205" y2="45.5" stroke="#000" stroke-width="0.35"/>
 <text x="206" y="46.4" font-size="2.6">2</text>
 <text x="200.3" y="44.7" font-size="1.7" fill="#888">D1</text>
-<text x="223" y="46.4" font-size="2.4" fill="#333">SHIFT</text>
+<text x="223" y="46.4" font-size="2.4" fill="#333">SW1 SHIFT</text>
 <line x1="200" y1="50.5" x2="205" y2="50.5" stroke="#000" stroke-width="0.35"/>
 <text x="206" y="51.4" font-size="2.6">3</text>
 <text x="200.3" y="49.7" font-size="1.7" fill="#888">E1</text>
-<text x="223" y="51.4" font-size="2.4" fill="#333">STEP</text>
+<text x="223" y="51.4" font-size="2.4" fill="#333">SW2 STEP</text>
 <line x1="200" y1="55.5" x2="205" y2="55.5" stroke="#000" stroke-width="0.35"/>
 <text x="206" y="56.4" font-size="2.6">4</text>
 <text x="200.3" y="54.7" font-size="1.7" fill="#888">F1</text>
-<text x="223" y="56.4" font-size="2.4" fill="#333">LOCK</text>
+<text x="223" y="56.4" font-size="2.4" fill="#333">SW3 LOCK</text>
 <line x1="200" y1="60.5" x2="205" y2="60.5" stroke="#000" stroke-width="0.35"/>
 <text x="206" y="61.4" font-size="2.6">5</text>
 <text x="200.3" y="59.7" font-size="1.7" fill="#888">G1</text>
-<text x="223" y="61.4" font-size="2.4" fill="#333">NB</text>
+<text x="223" y="61.4" font-size="2.4" fill="#333">SW4 NB</text>
 <line x1="200" y1="65.5" x2="205" y2="65.5" stroke="#000" stroke-width="0.35"/>
 <text x="206" y="66.4" font-size="2.6">6</text>
 <text x="200.3" y="64.7" font-size="1.7" fill="#888">H1</text>
-<text x="223" y="66.4" font-size="2.4" fill="#333">AGC</text>
+<text x="223" y="66.4" font-size="2.4" fill="#333">SW5 AGC</text>
 <line x1="200" y1="70.5" x2="205" y2="70.5" stroke="#000" stroke-width="0.35"/>
 <text x="206" y="71.4" font-size="2.6">7</text>
 <text x="200.3" y="69.7" font-size="1.7" fill="#888">I1</text>
-<text x="223" y="71.4" font-size="2.4" fill="#333">A/B</text>
+<text x="223" y="71.4" font-size="2.4" fill="#333">SW6 A/B</text>
 <rect x="205" y="87.5" width="16" height="29" fill="#fafafa" stroke="#000" stroke-width="0.4"/>
 <text x="205" y="85.9" font-size="3" font-weight="bold">J3 к правой плате кнопок</text>
 <line x1="200" y1="91.5" x2="205" y2="91.5" stroke="#000" stroke-width="0.35"/>
@@ -82,19 +82,19 @@
 <line x1="200" y1="96.5" x2="205" y2="96.5" stroke="#000" stroke-width="0.35"/>
 <text x="206" y="97.4" font-size="2.6">2</text>
 <text x="200.3" y="95.7" font-size="1.7" fill="#888">B6</text>
-<text x="223" y="97.4" font-size="2.4" fill="#333">MODE-</text>
+<text x="223" y="97.4" font-size="2.4" fill="#333">SW7 MODE-</text>
 <line x1="200" y1="101.5" x2="205" y2="101.5" stroke="#000" stroke-width="0.35"/>
 <text x="206" y="102.4" font-size="2.6">3</text>
 <text x="200.3" y="100.7" font-size="1.7" fill="#888">B5</text>
-<text x="223" y="102.4" font-size="2.4" fill="#333">MODE+</text>
+<text x="223" y="102.4" font-size="2.4" fill="#333">SW8 MODE+</text>
 <line x1="200" y1="106.5" x2="205" y2="106.5" stroke="#000" stroke-width="0.35"/>
 <text x="206" y="107.4" font-size="2.6">4</text>
 <text x="200.3" y="105.7" font-size="1.7" fill="#888">B4</text>
-<text x="223" y="107.4" font-size="2.4" fill="#333">BAND-</text>
+<text x="223" y="107.4" font-size="2.4" fill="#333">SW9 BAND-</text>
 <line x1="200" y1="111.5" x2="205" y2="111.5" stroke="#000" stroke-width="0.35"/>
 <text x="206" y="112.4" font-size="2.6">5</text>
 <text x="200.3" y="110.7" font-size="1.7" fill="#888">B3</text>
-<text x="223" y="112.4" font-size="2.4" fill="#333">BAND+</text>
+<text x="223" y="112.4" font-size="2.4" fill="#333">SW10 BAND+</text>
 <line x1="170" y1="38" x2="170" y2="45.5" stroke="#1565c0" stroke-width="0.45"/>
 <line x1="79" y1="38" x2="170" y2="38" stroke="#1565c0" stroke-width="0.45"/>
 <line x1="200" y1="45.5" x2="170" y2="45.5" stroke="#1565c0" stroke-width="0.45"/>

@@ -92,6 +92,12 @@ class HarnessTest(unittest.TestCase):
                     seen.add(upin)
         self.assertEqual(len(seen), 12)
 
+    def test_buttons_carry_designators(self):
+        md = h.harness_md(P)
+        self.assertIn("SW1 SHIFT", md)
+        self.assertIn("SW10 BAND+", md)
+        self.assertIn("SW1", h.boards_svg(P, False))
+
     def test_outputs(self):
         import tempfile
         with tempfile.TemporaryDirectory() as d:

@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="287mm" height="200mm" viewBox="0 0 287 200">
 <style>text{font-family:Helvetica,Arial,sans-serif;fill:#000}</style>
-<text x="4" y="7" font-size="3.4">Bifrost, основная плата: принципиальная схема</text>
+<text x="4" y="7" font-size="3.4">Bifrost, основная плата: карта цепей</text>
 <text x="4" y="11.5" font-size="2.1" fill="#444">Одинаковые имена цепей у выводов -- один провод. Где он идёт по плате -- листы монтажа по этапам и wires.md.</text>
 <rect x="22" y="26" width="34" height="37.2" fill="#fafafa" stroke="#000" stroke-width="0.3"/>
-<text x="39" y="24.6" font-size="2.6" text-anchor="middle" font-weight="bold">донгл nRF52840</text>
+<text x="39" y="24.6" font-size="2.6" text-anchor="middle" font-weight="bold">A1 донгл nRF52840</text>
 <text x="39" y="66.2" font-size="1.9" text-anchor="middle" fill="#555">P0.13 и P0.17 -- оба на канал A оптики</text>
 <line x1="22" y1="29.6" x2="15" y2="29.6" stroke="#d00" stroke-width="0.3"/>
 <text x="23" y="30.3" font-size="1.9" text-anchor="start">VBUS (оборот)</text>
@@ -55,7 +55,7 @@
 <text x="55" y="62.3" font-size="1.9" text-anchor="end">P0.15</text>
 <text x="63.8" y="62.3" font-size="1.9" text-anchor="start" fill="#1565c0" font-weight="bold">OPT_B</text>
 <rect x="22" y="98" width="26" height="14.8" fill="#fafafa" stroke="#000" stroke-width="0.3"/>
-<text x="35" y="96.6" font-size="2.6" text-anchor="middle" font-weight="bold">гнездо Type-C</text>
+<text x="35" y="96.6" font-size="2.6" text-anchor="middle" font-weight="bold">J9 Type-C</text>
 <text x="35" y="115.8" font-size="1.9" text-anchor="middle" fill="#555">провода в F19-I19</text>
 <line x1="48" y1="101.6" x2="55" y2="101.6" stroke="#d00" stroke-width="0.3"/>
 <text x="47" y="102.3" font-size="1.9" text-anchor="end">V</text>
@@ -69,7 +69,7 @@
 <line x1="48" y1="111.2" x2="55" y2="111.2" stroke="#000" stroke-width="0.3"/>
 <text x="47" y="111.9" font-size="1.9" text-anchor="end">G</text>
 <text x="55.8" y="111.9" font-size="1.9" text-anchor="start" fill="#000" font-weight="bold">GND</text>
-<text x="22" y="132" font-size="2.6" font-weight="bold">R подсветки 47-220 Ом</text>
+<text x="22" y="132" font-size="2.6" font-weight="bold">R1 подсветка 47-220 Ом</text>
 <line x1="22" y1="137" x2="30" y2="137" stroke="#d00" stroke-width="0.3"/><rect x="30" y="135.5" width="10" height="3" fill="none" stroke="#000" stroke-width="0.3"/><line x1="40" y1="137" x2="48" y2="137" stroke="#d00" stroke-width="0.3"/><text x="21" y="137.7" font-size="1.9" text-anchor="end" fill="#d00" font-weight="bold">VBUS</text><text x="49" y="137.7" font-size="1.9" fill="#d00" font-weight="bold">LEDA</text><text x="22" y="142" font-size="1.9" fill="#555">D13 -- D9, лёжа на плате</text>
 <rect x="100" y="26" width="26" height="53.2" fill="#fafafa" stroke="#000" stroke-width="0.3"/>
 <text x="113" y="24.6" font-size="2.6" text-anchor="middle" font-weight="bold">U1 энкодеры</text>
@@ -235,7 +235,7 @@
 <line x1="188" y1="58.4" x2="195" y2="58.4" stroke="#1565c0" stroke-width="0.3"/>
 <text x="187" y="59.1" font-size="1.9" text-anchor="end">10</text>
 <text x="195.8" y="59.1" font-size="1.9" text-anchor="start" fill="#999" font-weight="bold">ключ</text>
-<text x="183" y="62.8" font-size="1.9" text-anchor="middle" fill="#555">к экрану</text>
+<text x="183" y="62.8" font-size="1.9" text-anchor="middle" fill="#555">к A2 экрану</text>
 <rect x="178" y="72" width="10" height="24.4" fill="#fafafa" stroke="#000" stroke-width="0.3"/>
 <text x="183" y="70.6" font-size="2.6" text-anchor="middle" font-weight="bold">J2</text>
 <line x1="188" y1="75.6" x2="195" y2="75.6" stroke="#000" stroke-width="0.3"/>
@@ -298,7 +298,7 @@
 <line x1="188" y1="158" x2="195" y2="158" stroke="#1565c0" stroke-width="0.3"/>
 <text x="187" y="158.7" font-size="1.9" text-anchor="end">6</text>
 <text x="195.8" y="158.7" font-size="1.9" text-anchor="start" fill="#999" font-weight="bold">ключ</text>
-<text x="183" y="162.4" font-size="1.9" text-anchor="middle" fill="#555">к оптике (VFO)</text>
+<text x="183" y="162.4" font-size="1.9" text-anchor="middle" fill="#555">к A3 оптике (VFO)</text>
 <rect x="234" y="26" width="10" height="14.8" fill="#fafafa" stroke="#000" stroke-width="0.3"/>
 <text x="239" y="24.6" font-size="2.6" text-anchor="middle" font-weight="bold">J4</text>
 <line x1="244" y1="29.6" x2="251" y2="29.6" stroke="#000" stroke-width="0.3"/>
