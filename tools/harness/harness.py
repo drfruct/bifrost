@@ -1,4 +1,4 @@
-"""Bifrost panel side: button boards, harnesses J1-J8 and the encoder wiring.
+"""Bifrost panel side: button boards, harnesses to the main board and the encoder wiring.
 
 Button boards are perfboards from the main board's batch. Seen from the component side
 with the front of the case towards the viewer, the left board (70 x 50) has letters A-X
@@ -91,6 +91,8 @@ GND_CHAIN = {"BL": [("NB", "AGC"), ("AGC", "A/B"), ("NB", "SHIFT"), ("SHIFT", "S
              "BR": [("BAND-", "BAND+"), ("BAND-", "MODE-"), ("MODE-", "MODE+")]}
 GND_ENTRY = {"BL": "NB", "BR": "BAND-"}   # the harness GND wire enters next to this button
 ENC_LABELS = ["Громкость", "Zoom", "NR", "Фильтр"]
+# Encoders share a harness in pairs: one XH plug, ground common to both.
+ENC_HEADERS = {"J4": (1, 2), "J5": (3, 4)}
 OPT_COLOURS = {"VBUS": "красный", "GND": "чёрный", "OPT_A": "зелёный", "OPT_B": "белый"}
 LCD_PIN = {"CS": "1 /CS", "RES": "2 RES", "RS": "3 RS", "SCK": "4 SCK", "SI": "5 SI",
            "VDD": "6 VDD", "LEDA": "8 LEDA"}
@@ -166,16 +168,29 @@ def harness(p: dict) -> dict:
                          _length(_main_xyz(p, part.pins[pos]), (x, y, zb)), ""))
         out[hdr] = rows
     ze = -(p["panel_t"] + p["enc_body_depth"] + p["enc_pins"])
-    pin_of = {"GND": "C", "A": "A", "B": "B", "SW": "E"}
-    for k, hdr in enumerate(["J4", "J5", "J6", "J7"]):
+    pin_of = {"A": "A", "B": "B", "SW": "E"}
+
+    def enc_xyz(k):
+        return p["enc_x1"] + (k - 1) * p["enc_pitch"], p["enc_y"], ze
+
+    for hdr, (k1, k2) in ENC_HEADERS.items():
         part = mb.PARTS[hdr]
-        ex = p["enc_x1"] + k * p["enc_pitch"]
         rows = []
         for pos in sorted(part.pins, key=int):
-            net = part.nets[pos]
-            sig = net.split("_")[-1] if net != "GND" else "GND"
-            rows.append((pos, net, part.pins[pos], f"E{k + 1} вывод {pin_of[sig]}",
-                         _length(_main_xyz(p, part.pins[pos]), (ex, p["enc_y"], ze)), ""))
+            net, hole = part.nets[pos], part.pins[pos]
+            if net == "GND":
+                # to the nearer encoder of the pair, a second wire on to the other one
+                near = min((k1, k2), key=lambda k: math.dist(_main_xyz(p, hole), enc_xyz(k)))
+                far_k = k2 if near == k1 else k1
+                link = int(math.ceil((p["enc_pitch"] + 20) / 10.0) * 10)
+                rows.append((pos, net, hole, f"E{near} вывод C, оттуда E{far_k} вывод C",
+                             _length(_main_xyz(p, hole), enc_xyz(near)),
+                             f"рогатка: провод E{near} C -- E{far_k} C, {link} мм"))
+                continue
+            e, sig = net.split("_")
+            k = int(e[1:])
+            rows.append((pos, net, hole, f"{e} вывод {pin_of[sig]}",
+                         _length(_main_xyz(p, hole), enc_xyz(k)), ""))
         out[hdr] = rows
     part = mb.PARTS["J1"]
     lcd = (p["lcd_x"], p["lcd_y"] + p["lcd_pcb_d"] / 2 - 2,
@@ -183,9 +198,6 @@ def harness(p: dict) -> dict:
     rows = []
     for pos in sorted(part.pins, key=int):
         net = part.nets[pos]
-        if net is None:
-            rows.append((pos, "ключ", part.pins[pos], "--", 0, "гнездо в корпусе заглушить"))
-            continue
         far = f"A2 экран, вывод {LCD_PIN.get(net, '7 GND' if pos == '7' else '9 LEDK')}"
         rows.append((pos, net, part.pins[pos], far, _length(_main_xyz(p, part.pins[pos]), lcd), ""))
     out["J1"] = rows
@@ -197,9 +209,6 @@ def harness(p: dict) -> dict:
     rows = []
     for pos in sorted(part.pins, key=int):
         net = part.nets[pos]
-        if net is None:
-            rows.append((pos, "ключ", part.pins[pos], "--", 0, "гнездо в корпусе заглушить"))
-            continue
         colour = "оплётка (экран)" if pos == "5" else OPT_COLOURS[net]
         rows.append((pos, net, part.pins[pos], f"A3 оптика, кабель: {colour}",
                      _length(_main_xyz(p, part.pins[pos]), gland), "от ввода кабеля"))
@@ -393,17 +402,19 @@ def encoder_svg(p: dict) -> str:
     s.append('<line x1="0" y1="7.25" x2="2.5" y2="-7.25" style="stroke:#000;stroke-width:0.25"/>')
     s.append('<text x="3.2" y="0.5" style="font-size:1.1px">перемычка C-D</text>')
     s.append('</g>')
-    rows = [("1", "GND", "C"), ("2", "A", "A"), ("3", "B", "B"), ("4", "кнопка", "E")]
+    rows = [("1", "GND", "C"), ("2 / 5", "A", "A"), ("3 / 6", "B", "B"), ("4 / 7", "кнопка", "E")]
     for k, (pos, sig, pin) in enumerate(rows):
         y = 24 + k * 8
         s.append(f'<text x="70" y="{y}" class="s">позиция {pos} ({sig}) -- вывод {pin}</text>')
-    s.append('<text x="70" y="60" class="s">шлейф: E1 -- J4, E2 -- J5, E3 -- J6, E4 -- J7</text>')
+    s.append('<text x="70" y="58" class="s">2-4 -- первый энкодер пары, 5-7 -- второй;</text>')
+    s.append('<text x="70" y="62" class="s">земля 1 -- на C обоих (рогатка).</text>')
+    s.append('<text x="70" y="68" class="s">шлейф: E1 и E2 -- J4, E3 и E4 -- J5</text>')
     s.append(f'<text x="6" y="{H - 13}" class="s">Сверху сквозь панель: ряд A-C-B -- к оператору, '
              'A слева. На этом виде снизу A справа.</text>')
     s.append(f'<text x="6" y="{H - 9}" class="s">D и E -- контакты кнопки, равноправные: любой из них '
-             'перемычкой на C, другой -- на позицию 4.</text>')
+             'перемычкой на C, другой -- на позицию 4 (у второго энкодера пары 7).</text>')
     s.append(f'<text x="6" y="{H - 5}" class="s">Ручка считает не в ту сторону -- поменять местами '
-             'провода позиций 2 и 3.</text>')
+             'провода позиций 2 и 3 (у второго 5 и 6).</text>')
     s.append("</svg>")
     return "\n".join(s) + "\n"
 
@@ -420,11 +431,14 @@ def encoder_chain(p: dict) -> list:
         links.setdefault(c, []).append(a)
     ec_pin = {"GND": "C (+D)", "A": "A", "B": "B", "SW": "E"}
     out = []
-    for k, hdr in enumerate(["J4", "J5", "J6", "J7"]):
+    for k in range(1, 5):
+        hdr = next(j for j, pair in ENC_HEADERS.items() if k in pair)
         part = mb.PARTS[hdr]
         rows = []
         for pos in sorted(part.pins, key=int):
             net, hole = part.nets[pos], part.pins[pos]
+            if net != "GND" and not net.startswith(f"E{k}_"):
+                continue
             sig = "GND" if net == "GND" else net.split("_")[-1]
             upin, uhole = u_of[net]
             if uhole in links.get(hole, []):
@@ -434,7 +448,7 @@ def encoder_chain(p: dict) -> list:
             else:
                 how = "общая земля"
             rows.append((ec_pin[sig], pos, net, hole, upin, uhole, how))
-        out.append((f"E{k + 1}", ENC_LABELS[k], hdr, rows))
+        out.append((f"E{k}", ENC_LABELS[k - 1], hdr, rows))
     return out
 
 
@@ -476,7 +490,8 @@ def encoders_svg(p: dict) -> str:
         "U1 (адрес 0x20) по любому изменению опускает INT, донгл читает 16 линий по I2C:",
         f"SDA -> {dn.get('SDA', '?')}, SCL -> {dn.get('SCL', '?')}, INT -> {dn.get('INT', '?')} донгла "
         "(хвост J10 на торцевой разъём U1).",
-        "Пунктир -- общая земля: позиции 1 разъёмов J4-J7 соединены цепочкой и идут на GND U1 (M19).",
+        f"Пунктир -- общая земля: позиции 1 J4 и J5 соединены цепочкой и идут на GND U1 "
+        f"({mb.PARTS['U1'].pins['GND_1']}).",
         "На панели E1-E4 -- ряд у заднего края справа от экрана, E1 ближе всех к экрану.",
     ]:
         s.append(f'<text x="6" y="{y}" class="s">{line}</text>')
@@ -486,8 +501,9 @@ def encoders_svg(p: dict) -> str:
 
 
 TITLES = {"J1": "J1 -- экран", "J2": "J2 -- левая плата кнопок", "J3": "J3 -- правая плата кнопок",
-          "J4": "J4 -- E1, Громкость", "J5": "J5 -- E2, Zoom", "J6": "J6 -- E3, NR",
-          "J7": "J7 -- E4, Фильтр", "J8": "J8 -- оптика (VFO)"}
+          "J4": "J4 -- E1 Громкость и E2 Zoom", "J5": "J5 -- E3 NR и E4 Фильтр",
+          "J8": "J8 -- оптика (VFO)"}
+XH_KIND = {"v": "прямой", "r-": "угловой", "r+": "угловой"}
 
 
 def harness_md(p: dict) -> str:
@@ -519,26 +535,36 @@ def harness_md(p: dict) -> str:
                      f"{int(math.ceil((ln + 10) / 5) * 5) if kind != 'перемычка' else '--'} |")
         o.append("")
     o += ["## Шлейфы", "",
-          "Конец у основной платы -- корпус Dupont на её разъёме; позиция 1 -- квадрат на",
-          "`../mainboard/top.pdf`. J1 и J8: на плате гнездо, на шлейфе штыри (перемычки",
-          "папа-мама); остальные: на плате штыри, на шлейфе гнёзда (мама-мама).", ""]
-    for hdr in ("J2", "J3", "J4", "J5", "J6", "J7", "J1", "J8"):
+          "Конец у основной платы -- вилка JST XH (корпус с обжатыми контактами) на её разъёме",
+          "XH. Вилка входит только одной стороной: защёлка к защёлке. Позиция 1 -- квадрат на",
+          "`../mainboard/top.pdf` и треугольник на корпусе разъёма.", ""]
+    for hdr in ("J2", "J3", "J4", "J5", "J1", "J8"):
         part = mb.PARTS[hdr]
         n = len(part.pins)
         o += [f"### {TITLES[hdr]}", "",
-              f"Корпус Dupont 1x{n}, {'штыри' if part.socket else 'гнёзда'}"
-              + (f", позиция {n} -- ключ" if part.key else "") + ".", "",
+              f"Вилка XH на {n}, разъём на плате {XH_KIND[part.xh]}.", "",
               "| Позиция | Цепь | Основная плата | Другой конец | Длина, мм | Примечание |",
               "| --- | --- | --- | --- | --- | --- |"]
         for pos, net, hole, far, ln, note in hs[hdr]:
             o.append(f"| {pos} | {net} | {hole} | {far} | {ln or '--'} | {note} |")
-        if hdr in ("J4", "J5", "J6", "J7"):
-            o += ["", "На энкодере: перемычка с C на один из выводов кнопки (D), см. `encoder.svg`."]
+        if hdr in ENC_HEADERS:
+            o += ["", "На каждом энкодере: перемычка с C на один из выводов кнопки (D), см.",
+                  "`encoder.svg`. Земля одна на пару: провод позиции 1 идёт на C ближнего",
+                  "энкодера, оттуда второй провод на C дальнего."]
         if hdr == "J8":
-            o += ["", "Кабель оптики обрезать на эту длину от ввода, провода срастить с перемычками",
-                  "папа-мама (штырём к разъёму) под термоусадку. Цвета -- по наклейке энкодера",
-                  "(владелец, 2026-12-18)."]
+            o += ["", "Кабель оптики обрезать на эту длину от ввода, провода срастить с проводами",
+                  "вилки XH под термоусадку. Цвета -- по наклейке энкодера (владелец, 2026-12-18)."]
         o.append("")
+    usb = mb.PARTS["J12"]
+    o += ["### J12 -- USB от гнезда J9 Type-C", "",
+          "Вилка XH на 4, разъём на плате прямой. Провода паяются на площадки платки J9:",
+          "V, D+, D-, G. D+ и D- скрутить между собой, длина -- до 15-20 см.", "",
+          "| Позиция | Цепь | Основная плата | Другой конец |", "| --- | --- | --- | --- |"]
+    pad = {"VBUS": "V", "D+": "D+", "D-": "D-", "GND": "G"}
+    for pos in sorted(usb.pins, key=int):
+        net = usb.nets[pos]
+        o.append(f"| {pos} | {net} | {usb.pins[pos]} | J9, площадка {pad[net]} |")
+    o.append("")
     return "\n".join(o)
 
 

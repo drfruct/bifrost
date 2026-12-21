@@ -41,7 +41,7 @@ make log      # читать USB-лог прошивки
 make monitor  # MIDI-монитор (tools/midimon), ARGS='Bifrost 30' -- слушать 30 с
 make panel    # шаблон сверления панели и подложка из cad/params.csv
 make mainboard # раскладка основной платы 1:1 и таблица проводов
-make harness  # платы кнопок 1:1, шлейфы J1-J8, распайка EC11
+make harness  # платы кнопок 1:1, шлейфы J1-J5, J8, J12, распайка EC11
 make schematic # схема всего пульта по IEC 60617 (schemdraw в .venv, ставится сам)
 make pack     # всё для печати на бумаге: docs/hardware/print-pack*.pdf
 make clean    # почистить

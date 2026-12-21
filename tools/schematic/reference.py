@@ -15,7 +15,7 @@ sys.path[:0] = [os.path.join(HERE, "..", "mainboard"), os.path.join(HERE, "..", 
 import harness as h  # noqa: E402
 import mainboard as mb  # noqa: E402
 
-TYPEC_PIN = {"V": "VBUS", "D+": "D+", "D-": "D-", "G": "GND"}
+USB_NETS = ["VBUS", "D+", "D-", "GND"]          # J9 Type-C pins, cabled to J12 1-4
 TAIL_OF = {"T10": "U1", "T11": "U2"}           # I2C tail -> module it plugs into
 OPT_PIN = {"VBUS": "VCC", "GND": "GND", "OPT_A": "A", "OPT_B": "B"}
 LCD_UNUSED = ["10", "11", "12", "13"]          # IC_SCK, IC_CS, IC_SDO, IC_SDI: font chip, not wired
@@ -30,8 +30,6 @@ def symbol_pin(key: str, pin: str):
     for g in part.internal:
         if pin in g:
             return ref, g[0]
-    if key == "TYPEC":
-        return ref, TYPEC_PIN[pin]
     if key in ("U1", "U2") and pin[:4] in ("GND_", "VDD_"):
         return ref, pin[:3]
     return ref, pin
@@ -51,6 +49,8 @@ def _nets() -> dict:
         if key in TAIL_OF:                       # module side of the I2C tail
             for pin, net in part.nets.items():
                 add(net, (TAIL_OF[key], pin))
+    for net in USB_NETS:                         # the Type-C socket in the back wall
+        add(net, ("J9", net))
     for net, sw in mb.SW.items():
         add(net, (sw, "1"))
         add("GND", (sw, "2"))
@@ -76,7 +76,7 @@ def expected() -> set:
 
 
 def expected_nc() -> set:
-    """Pins drawn with a not-connected mark (key positions of connectors included)."""
+    """Pins drawn with a not-connected mark."""
     out = set()
     for key, part in mb.PARTS.items():
         for pin, net in part.nets.items():

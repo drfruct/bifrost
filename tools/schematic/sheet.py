@@ -33,8 +33,8 @@ ORIGIN_MM = (8.0, 16.0)              # grid (0, 0) inside the area
 TITLE_BOX = (187.0, 180.0, 287.0, 200.0)   # x0, y0, x1, y1 in area mm
 PRODUCT = "Bifrost, пульт: схема электрическая принципиальная"
 STANDARD = "IEC 60617"
-DATE = "2026-12-20"
-REVISION = "1"
+DATE = "2026-12-21"
+REVISION = "2"
 
 PT = 7.2                             # schemdraw points per grid cell at 0.1 inch per unit
 MM_PER_PT = 25.4 / 72

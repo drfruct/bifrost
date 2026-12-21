@@ -7,33 +7,33 @@
 <text x="52" y="32" font-size="3" text-anchor="middle" font-weight="bold">A1 донгл nRF52840</text>
 <line x1="74" y1="38" x2="79" y2="38" stroke="#000" stroke-width="0.35"/>
 <text x="73" y="38.9" font-size="2.6" text-anchor="end">P0.20</text>
-<text x="74.5" y="37.2" font-size="1.7" fill="#888">O17</text>
+<text x="74.5" y="37.2" font-size="1.7" fill="#888">Q15</text>
 <line x1="74" y1="43" x2="79" y2="43" stroke="#000" stroke-width="0.35"/>
 <text x="73" y="43.9" font-size="2.6" text-anchor="end">P0.22</text>
-<text x="74.5" y="42.2" font-size="1.7" fill="#888">P17</text>
+<text x="74.5" y="42.2" font-size="1.7" fill="#888">Q16</text>
 <line x1="74" y1="48" x2="79" y2="48" stroke="#000" stroke-width="0.35"/>
 <text x="73" y="48.9" font-size="2.6" text-anchor="end">P1.10</text>
-<text x="74.5" y="47.2" font-size="1.7" fill="#888">T11</text>
+<text x="74.5" y="47.2" font-size="1.7" fill="#888">K20</text>
 <rect x="205" y="36.5" width="16" height="29" fill="#fafafa" stroke="#000" stroke-width="0.4"/>
 <text x="205" y="34.9" font-size="3" font-weight="bold">U1 PCF8575, 0x20</text>
 <line x1="200" y1="40.5" x2="205" y2="40.5" stroke="#000" stroke-width="0.35"/>
 <text x="206" y="41.4" font-size="2.6">SDA</text>
-<text x="200.3" y="39.7" font-size="1.7" fill="#888">K18</text>
+<text x="200.3" y="39.7" font-size="1.7" fill="#888">R11</text>
 <line x1="200" y1="45.5" x2="205" y2="45.5" stroke="#000" stroke-width="0.35"/>
 <text x="206" y="46.4" font-size="2.6">SCL</text>
-<text x="200.3" y="44.7" font-size="1.7" fill="#888">L18</text>
+<text x="200.3" y="44.7" font-size="1.7" fill="#888">R12</text>
 <line x1="200" y1="50.5" x2="205" y2="50.5" stroke="#000" stroke-width="0.35"/>
 <text x="206" y="51.4" font-size="2.6">INT</text>
-<text x="200.3" y="49.7" font-size="1.7" fill="#888">M18</text>
+<text x="200.3" y="49.7" font-size="1.7" fill="#888">R13</text>
 <line x1="200" y1="55.5" x2="205" y2="55.5" stroke="#000" stroke-width="0.35"/>
 <text x="206" y="56.4" font-size="2.6">VDD</text>
-<text x="200.3" y="54.7" font-size="1.7" fill="#888">N19</text>
+<text x="200.3" y="54.7" font-size="1.7" fill="#888">S14</text>
 <line x1="200" y1="55.5" x2="194" y2="55.5" stroke="#c66a00" stroke-width="0.35"/>
 <line x1="194" y1="53.5" x2="194" y2="57.5" stroke="#c66a00" stroke-width="0.5"/>
 <text x="192.8" y="56.4" font-size="2.6" text-anchor="end" fill="#c66a00" font-weight="bold">+3.3 В</text>
 <line x1="200" y1="60.5" x2="205" y2="60.5" stroke="#000" stroke-width="0.35"/>
 <text x="206" y="61.4" font-size="2.6">GND</text>
-<text x="200.3" y="59.7" font-size="1.7" fill="#888">M19</text>
+<text x="200.3" y="59.7" font-size="1.7" fill="#888">S13</text>
 <line x1="200" y1="60.5" x2="194" y2="60.5" stroke="#000" stroke-width="0.35"/>
 <line x1="194" y1="58.1" x2="194" y2="62.9" stroke="#000" stroke-width="0.35"/>
 <line x1="193.1" y1="58.9" x2="193.1" y2="62.1" stroke="#000" stroke-width="0.35"/>
@@ -42,22 +42,22 @@
 <text x="205" y="75.9" font-size="3" font-weight="bold">U2 PCF8575, 0x21</text>
 <line x1="200" y1="81.5" x2="205" y2="81.5" stroke="#000" stroke-width="0.35"/>
 <text x="206" y="82.4" font-size="2.6">SDA</text>
-<text x="200.3" y="80.7" font-size="1.7" fill="#888">K10</text>
+<text x="200.3" y="80.7" font-size="1.7" fill="#888">J11</text>
 <line x1="200" y1="86.5" x2="205" y2="86.5" stroke="#000" stroke-width="0.35"/>
 <text x="206" y="87.4" font-size="2.6">SCL</text>
-<text x="200.3" y="85.7" font-size="1.7" fill="#888">L10</text>
+<text x="200.3" y="85.7" font-size="1.7" fill="#888">J12</text>
 <line x1="200" y1="91.5" x2="205" y2="91.5" stroke="#000" stroke-width="0.35"/>
 <text x="206" y="92.4" font-size="2.6">INT</text>
-<text x="200.3" y="90.7" font-size="1.7" fill="#888">M10</text>
+<text x="200.3" y="90.7" font-size="1.7" fill="#888">J13</text>
 <line x1="200" y1="96.5" x2="205" y2="96.5" stroke="#000" stroke-width="0.35"/>
 <text x="206" y="97.4" font-size="2.6">VDD</text>
-<text x="200.3" y="95.7" font-size="1.7" fill="#888">N9</text>
+<text x="200.3" y="95.7" font-size="1.7" fill="#888">I14</text>
 <line x1="200" y1="96.5" x2="194" y2="96.5" stroke="#c66a00" stroke-width="0.35"/>
 <line x1="194" y1="94.5" x2="194" y2="98.5" stroke="#c66a00" stroke-width="0.5"/>
 <text x="192.8" y="97.4" font-size="2.6" text-anchor="end" fill="#c66a00" font-weight="bold">+3.3 В</text>
 <line x1="200" y1="101.5" x2="205" y2="101.5" stroke="#000" stroke-width="0.35"/>
 <text x="206" y="102.4" font-size="2.6">GND</text>
-<text x="200.3" y="100.7" font-size="1.7" fill="#888">M9</text>
+<text x="200.3" y="100.7" font-size="1.7" fill="#888">I13</text>
 <line x1="200" y1="101.5" x2="194" y2="101.5" stroke="#000" stroke-width="0.35"/>
 <line x1="194" y1="99.1" x2="194" y2="103.9" stroke="#000" stroke-width="0.35"/>
 <line x1="193.1" y1="99.9" x2="193.1" y2="103.1" stroke="#000" stroke-width="0.35"/>

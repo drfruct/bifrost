@@ -13,133 +13,133 @@
 <text x="13" y="34" class="s">C (+D)</text>
 <line x1="28" y1="33.2" x2="76" y2="33.2" style="stroke:#000;stroke-width:0.4"/>
 <text x="40" y="32.4" class="s">J4.1 GND</text>
-<text x="78" y="34" class="s">N27</text>
+<text x="78" y="34" class="s">AA14</text>
 <line x1="88" y1="33.2" x2="144" y2="33.2" style="stroke:#000;stroke-width:0.4"/>
 <text x="114" y="32.4" class="s">провод</text>
-<text x="146" y="34" class="s">GND (M19)</text>
+<text x="146" y="34" class="s">GND (S13)</text>
 <circle cx="10" cy="41.2" r="1" class="sig"/>
 <text x="13" y="42" class="s">A</text>
 <line x1="28" y1="41.2" x2="76" y2="41.2" style="stroke:#c00;stroke-width:0.4"/>
 <text x="40" y="40.4" class="s">J4.2 A</text>
-<text x="78" y="42" class="s">O27</text>
+<text x="78" y="42" class="s">AA15</text>
 <line x1="88" y1="41.2" x2="144" y2="41.2" style="stroke:#c00;stroke-width:0.4"/>
 <text x="114" y="40.4" class="s">перемычка</text>
-<text x="146" y="42" class="s">P00 (O26)</text>
+<text x="146" y="42" class="s">P00 (Z15)</text>
 <circle cx="10" cy="49.2" r="1" class="sig"/>
 <text x="13" y="50" class="s">B</text>
 <line x1="28" y1="49.2" x2="76" y2="49.2" style="stroke:#c00;stroke-width:0.4"/>
 <text x="40" y="48.4" class="s">J4.3 B</text>
-<text x="78" y="50" class="s">P27</text>
+<text x="78" y="50" class="s">AA16</text>
 <line x1="88" y1="49.2" x2="144" y2="49.2" style="stroke:#c00;stroke-width:0.4"/>
 <text x="114" y="48.4" class="s">перемычка</text>
-<text x="146" y="50" class="s">P01 (P26)</text>
+<text x="146" y="50" class="s">P01 (Z16)</text>
 <circle cx="10" cy="57.2" r="1" class="sig"/>
 <text x="13" y="58" class="s">E</text>
 <line x1="28" y1="57.2" x2="76" y2="57.2" style="stroke:#c00;stroke-width:0.4"/>
 <text x="40" y="56.4" class="s">J4.4 SW</text>
-<text x="78" y="58" class="s">Q27</text>
+<text x="78" y="58" class="s">AA17</text>
 <line x1="88" y1="57.2" x2="144" y2="57.2" style="stroke:#c00;stroke-width:0.4"/>
 <text x="114" y="56.4" class="s">перемычка</text>
-<text x="146" y="58" class="s">P02 (Q26)</text>
+<text x="146" y="58" class="s">P02 (Z17)</text>
 <rect x="6" y="72" width="168" height="44" style="fill:none;stroke:#bbb;stroke-width:0.2"/>
 <text x="8" y="77" class="s" style="font-weight:bold">E2 Zoom</text>
 <circle cx="10" cy="83.2" r="1" class="gnd"/>
 <text x="13" y="84" class="s">C (+D)</text>
 <line x1="28" y1="83.2" x2="76" y2="83.2" style="stroke:#000;stroke-width:0.4"/>
-<text x="40" y="82.4" class="s">J5.1 GND</text>
-<text x="78" y="84" class="s">R27</text>
-<line x1="88" y1="83.2" x2="144" y2="83.2" style="stroke:#000;stroke-width:0.4;stroke-dasharray:1 0.8"/>
-<text x="114" y="82.4" class="s">общая земля</text>
-<text x="146" y="84" class="s">GND (M19)</text>
+<text x="40" y="82.4" class="s">J4.1 GND</text>
+<text x="78" y="84" class="s">AA14</text>
+<line x1="88" y1="83.2" x2="144" y2="83.2" style="stroke:#000;stroke-width:0.4"/>
+<text x="114" y="82.4" class="s">провод</text>
+<text x="146" y="84" class="s">GND (S13)</text>
 <circle cx="10" cy="91.2" r="1" class="sig"/>
 <text x="13" y="92" class="s">A</text>
 <line x1="28" y1="91.2" x2="76" y2="91.2" style="stroke:#c00;stroke-width:0.4"/>
-<text x="40" y="90.4" class="s">J5.2 A</text>
-<text x="78" y="92" class="s">S27</text>
+<text x="40" y="90.4" class="s">J4.5 A</text>
+<text x="78" y="92" class="s">AA18</text>
 <line x1="88" y1="91.2" x2="144" y2="91.2" style="stroke:#c00;stroke-width:0.4"/>
-<text x="114" y="90.4" class="s">провод</text>
-<text x="146" y="92" class="s">P03 (R26)</text>
+<text x="114" y="90.4" class="s">перемычка</text>
+<text x="146" y="92" class="s">P03 (Z18)</text>
 <circle cx="10" cy="99.2" r="1" class="sig"/>
 <text x="13" y="100" class="s">B</text>
 <line x1="28" y1="99.2" x2="76" y2="99.2" style="stroke:#c00;stroke-width:0.4"/>
-<text x="40" y="98.4" class="s">J5.3 B</text>
-<text x="78" y="100" class="s">T27</text>
+<text x="40" y="98.4" class="s">J4.6 B</text>
+<text x="78" y="100" class="s">AA19</text>
 <line x1="88" y1="99.2" x2="144" y2="99.2" style="stroke:#c00;stroke-width:0.4"/>
-<text x="114" y="98.4" class="s">провод</text>
-<text x="146" y="100" class="s">P04 (S26)</text>
+<text x="114" y="98.4" class="s">перемычка</text>
+<text x="146" y="100" class="s">P04 (Z19)</text>
 <circle cx="10" cy="107.2" r="1" class="sig"/>
 <text x="13" y="108" class="s">E</text>
 <line x1="28" y1="107.2" x2="76" y2="107.2" style="stroke:#c00;stroke-width:0.4"/>
-<text x="40" y="106.4" class="s">J5.4 SW</text>
-<text x="78" y="108" class="s">U27</text>
+<text x="40" y="106.4" class="s">J4.7 SW</text>
+<text x="78" y="108" class="s">AA20</text>
 <line x1="88" y1="107.2" x2="144" y2="107.2" style="stroke:#c00;stroke-width:0.4"/>
-<text x="114" y="106.4" class="s">провод</text>
-<text x="146" y="108" class="s">P05 (T26)</text>
+<text x="114" y="106.4" class="s">перемычка</text>
+<text x="146" y="108" class="s">P05 (Z20)</text>
 <rect x="6" y="122" width="168" height="44" style="fill:none;stroke:#bbb;stroke-width:0.2"/>
 <text x="8" y="127" class="s" style="font-weight:bold">E3 NR</text>
 <circle cx="10" cy="133.2" r="1" class="gnd"/>
 <text x="13" y="134" class="s">C (+D)</text>
 <line x1="28" y1="133.2" x2="76" y2="133.2" style="stroke:#000;stroke-width:0.4"/>
-<text x="40" y="132.4" class="s">J6.1 GND</text>
-<text x="78" y="134" class="s">G27</text>
+<text x="40" y="132.4" class="s">J5.1 GND</text>
+<text x="78" y="134" class="s">AA3</text>
 <line x1="88" y1="133.2" x2="144" y2="133.2" style="stroke:#000;stroke-width:0.4;stroke-dasharray:1 0.8"/>
 <text x="114" y="132.4" class="s">общая земля</text>
-<text x="146" y="134" class="s">GND (M19)</text>
+<text x="146" y="134" class="s">GND (S13)</text>
 <circle cx="10" cy="141.2" r="1" class="sig"/>
 <text x="13" y="142" class="s">A</text>
 <line x1="28" y1="141.2" x2="76" y2="141.2" style="stroke:#c00;stroke-width:0.4"/>
-<text x="40" y="140.4" class="s">J6.2 A</text>
-<text x="78" y="142" class="s">H27</text>
+<text x="40" y="140.4" class="s">J5.2 A</text>
+<text x="78" y="142" class="s">AA4</text>
 <line x1="88" y1="141.2" x2="144" y2="141.2" style="stroke:#c00;stroke-width:0.4"/>
 <text x="114" y="140.4" class="s">провод</text>
-<text x="146" y="142" class="s">P06 (U26)</text>
+<text x="146" y="142" class="s">P06 (Z21)</text>
 <circle cx="10" cy="149.2" r="1" class="sig"/>
 <text x="13" y="150" class="s">B</text>
 <line x1="28" y1="149.2" x2="76" y2="149.2" style="stroke:#c00;stroke-width:0.4"/>
-<text x="40" y="148.4" class="s">J6.3 B</text>
-<text x="78" y="150" class="s">I27</text>
+<text x="40" y="148.4" class="s">J5.3 B</text>
+<text x="78" y="150" class="s">AA5</text>
 <line x1="88" y1="149.2" x2="144" y2="149.2" style="stroke:#c00;stroke-width:0.4"/>
 <text x="114" y="148.4" class="s">провод</text>
-<text x="146" y="150" class="s">P07 (V26)</text>
+<text x="146" y="150" class="s">P07 (Z22)</text>
 <circle cx="10" cy="157.2" r="1" class="sig"/>
 <text x="13" y="158" class="s">E</text>
 <line x1="28" y1="157.2" x2="76" y2="157.2" style="stroke:#c00;stroke-width:0.4"/>
-<text x="40" y="156.4" class="s">J6.4 SW</text>
-<text x="78" y="158" class="s">J27</text>
+<text x="40" y="156.4" class="s">J5.4 SW</text>
+<text x="78" y="158" class="s">AA6</text>
 <line x1="88" y1="157.2" x2="144" y2="157.2" style="stroke:#c00;stroke-width:0.4"/>
 <text x="114" y="156.4" class="s">провод</text>
-<text x="146" y="158" class="s">P10 (V19)</text>
+<text x="146" y="158" class="s">P10 (S22)</text>
 <rect x="6" y="172" width="168" height="44" style="fill:none;stroke:#bbb;stroke-width:0.2"/>
 <text x="8" y="177" class="s" style="font-weight:bold">E4 Фильтр</text>
 <circle cx="10" cy="183.2" r="1" class="gnd"/>
 <text x="13" y="184" class="s">C (+D)</text>
 <line x1="28" y1="183.2" x2="76" y2="183.2" style="stroke:#000;stroke-width:0.4"/>
-<text x="40" y="182.4" class="s">J7.1 GND</text>
-<text x="78" y="184" class="s">E27</text>
+<text x="40" y="182.4" class="s">J5.1 GND</text>
+<text x="78" y="184" class="s">AA3</text>
 <line x1="88" y1="183.2" x2="144" y2="183.2" style="stroke:#000;stroke-width:0.4;stroke-dasharray:1 0.8"/>
 <text x="114" y="182.4" class="s">общая земля</text>
-<text x="146" y="184" class="s">GND (M19)</text>
+<text x="146" y="184" class="s">GND (S13)</text>
 <circle cx="10" cy="191.2" r="1" class="sig"/>
 <text x="13" y="192" class="s">A</text>
 <line x1="28" y1="191.2" x2="76" y2="191.2" style="stroke:#c00;stroke-width:0.4"/>
-<text x="40" y="190.4" class="s">J7.2 A</text>
-<text x="78" y="192" class="s">D27</text>
+<text x="40" y="190.4" class="s">J5.5 A</text>
+<text x="78" y="192" class="s">AA7</text>
 <line x1="88" y1="191.2" x2="144" y2="191.2" style="stroke:#c00;stroke-width:0.4"/>
 <text x="114" y="190.4" class="s">провод</text>
-<text x="146" y="192" class="s">P11 (U19)</text>
+<text x="146" y="192" class="s">P11 (S21)</text>
 <circle cx="10" cy="199.2" r="1" class="sig"/>
 <text x="13" y="200" class="s">B</text>
 <line x1="28" y1="199.2" x2="76" y2="199.2" style="stroke:#c00;stroke-width:0.4"/>
-<text x="40" y="198.4" class="s">J7.3 B</text>
-<text x="78" y="200" class="s">C27</text>
+<text x="40" y="198.4" class="s">J5.6 B</text>
+<text x="78" y="200" class="s">AA8</text>
 <line x1="88" y1="199.2" x2="144" y2="199.2" style="stroke:#c00;stroke-width:0.4"/>
 <text x="114" y="198.4" class="s">провод</text>
-<text x="146" y="200" class="s">P12 (T19)</text>
+<text x="146" y="200" class="s">P12 (S20)</text>
 <circle cx="10" cy="207.2" r="1" class="sig"/>
 <text x="13" y="208" class="s">E</text>
 <line x1="28" y1="207.2" x2="76" y2="207.2" style="stroke:#c00;stroke-width:0.4"/>
-<text x="40" y="206.4" class="s">J7.4 SW</text>
-<text x="78" y="208" class="s">B27</text>
+<text x="40" y="206.4" class="s">J5.7 SW</text>
+<text x="78" y="208" class="s">AA9</text>
 <line x1="88" y1="207.2" x2="144" y2="207.2" style="stroke:#c00;stroke-width:0.4"/>
 <text x="114" y="206.4" class="s">провод</text>
 <text x="146" y="208" class="s">P13 (S19)</text>
@@ -148,6 +148,6 @@
 <text x="6" y="237.0" class="s">Подтяжка к 3.3 В внутри PCF8575 (около 100 мкА), резисторы не нужны.</text>
 <text x="6" y="241.5" class="s">U1 (адрес 0x20) по любому изменению опускает INT, донгл читает 16 линий по I2C:</text>
 <text x="6" y="246.0" class="s">SDA -> P0.20, SCL -> P0.22, INT -> P1.10 донгла (хвост J10 на торцевой разъём U1).</text>
-<text x="6" y="250.5" class="s">Пунктир -- общая земля: позиции 1 разъёмов J4-J7 соединены цепочкой и идут на GND U1 (M19).</text>
+<text x="6" y="250.5" class="s">Пунктир -- общая земля: позиции 1 J4 и J5 соединены цепочкой и идут на GND U1 (S13).</text>
 <text x="6" y="255.0" class="s">На панели E1-E4 -- ряд у заднего края справа от экрана, E1 ближе всех к экрану.</text>
 </svg>

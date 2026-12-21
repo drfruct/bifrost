@@ -22,17 +22,19 @@ P = load_params(os.path.join(ROOT, "cad", "params.csv"))
 DONGLE_TOP = ["GND", None, None, "SCK", "SI", "SCL", "SDA", "OPT_A", "OPT_B", "OPT_A"]
 DONGLE_BOTTOM = ["GND", "INT", "RES", "CS", "RS", None, None, "GND", "VDD", None]
 
-# Harness pinouts from the spec section "Шлейфы панели"; None = key position.
+# Harness pinouts from the spec section "Шлейфы панели".
 HARNESSES = {
-    "J1": ["CS", "RES", "RS", "SCK", "SI", "VDD", "GND", "LEDA", "GND", None],
+    "J1": ["CS", "RES", "RS", "SCK", "SI", "VDD", "GND", "LEDA", "GND"],
     "J2": ["GND", "BTN_SHIFT", "BTN_STEP", "BTN_LOCK", "BTN_NB", "BTN_AGC", "BTN_AB"],
     "J3": ["GND", "BTN_MODEM", "BTN_MODEP", "BTN_BANDM", "BTN_BANDP"],
-    "J4": ["GND", "E1_A", "E1_B", "E1_SW"],
-    "J5": ["GND", "E2_A", "E2_B", "E2_SW"],
-    "J6": ["GND", "E3_A", "E3_B", "E3_SW"],
-    "J7": ["GND", "E4_A", "E4_B", "E4_SW"],
-    "J8": ["VBUS", "GND", "OPT_A", "OPT_B", "GND", None],
+    "J4": ["GND", "E1_A", "E1_B", "E1_SW", "E2_A", "E2_B", "E2_SW"],
+    "J5": ["GND", "E3_A", "E3_B", "E3_SW", "E4_A", "E4_B", "E4_SW"],
+    "J8": ["VBUS", "GND", "OPT_A", "OPT_B", "GND"],
+    "J12": ["VBUS", "D+", "D-", "GND"],
 }
+# XH kind of every harness header: what the owner has (2026-12-21): right-angle 5, 7, 9,
+# upright of every size.
+XH_KIND = {"J1": "r-", "J2": "r-", "J4": "r+", "J5": "r+", "J3": "v", "J8": "v", "J12": "v"}
 
 # Expander lines from the spec section "Расширители".
 U1_LINES = {"P00": "E1_A", "P01": "E1_B", "P02": "E1_SW", "P03": "E2_A", "P04": "E2_B",
@@ -58,27 +60,29 @@ class ParamsTest(unittest.TestCase):
 
 class HolesTest(unittest.TestCase):
     def test_hole_xy(self):
+        """Silkscreen: columns A-Z and AA from the left, rows 1-22 from the front."""
         self.assertEqual(tuple(round(v, 2) for v in hole_xy(P, "A1")), (6.98, 3.33))
-        self.assertEqual(tuple(round(v, 2) for v in hole_xy(P, "V27")), (73.02, 56.67))
-        self.assertEqual(tuple(round(v, 2) for v in panel_xy(P, "U14")), (130.0, 127.13))
+        self.assertEqual(tuple(round(v, 2) for v in hole_xy(P, "AA22")), (73.02, 56.67))
+        self.assertEqual(tuple(round(v, 2) for v in hole_xy(P, "B1")), (9.52, 3.33))
+        self.assertEqual(tuple(round(v, 2) for v in hole_xy(P, "A2")), (6.98, 5.87))
+        self.assertEqual(tuple(round(v, 2) for v in panel_xy(P, "N21")), (130.0, 127.13))
 
     def test_holes_on_board_and_unique(self):
         used = Counter(h for part in PARTS.values() for h in part.pins.values())
         self.assertEqual([h for h, n in used.items() if n > 1], [])
         for h in used:
-            self.assertRegex(h, r"^[A-V]([1-9]|1\d|2[0-7])$")
+            self.assertRegex(h, r"^([A-Z]|AA)([1-9]|1\d|2[0-2])$")
 
 
 class NetsTest(unittest.TestCase):
     def test_dongle_pins_match_spec(self):
         d = PARTS["D"]
-        rows = "UTSRQPONML"
         for i, net in enumerate(DONGLE_TOP):
-            hole = f"{rows[i]}17"
+            hole = f"Q{21 - i}"
             pin = [k for k, v in d.pins.items() if v == hole][0]
             self.assertEqual(d.nets[pin], net, hole)
         for i, net in enumerate(DONGLE_BOTTOM):
-            hole = f"{rows[i]}11"
+            hole = f"K{21 - i}"
             pin = [k for k, v in d.pins.items() if v == hole][0]
             self.assertEqual(d.nets[pin], net, hole)
 
@@ -103,36 +107,53 @@ class NetsTest(unittest.TestCase):
     def test_harness_pinouts(self):
         for name, nets in HARNESSES.items():
             part = PARTS[name]
-            self.assertEqual([part.nets[str(i + 1)] for i in range(len(nets))], nets, name)
+            self.assertEqual([part.nets[str(i + 1)] for i in range(len(part.pins))], nets, name)
 
-    def test_power_connectors_keyed(self):
-        wired = {h for w in WIRES for h in w}
-        for name in ("J1", "J8"):
+    def test_headers_are_xh_the_owner_has(self):
+        """Every harness header is an XH of a kind the owner has: right-angle only in 5, 7
+        and 9 positions, upright in any size. No key positions: XH is keyed itself."""
+        import mainboard as m
+        self.assertEqual(set(m.HEADERS), set(HARNESSES))
+        for name, kind in XH_KIND.items():
             part = PARTS[name]
-            last = str(len(part.pins))
-            self.assertIsNone(part.nets[last], name)
-            self.assertTrue(part.key, name)
-            self.assertNotIn(part.pins[last], wired, name)
+            self.assertEqual(part.xh, kind, name)
+            if kind.startswith("r"):
+                self.assertIn(len(part.pins), (5, 7, 9), name)
+            self.assertNotIn(None, part.nets.values(), name)
 
-    def test_power_headers_are_sockets(self):
-        """A smaller Dupont housing seats on part of a longer pin header, so a key cannot
-        keep the other harnesses off the 5 V ones (review 2026-12-17). The board side of
-        J1 and J8 is a socket, every other harness header is pins: no harness but their
-        own can mate with them."""
-        for name in ("J1", "J8"):
-            self.assertTrue(PARTS[name].socket, name)
-        for name in ("J2", "J3", "J4", "J5", "J6", "J7"):
-            self.assertFalse(PARTS[name].socket, name)
+    def test_right_angle_bodies_off_the_board(self):
+        """The body of a right-angle XH stands past the board edge, the legs in the edge
+        column: towards the module sockets in columns B and Z there is only the pin row."""
+        for b in boxes(P):
+            if b.name in ("J1", "J2"):
+                self.assertLessEqual(b.x1, hole_xy(P, "A1")[0] - P["xh_r_leg"] + 1e-6, b.name)
+            if b.name in ("J4", "J5"):
+                self.assertGreaterEqual(b.x0, hole_xy(P, "AA1")[0] + P["xh_r_leg"] - 1e-6, b.name)
+
+    def test_upright_xh_has_no_room_by_the_modules(self):
+        """Why J1 and J4 are right-angle: upright, the XH shroud hits the module sockets."""
+        import mainboard as m
+        for name, sock in (("J1", "U2.pbs2"), ("J4", "U1.pbs26")):
+            old = m.PARTS[name].xh
+            m.PARTS[name].xh = "v"
+            try:
+                self.assertIn(f"collide: {sock} / {name}", check(P), name)
+            finally:
+                m.PARTS[name].xh = old
+
+    def test_usb_through_j12(self):
+        """The Type-C cable plugs into J12; the dongle tail is soldered next to it."""
+        nets = connected_nets()
+        for pin, net in (("1", "VBUS"), ("2", "D+"), ("3", "D-"), ("4", "GND")):
+            j12 = PARTS["J12"].pins[pin]
+            tail = PARTS["USB"].pins[{"1": "VBUS", "2": "D+", "3": "D-", "4": "GND"}[pin]]
+            self.assertTrue(any(j12 in g and tail in g for g in nets[net]), net)
 
     def test_dongle_vbus_pin_cut(self):
-        """The dongle edge VBUS pad is live; its header pin is cut so the L11 socket next
-        to SCL (L10) and VDD (M11) stays dead."""
+        """The dongle edge VBUS pad is live; its header pin is cut so the K12 socket next
+        to SCL (J12) and VDD (K13) stays dead."""
         self.assertIn("VBUS", PARTS["D"].cut)
         self.assertIsNone(PARTS["D"].nets["VBUS"])
-
-    def test_pin_counts_unique(self):
-        counts = [len(PARTS[n].pins) for n in ("J1", "J2", "J3", "J4", "J8")]
-        self.assertEqual(len(set(counts)), len(counts), counts)
 
     def test_shield_goes_to_dongle_ground(self):
         shield = PARTS["J8"].pins["5"]
@@ -204,12 +225,11 @@ class OutputTest(unittest.TestCase):
     def test_designators(self):
         """Every document names a part the same way: designator first, as on the IEC schematic."""
         import mainboard as m
-        self.assertEqual(m.REF, {"D": "A1", "USB": "A1", "TYPEC": "J9", "RL": "R1",
-                                 "T10": "J10", "T11": "J11"})
+        self.assertEqual(m.REF, {"D": "A1", "USB": "A1", "RL": "R1", "T10": "J10", "T11": "J11"})
         for key, ref in m.REF.items():
             self.assertEqual(m.PARTS[key].label.split()[0], ref, key)
         self.assertEqual(m.PARTS["D"].label, "A1 донгл")
-        self.assertEqual(m.PARTS["TYPEC"].label, "J9 Type-C")
+        self.assertEqual(m.PARTS["J12"].label, "J12 USB")
         self.assertEqual(m.PARTS["RL"].label, "R1 подсветка")
         self.assertEqual(m.SW, {"BTN_SHIFT": "SW1", "BTN_STEP": "SW2", "BTN_LOCK": "SW3",
                                 "BTN_NB": "SW4", "BTN_AGC": "SW5", "BTN_AB": "SW6",
@@ -229,26 +249,26 @@ class OutputTest(unittest.TestCase):
                 self.assertIn("карта цепей", f.read())
 
     def test_bridges_are_offcuts(self):
-        """Four side-by-side blobs on F-I 18-19 would join VBUS to D+."""
+        """Side-by-side blobs on the USB rows would join VBUS to D+."""
         self.assertNotIn("капл", wires_md(P))
 
     def test_resistor_wires_in_display_stage(self):
         """The backlight resistor goes in with the display; a wire to its hole soldered
         earlier would plug the hole and leave 5 V on a loose end."""
         rows = [r for r in wires_md(P).splitlines() if re.match(r"^\| \d+ \|", r)]
-        touching = [r for r in rows if "| D9 |" in r or "| D13 |" in r]
+        touching = [r for r in rows if any(f"| {h} |" in r for h in PARTS["RL"].pins.values())]
         self.assertEqual(len(touching), 2)
         for r in touching:
             self.assertIn("| экран |", r)
 
     def test_holes_and_pins_in_separate_columns(self):
-        """Hole U2 and module U2 must not read alike."""
+        """Hole J12 and connector J12 must not read alike."""
         self.assertIn("| Откуда | Вывод | Куда | Вывод |", wires_md(P))
 
     def test_follows_board_width(self):
         q = dict(P, main_w=100, main_grid_x0=(100 - 26 * P["main_pitch"]) / 2)
         self.assertEqual(tuple(round(v, 2) for v in hole_xy(q, "A1")), (16.98, 3.33))
-        self.assertEqual(tuple(round(v, 2) for v in panel_xy(q, "U14")), (130.0, 127.13))
+        self.assertEqual(tuple(round(v, 2) for v in panel_xy(q, "N21")), (130.0, 127.13))
         self.assertEqual(check(q), [])
 
 

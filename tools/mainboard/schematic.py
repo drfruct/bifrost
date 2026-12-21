@@ -43,7 +43,7 @@ def _tail(t, u):
          dict(label="GND", net="GND", hole=mb.PARTS[u].pins["GND_1" if u == "U1" else "GND_0"], far="")]
 
 
-ENC_FAR = {"GND": "C и D", "A": "A", "B": "B", "SW": "E"}
+ENC_FAR = {"A": "A", "B": "B", "SW": "E"}
 LCD_FAR = {"CS": "1 /CS", "RES": "2 RES", "RS": "3 RS", "SCK": "4 SCK", "SI": "5 SI",
            "VDD": "6 VDD", "LEDA": "8 LEDA"}
 OPT_FAR = {"VBUS": "красный", "OPT_A": "зелёный", "OPT_B": "белый"}
@@ -54,9 +54,20 @@ def _header(name, far):
     out = []
     for pin in sorted(part.pins, key=int):
         net = part.nets[pin]
-        out.append(dict(label=pin, net=net if net else ("ключ" if part.key else None),
-                        hole=part.pins[pin], far=far(pin, net)))
+        out.append(dict(label=pin, net=net, hole=part.pins[pin], far=far(pin, net)))
     return dict(name=name, title=f"{name} {mb.DEST[name]}", pins=out)
+
+
+def _enc_far(name):
+    """Far end of an encoder pair harness: GND to C and D of both, a line to its leg."""
+    encs = sorted({n.split("_")[0] for n in mb.PARTS[name].nets.values() if n != "GND"})
+
+    def far(pin, net):
+        if net == "GND":
+            return " и ".join(encs) + ": C и D"
+        e, sig = net.split("_")
+        return f"{e} {ENC_FAR[sig]}"
+    return far
 
 
 def _btn_far(pin, net):
@@ -72,12 +83,12 @@ def sheets():
     d = "D"
     return [
         ("Питание и USB",
-         dict(name="TYPEC", title="J9 Type-C", pins=[
-             dict(label="V", net="VBUS", hole="F19", far=""), dict(label="D+", net="D+", hole="G19", far=""),
-             dict(label="D-", net="D-", hole="H19", far=""), dict(label="G", net="GND", hole="I19", far="")]),
+         dict(name="J12", title="J12 USB, кабель от J9 Type-C", pins=[
+             dict(label=f"{pin} {net}", net=net, hole=mb.PARTS["J12"].pins[pin], far="")
+             for pin, net in sorted(mb.PARTS["J12"].nets.items())]),
          [dict(name="USB", title="A1 донгл, площадки оборота", pins=[
-             dict(label="VBUS", net="VBUS", hole="F18", far=""), dict(label="D+", net="D+", hole="G18", far=""),
-             dict(label="D-", net="D-", hole="H18", far=""), dict(label="UGND", net="GND", hole="I18", far="")]),
+             dict(label="UGND" if pin == "GND" else pin, net=net, hole=mb.PARTS["USB"].pins[pin], far="")
+             for pin, net in mb.PARTS["USB"].nets.items()]),
           dict(name="DV", title="A1 донгл, край", pins=[
               _pin(d, "VDD_OUT", "VDD OUT", "питает U1, U2, экран"), _pin(d, "GND", "GND")])],
          {"VBUS", "GND"}),
@@ -97,8 +108,7 @@ def sheets():
         ("Энкодеры",
          dict(name="U1", title="U1 PCF8575, 0x20", pins=_u("U1", ["P00", "P01", "P02", "P03", "P04", "P05",
                                                                    "P06", "P07", "P10", "P11", "P12", "P13"])),
-         [_header(j, lambda pin, net, k=k: ("E%d " % k) + ENC_FAR["GND" if net == "GND" else net.split("_")[-1]])
-          for k, j in enumerate(["J4", "J5", "J6", "J7"], 1)],
+         [_header(j, _enc_far(j)) for j in ("J4", "J5")],
          set()),
         ("Кнопки",
          dict(name="U2", title="U2 PCF8575, 0x21", pins=_u("U2", ["P00", "P01", "P02", "P03", "P04", "P05",
@@ -133,7 +143,7 @@ def _wired(left, rights, power_wired):
             nets.setdefault(pn["net"], []).append(("L", i))
     for b in rights:
         for i, pn in enumerate(b["pins"]):
-            if pn["net"] and pn["net"] != "ключ":
+            if pn["net"]:
                 nets.setdefault(pn["net"], []).append((b["name"], i))
     out = {}
     for n, ends in nets.items():
@@ -243,15 +253,15 @@ def sheet_svg(k: int) -> str:
             if pn.get("far"):
                 s.append(f'<text x="{_f(RIGHT_X + RIGHT_W + 2)}" y="{_f(y + 0.9)}" font-size="2.4" fill="#333">{pn["far"]}</text>')
             net = pn["net"]
-            if net == "ключ":
-                s.append(f'<text x="{_f(x - 1)}" y="{_f(y + 0.9)}" font-size="2.2" text-anchor="end" fill="#999">ключ</text>')
-            elif net in ("GND", "VDD", "VBUS") and net not in power_wired:
+            if net in ("GND", "VDD", "VBUS") and net not in power_wired:
                 s += _symbol(net, x, y, -1)
             elif net == "LEDA":   # backlight resistor from +5 V
                 rx = x - 22
                 s.append(f'<line x1="{_f(x)}" y1="{_f(y)}" x2="{_f(rx + 10)}" y2="{_f(y)}" stroke="#c00" stroke-width="0.35"/>')
                 s.append(f'<rect x="{_f(rx)}" y="{_f(y - 1.3)}" width="10" height="2.6" fill="#fff" stroke="#000" stroke-width="0.35"/>')
-                s.append(f'<text x="{_f(rx + 5)}" y="{_f(y - 2)}" font-size="2" text-anchor="middle">R 47-220 Ом (D9-D13)</text>')
+                rl = mb.PARTS["RL"].pins
+                s.append(f'<text x="{_f(rx + 5)}" y="{_f(y - 2)}" font-size="2" text-anchor="middle">'
+                         f'R 47-220 Ом ({rl["1"]}-{rl["2"]})</text>')
                 s += _symbol("VBUS", rx, y, -1)
     # wires
     for n, ends in net_ends.items():

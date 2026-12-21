@@ -56,7 +56,7 @@
 <text x="63.8" y="62.3" font-size="1.9" text-anchor="start" fill="#1565c0" font-weight="bold">OPT_B</text>
 <rect x="22" y="98" width="26" height="14.8" fill="#fafafa" stroke="#000" stroke-width="0.3"/>
 <text x="35" y="96.6" font-size="2.6" text-anchor="middle" font-weight="bold">J9 Type-C</text>
-<text x="35" y="115.8" font-size="1.9" text-anchor="middle" fill="#555">провода в F19-I19</text>
+<text x="35" y="115.8" font-size="1.9" text-anchor="middle" fill="#555">кабель с вилкой XH в J12 (S6-S9)</text>
 <line x1="48" y1="101.6" x2="55" y2="101.6" stroke="#d00" stroke-width="0.3"/>
 <text x="47" y="102.3" font-size="1.9" text-anchor="end">V</text>
 <text x="55.8" y="102.3" font-size="1.9" text-anchor="start" fill="#d00" font-weight="bold">VBUS</text>
@@ -70,7 +70,7 @@
 <text x="47" y="111.9" font-size="1.9" text-anchor="end">G</text>
 <text x="55.8" y="111.9" font-size="1.9" text-anchor="start" fill="#000" font-weight="bold">GND</text>
 <text x="22" y="132" font-size="2.6" font-weight="bold">R1 подсветка 47-220 Ом</text>
-<line x1="22" y1="137" x2="30" y2="137" stroke="#d00" stroke-width="0.3"/><rect x="30" y="135.5" width="10" height="3" fill="none" stroke="#000" stroke-width="0.3"/><line x1="40" y1="137" x2="48" y2="137" stroke="#d00" stroke-width="0.3"/><text x="21" y="137.7" font-size="1.9" text-anchor="end" fill="#d00" font-weight="bold">VBUS</text><text x="49" y="137.7" font-size="1.9" fill="#d00" font-weight="bold">LEDA</text><text x="22" y="142" font-size="1.9" fill="#555">D13 -- D9, лёжа на плате</text>
+<line x1="22" y1="137" x2="30" y2="137" stroke="#d00" stroke-width="0.3"/><rect x="30" y="135.5" width="10" height="3" fill="none" stroke="#000" stroke-width="0.3"/><line x1="40" y1="137" x2="48" y2="137" stroke="#d00" stroke-width="0.3"/><text x="21" y="137.7" font-size="1.9" text-anchor="end" fill="#d00" font-weight="bold">VBUS</text><text x="49" y="137.7" font-size="1.9" fill="#d00" font-weight="bold">LEDA</text><text x="22" y="142" font-size="1.9" fill="#555">M4 -- I4, лёжа на плате</text>
 <rect x="100" y="26" width="26" height="53.2" fill="#fafafa" stroke="#000" stroke-width="0.3"/>
 <text x="113" y="24.6" font-size="2.6" text-anchor="middle" font-weight="bold">U1 энкодеры</text>
 <text x="113" y="82.2" font-size="1.9" text-anchor="middle" fill="#555">PCF8575, адрес 0x20, A0-A2 на GND; SDA, SCL, INT -- хвостом J10 на торцевой разъём</text>
@@ -203,7 +203,7 @@
 <line x1="126" y1="163.6" x2="133" y2="163.6" stroke="#bbb" stroke-width="0.3"/>
 <text x="125" y="164.3" font-size="1.9" text-anchor="end">P17</text>
 <text x="133.8" y="164.3" font-size="1.9" text-anchor="start" fill="#999" font-weight="bold">--</text>
-<rect x="178" y="26" width="10" height="34" fill="#fafafa" stroke="#000" stroke-width="0.3"/>
+<rect x="178" y="26" width="10" height="30.8" fill="#fafafa" stroke="#000" stroke-width="0.3"/>
 <text x="183" y="24.6" font-size="2.6" text-anchor="middle" font-weight="bold">J1</text>
 <line x1="188" y1="29.6" x2="195" y2="29.6" stroke="#1565c0" stroke-width="0.3"/>
 <text x="187" y="30.3" font-size="1.9" text-anchor="end">1</text>
@@ -232,74 +232,68 @@
 <line x1="188" y1="55.2" x2="195" y2="55.2" stroke="#000" stroke-width="0.3"/>
 <text x="187" y="55.9" font-size="1.9" text-anchor="end">9</text>
 <text x="195.8" y="55.9" font-size="1.9" text-anchor="start" fill="#000" font-weight="bold">GND</text>
-<line x1="188" y1="58.4" x2="195" y2="58.4" stroke="#1565c0" stroke-width="0.3"/>
-<text x="187" y="59.1" font-size="1.9" text-anchor="end">10</text>
-<text x="195.8" y="59.1" font-size="1.9" text-anchor="start" fill="#999" font-weight="bold">ключ</text>
-<text x="183" y="62.8" font-size="1.9" text-anchor="middle" fill="#555">к A2 экрану</text>
-<rect x="178" y="72" width="10" height="24.4" fill="#fafafa" stroke="#000" stroke-width="0.3"/>
-<text x="183" y="70.6" font-size="2.6" text-anchor="middle" font-weight="bold">J2</text>
-<line x1="188" y1="75.6" x2="195" y2="75.6" stroke="#000" stroke-width="0.3"/>
-<text x="187" y="76.3" font-size="1.9" text-anchor="end">1</text>
-<text x="195.8" y="76.3" font-size="1.9" text-anchor="start" fill="#000" font-weight="bold">GND</text>
+<text x="183" y="59.6" font-size="1.9" text-anchor="middle" fill="#555">к A2 экрану</text>
+<rect x="178" y="68.8" width="10" height="24.4" fill="#fafafa" stroke="#000" stroke-width="0.3"/>
+<text x="183" y="67.4" font-size="2.6" text-anchor="middle" font-weight="bold">J2</text>
+<line x1="188" y1="72.4" x2="195" y2="72.4" stroke="#000" stroke-width="0.3"/>
+<text x="187" y="73.1" font-size="1.9" text-anchor="end">1</text>
+<text x="195.8" y="73.1" font-size="1.9" text-anchor="start" fill="#000" font-weight="bold">GND</text>
+<line x1="188" y1="75.6" x2="195" y2="75.6" stroke="#1565c0" stroke-width="0.3"/>
+<text x="187" y="76.3" font-size="1.9" text-anchor="end">2</text>
+<text x="195.8" y="76.3" font-size="1.9" text-anchor="start" fill="#1565c0" font-weight="bold">BTN_SHIFT</text>
 <line x1="188" y1="78.8" x2="195" y2="78.8" stroke="#1565c0" stroke-width="0.3"/>
-<text x="187" y="79.5" font-size="1.9" text-anchor="end">2</text>
-<text x="195.8" y="79.5" font-size="1.9" text-anchor="start" fill="#1565c0" font-weight="bold">BTN_SHIFT</text>
+<text x="187" y="79.5" font-size="1.9" text-anchor="end">3</text>
+<text x="195.8" y="79.5" font-size="1.9" text-anchor="start" fill="#1565c0" font-weight="bold">BTN_STEP</text>
 <line x1="188" y1="82" x2="195" y2="82" stroke="#1565c0" stroke-width="0.3"/>
-<text x="187" y="82.7" font-size="1.9" text-anchor="end">3</text>
-<text x="195.8" y="82.7" font-size="1.9" text-anchor="start" fill="#1565c0" font-weight="bold">BTN_STEP</text>
+<text x="187" y="82.7" font-size="1.9" text-anchor="end">4</text>
+<text x="195.8" y="82.7" font-size="1.9" text-anchor="start" fill="#1565c0" font-weight="bold">BTN_LOCK</text>
 <line x1="188" y1="85.2" x2="195" y2="85.2" stroke="#1565c0" stroke-width="0.3"/>
-<text x="187" y="85.9" font-size="1.9" text-anchor="end">4</text>
-<text x="195.8" y="85.9" font-size="1.9" text-anchor="start" fill="#1565c0" font-weight="bold">BTN_LOCK</text>
+<text x="187" y="85.9" font-size="1.9" text-anchor="end">5</text>
+<text x="195.8" y="85.9" font-size="1.9" text-anchor="start" fill="#1565c0" font-weight="bold">BTN_NB</text>
 <line x1="188" y1="88.4" x2="195" y2="88.4" stroke="#1565c0" stroke-width="0.3"/>
-<text x="187" y="89.1" font-size="1.9" text-anchor="end">5</text>
-<text x="195.8" y="89.1" font-size="1.9" text-anchor="start" fill="#1565c0" font-weight="bold">BTN_NB</text>
+<text x="187" y="89.1" font-size="1.9" text-anchor="end">6</text>
+<text x="195.8" y="89.1" font-size="1.9" text-anchor="start" fill="#1565c0" font-weight="bold">BTN_AGC</text>
 <line x1="188" y1="91.6" x2="195" y2="91.6" stroke="#1565c0" stroke-width="0.3"/>
-<text x="187" y="92.3" font-size="1.9" text-anchor="end">6</text>
-<text x="195.8" y="92.3" font-size="1.9" text-anchor="start" fill="#1565c0" font-weight="bold">BTN_AGC</text>
-<line x1="188" y1="94.8" x2="195" y2="94.8" stroke="#1565c0" stroke-width="0.3"/>
-<text x="187" y="95.5" font-size="1.9" text-anchor="end">7</text>
-<text x="195.8" y="95.5" font-size="1.9" text-anchor="start" fill="#1565c0" font-weight="bold">BTN_AB</text>
-<text x="183" y="99.2" font-size="1.9" text-anchor="middle" fill="#555">к левой плате кнопок</text>
-<rect x="178" y="108.4" width="10" height="18" fill="#fafafa" stroke="#000" stroke-width="0.3"/>
-<text x="183" y="107" font-size="2.6" text-anchor="middle" font-weight="bold">J3</text>
-<line x1="188" y1="112" x2="195" y2="112" stroke="#000" stroke-width="0.3"/>
-<text x="187" y="112.7" font-size="1.9" text-anchor="end">1</text>
-<text x="195.8" y="112.7" font-size="1.9" text-anchor="start" fill="#000" font-weight="bold">GND</text>
+<text x="187" y="92.3" font-size="1.9" text-anchor="end">7</text>
+<text x="195.8" y="92.3" font-size="1.9" text-anchor="start" fill="#1565c0" font-weight="bold">BTN_AB</text>
+<text x="183" y="96" font-size="1.9" text-anchor="middle" fill="#555">к левой плате кнопок</text>
+<rect x="178" y="105.2" width="10" height="18" fill="#fafafa" stroke="#000" stroke-width="0.3"/>
+<text x="183" y="103.8" font-size="2.6" text-anchor="middle" font-weight="bold">J3</text>
+<line x1="188" y1="108.8" x2="195" y2="108.8" stroke="#000" stroke-width="0.3"/>
+<text x="187" y="109.5" font-size="1.9" text-anchor="end">1</text>
+<text x="195.8" y="109.5" font-size="1.9" text-anchor="start" fill="#000" font-weight="bold">GND</text>
+<line x1="188" y1="112" x2="195" y2="112" stroke="#1565c0" stroke-width="0.3"/>
+<text x="187" y="112.7" font-size="1.9" text-anchor="end">2</text>
+<text x="195.8" y="112.7" font-size="1.9" text-anchor="start" fill="#1565c0" font-weight="bold">BTN_MODEM</text>
 <line x1="188" y1="115.2" x2="195" y2="115.2" stroke="#1565c0" stroke-width="0.3"/>
-<text x="187" y="115.9" font-size="1.9" text-anchor="end">2</text>
-<text x="195.8" y="115.9" font-size="1.9" text-anchor="start" fill="#1565c0" font-weight="bold">BTN_MODEM</text>
+<text x="187" y="115.9" font-size="1.9" text-anchor="end">3</text>
+<text x="195.8" y="115.9" font-size="1.9" text-anchor="start" fill="#1565c0" font-weight="bold">BTN_MODEP</text>
 <line x1="188" y1="118.4" x2="195" y2="118.4" stroke="#1565c0" stroke-width="0.3"/>
-<text x="187" y="119.1" font-size="1.9" text-anchor="end">3</text>
-<text x="195.8" y="119.1" font-size="1.9" text-anchor="start" fill="#1565c0" font-weight="bold">BTN_MODEP</text>
+<text x="187" y="119.1" font-size="1.9" text-anchor="end">4</text>
+<text x="195.8" y="119.1" font-size="1.9" text-anchor="start" fill="#1565c0" font-weight="bold">BTN_BANDM</text>
 <line x1="188" y1="121.6" x2="195" y2="121.6" stroke="#1565c0" stroke-width="0.3"/>
-<text x="187" y="122.3" font-size="1.9" text-anchor="end">4</text>
-<text x="195.8" y="122.3" font-size="1.9" text-anchor="start" fill="#1565c0" font-weight="bold">BTN_BANDM</text>
-<line x1="188" y1="124.8" x2="195" y2="124.8" stroke="#1565c0" stroke-width="0.3"/>
-<text x="187" y="125.5" font-size="1.9" text-anchor="end">5</text>
-<text x="195.8" y="125.5" font-size="1.9" text-anchor="start" fill="#1565c0" font-weight="bold">BTN_BANDP</text>
-<text x="183" y="129.2" font-size="1.9" text-anchor="middle" fill="#555">к правой плате кнопок</text>
-<rect x="178" y="138.4" width="10" height="21.2" fill="#fafafa" stroke="#000" stroke-width="0.3"/>
-<text x="183" y="137" font-size="2.6" text-anchor="middle" font-weight="bold">J8</text>
-<line x1="188" y1="142" x2="195" y2="142" stroke="#d00" stroke-width="0.3"/>
-<text x="187" y="142.7" font-size="1.9" text-anchor="end">1</text>
-<text x="195.8" y="142.7" font-size="1.9" text-anchor="start" fill="#d00" font-weight="bold">VBUS</text>
-<line x1="188" y1="145.2" x2="195" y2="145.2" stroke="#000" stroke-width="0.3"/>
-<text x="187" y="145.9" font-size="1.9" text-anchor="end">2</text>
-<text x="195.8" y="145.9" font-size="1.9" text-anchor="start" fill="#000" font-weight="bold">GND</text>
+<text x="187" y="122.3" font-size="1.9" text-anchor="end">5</text>
+<text x="195.8" y="122.3" font-size="1.9" text-anchor="start" fill="#1565c0" font-weight="bold">BTN_BANDP</text>
+<text x="183" y="126" font-size="1.9" text-anchor="middle" fill="#555">к правой плате кнопок</text>
+<rect x="178" y="135.2" width="10" height="18" fill="#fafafa" stroke="#000" stroke-width="0.3"/>
+<text x="183" y="133.8" font-size="2.6" text-anchor="middle" font-weight="bold">J8</text>
+<line x1="188" y1="138.8" x2="195" y2="138.8" stroke="#d00" stroke-width="0.3"/>
+<text x="187" y="139.5" font-size="1.9" text-anchor="end">1</text>
+<text x="195.8" y="139.5" font-size="1.9" text-anchor="start" fill="#d00" font-weight="bold">VBUS</text>
+<line x1="188" y1="142" x2="195" y2="142" stroke="#000" stroke-width="0.3"/>
+<text x="187" y="142.7" font-size="1.9" text-anchor="end">2</text>
+<text x="195.8" y="142.7" font-size="1.9" text-anchor="start" fill="#000" font-weight="bold">GND</text>
+<line x1="188" y1="145.2" x2="195" y2="145.2" stroke="#1565c0" stroke-width="0.3"/>
+<text x="187" y="145.9" font-size="1.9" text-anchor="end">3</text>
+<text x="195.8" y="145.9" font-size="1.9" text-anchor="start" fill="#1565c0" font-weight="bold">OPT_A</text>
 <line x1="188" y1="148.4" x2="195" y2="148.4" stroke="#1565c0" stroke-width="0.3"/>
-<text x="187" y="149.1" font-size="1.9" text-anchor="end">3</text>
-<text x="195.8" y="149.1" font-size="1.9" text-anchor="start" fill="#1565c0" font-weight="bold">OPT_A</text>
-<line x1="188" y1="151.6" x2="195" y2="151.6" stroke="#1565c0" stroke-width="0.3"/>
-<text x="187" y="152.3" font-size="1.9" text-anchor="end">4</text>
-<text x="195.8" y="152.3" font-size="1.9" text-anchor="start" fill="#1565c0" font-weight="bold">OPT_B</text>
-<line x1="188" y1="154.8" x2="195" y2="154.8" stroke="#000" stroke-width="0.3"/>
-<text x="187" y="155.5" font-size="1.9" text-anchor="end">5</text>
-<text x="195.8" y="155.5" font-size="1.9" text-anchor="start" fill="#000" font-weight="bold">GND</text>
-<line x1="188" y1="158" x2="195" y2="158" stroke="#1565c0" stroke-width="0.3"/>
-<text x="187" y="158.7" font-size="1.9" text-anchor="end">6</text>
-<text x="195.8" y="158.7" font-size="1.9" text-anchor="start" fill="#999" font-weight="bold">ключ</text>
-<text x="183" y="162.4" font-size="1.9" text-anchor="middle" fill="#555">к A3 оптике (VFO)</text>
-<rect x="234" y="26" width="10" height="14.8" fill="#fafafa" stroke="#000" stroke-width="0.3"/>
+<text x="187" y="149.1" font-size="1.9" text-anchor="end">4</text>
+<text x="195.8" y="149.1" font-size="1.9" text-anchor="start" fill="#1565c0" font-weight="bold">OPT_B</text>
+<line x1="188" y1="151.6" x2="195" y2="151.6" stroke="#000" stroke-width="0.3"/>
+<text x="187" y="152.3" font-size="1.9" text-anchor="end">5</text>
+<text x="195.8" y="152.3" font-size="1.9" text-anchor="start" fill="#000" font-weight="bold">GND</text>
+<text x="183" y="156" font-size="1.9" text-anchor="middle" fill="#555">к A3 оптике (VFO)</text>
+<rect x="234" y="26" width="10" height="24.4" fill="#fafafa" stroke="#000" stroke-width="0.3"/>
 <text x="239" y="24.6" font-size="2.6" text-anchor="middle" font-weight="bold">J4</text>
 <line x1="244" y1="29.6" x2="251" y2="29.6" stroke="#000" stroke-width="0.3"/>
 <text x="243" y="30.3" font-size="1.9" text-anchor="end">1</text>
@@ -313,50 +307,53 @@
 <line x1="244" y1="39.2" x2="251" y2="39.2" stroke="#1565c0" stroke-width="0.3"/>
 <text x="243" y="39.9" font-size="1.9" text-anchor="end">4</text>
 <text x="251.8" y="39.9" font-size="1.9" text-anchor="start" fill="#1565c0" font-weight="bold">E1_SW</text>
-<text x="239" y="43.6" font-size="1.9" text-anchor="middle" fill="#555">к E1 Громкость</text>
-<rect x="234" y="52.8" width="10" height="14.8" fill="#fafafa" stroke="#000" stroke-width="0.3"/>
-<text x="239" y="51.4" font-size="2.6" text-anchor="middle" font-weight="bold">J5</text>
-<line x1="244" y1="56.4" x2="251" y2="56.4" stroke="#000" stroke-width="0.3"/>
-<text x="243" y="57.1" font-size="1.9" text-anchor="end">1</text>
-<text x="251.8" y="57.1" font-size="1.9" text-anchor="start" fill="#000" font-weight="bold">GND</text>
-<line x1="244" y1="59.6" x2="251" y2="59.6" stroke="#1565c0" stroke-width="0.3"/>
-<text x="243" y="60.3" font-size="1.9" text-anchor="end">2</text>
-<text x="251.8" y="60.3" font-size="1.9" text-anchor="start" fill="#1565c0" font-weight="bold">E2_A</text>
-<line x1="244" y1="62.8" x2="251" y2="62.8" stroke="#1565c0" stroke-width="0.3"/>
-<text x="243" y="63.5" font-size="1.9" text-anchor="end">3</text>
-<text x="251.8" y="63.5" font-size="1.9" text-anchor="start" fill="#1565c0" font-weight="bold">E2_B</text>
-<line x1="244" y1="66" x2="251" y2="66" stroke="#1565c0" stroke-width="0.3"/>
-<text x="243" y="66.7" font-size="1.9" text-anchor="end">4</text>
-<text x="251.8" y="66.7" font-size="1.9" text-anchor="start" fill="#1565c0" font-weight="bold">E2_SW</text>
-<text x="239" y="70.4" font-size="1.9" text-anchor="middle" fill="#555">к E2 Zoom</text>
-<rect x="234" y="79.6" width="10" height="14.8" fill="#fafafa" stroke="#000" stroke-width="0.3"/>
-<text x="239" y="78.2" font-size="2.6" text-anchor="middle" font-weight="bold">J6</text>
-<line x1="244" y1="83.2" x2="251" y2="83.2" stroke="#000" stroke-width="0.3"/>
-<text x="243" y="83.9" font-size="1.9" text-anchor="end">1</text>
-<text x="251.8" y="83.9" font-size="1.9" text-anchor="start" fill="#000" font-weight="bold">GND</text>
-<line x1="244" y1="86.4" x2="251" y2="86.4" stroke="#1565c0" stroke-width="0.3"/>
-<text x="243" y="87.1" font-size="1.9" text-anchor="end">2</text>
-<text x="251.8" y="87.1" font-size="1.9" text-anchor="start" fill="#1565c0" font-weight="bold">E3_A</text>
-<line x1="244" y1="89.6" x2="251" y2="89.6" stroke="#1565c0" stroke-width="0.3"/>
-<text x="243" y="90.3" font-size="1.9" text-anchor="end">3</text>
-<text x="251.8" y="90.3" font-size="1.9" text-anchor="start" fill="#1565c0" font-weight="bold">E3_B</text>
-<line x1="244" y1="92.8" x2="251" y2="92.8" stroke="#1565c0" stroke-width="0.3"/>
-<text x="243" y="93.5" font-size="1.9" text-anchor="end">4</text>
-<text x="251.8" y="93.5" font-size="1.9" text-anchor="start" fill="#1565c0" font-weight="bold">E3_SW</text>
-<text x="239" y="97.2" font-size="1.9" text-anchor="middle" fill="#555">к E3 NR</text>
-<rect x="234" y="106.4" width="10" height="14.8" fill="#fafafa" stroke="#000" stroke-width="0.3"/>
-<text x="239" y="105" font-size="2.6" text-anchor="middle" font-weight="bold">J7</text>
-<line x1="244" y1="110" x2="251" y2="110" stroke="#000" stroke-width="0.3"/>
-<text x="243" y="110.7" font-size="1.9" text-anchor="end">1</text>
-<text x="251.8" y="110.7" font-size="1.9" text-anchor="start" fill="#000" font-weight="bold">GND</text>
-<line x1="244" y1="113.2" x2="251" y2="113.2" stroke="#1565c0" stroke-width="0.3"/>
-<text x="243" y="113.9" font-size="1.9" text-anchor="end">2</text>
-<text x="251.8" y="113.9" font-size="1.9" text-anchor="start" fill="#1565c0" font-weight="bold">E4_A</text>
-<line x1="244" y1="116.4" x2="251" y2="116.4" stroke="#1565c0" stroke-width="0.3"/>
-<text x="243" y="117.1" font-size="1.9" text-anchor="end">3</text>
-<text x="251.8" y="117.1" font-size="1.9" text-anchor="start" fill="#1565c0" font-weight="bold">E4_B</text>
-<line x1="244" y1="119.6" x2="251" y2="119.6" stroke="#1565c0" stroke-width="0.3"/>
-<text x="243" y="120.3" font-size="1.9" text-anchor="end">4</text>
-<text x="251.8" y="120.3" font-size="1.9" text-anchor="start" fill="#1565c0" font-weight="bold">E4_SW</text>
-<text x="239" y="124" font-size="1.9" text-anchor="middle" fill="#555">к E4 Фильтр</text>
+<line x1="244" y1="42.4" x2="251" y2="42.4" stroke="#1565c0" stroke-width="0.3"/>
+<text x="243" y="43.1" font-size="1.9" text-anchor="end">5</text>
+<text x="251.8" y="43.1" font-size="1.9" text-anchor="start" fill="#1565c0" font-weight="bold">E2_A</text>
+<line x1="244" y1="45.6" x2="251" y2="45.6" stroke="#1565c0" stroke-width="0.3"/>
+<text x="243" y="46.3" font-size="1.9" text-anchor="end">6</text>
+<text x="251.8" y="46.3" font-size="1.9" text-anchor="start" fill="#1565c0" font-weight="bold">E2_B</text>
+<line x1="244" y1="48.8" x2="251" y2="48.8" stroke="#1565c0" stroke-width="0.3"/>
+<text x="243" y="49.5" font-size="1.9" text-anchor="end">7</text>
+<text x="251.8" y="49.5" font-size="1.9" text-anchor="start" fill="#1565c0" font-weight="bold">E2_SW</text>
+<text x="239" y="53.2" font-size="1.9" text-anchor="middle" fill="#555">к E1 Громкость и E2 Zoom</text>
+<rect x="234" y="62.4" width="10" height="24.4" fill="#fafafa" stroke="#000" stroke-width="0.3"/>
+<text x="239" y="61" font-size="2.6" text-anchor="middle" font-weight="bold">J5</text>
+<line x1="244" y1="66" x2="251" y2="66" stroke="#000" stroke-width="0.3"/>
+<text x="243" y="66.7" font-size="1.9" text-anchor="end">1</text>
+<text x="251.8" y="66.7" font-size="1.9" text-anchor="start" fill="#000" font-weight="bold">GND</text>
+<line x1="244" y1="69.2" x2="251" y2="69.2" stroke="#1565c0" stroke-width="0.3"/>
+<text x="243" y="69.9" font-size="1.9" text-anchor="end">2</text>
+<text x="251.8" y="69.9" font-size="1.9" text-anchor="start" fill="#1565c0" font-weight="bold">E3_A</text>
+<line x1="244" y1="72.4" x2="251" y2="72.4" stroke="#1565c0" stroke-width="0.3"/>
+<text x="243" y="73.1" font-size="1.9" text-anchor="end">3</text>
+<text x="251.8" y="73.1" font-size="1.9" text-anchor="start" fill="#1565c0" font-weight="bold">E3_B</text>
+<line x1="244" y1="75.6" x2="251" y2="75.6" stroke="#1565c0" stroke-width="0.3"/>
+<text x="243" y="76.3" font-size="1.9" text-anchor="end">4</text>
+<text x="251.8" y="76.3" font-size="1.9" text-anchor="start" fill="#1565c0" font-weight="bold">E3_SW</text>
+<line x1="244" y1="78.8" x2="251" y2="78.8" stroke="#1565c0" stroke-width="0.3"/>
+<text x="243" y="79.5" font-size="1.9" text-anchor="end">5</text>
+<text x="251.8" y="79.5" font-size="1.9" text-anchor="start" fill="#1565c0" font-weight="bold">E4_A</text>
+<line x1="244" y1="82" x2="251" y2="82" stroke="#1565c0" stroke-width="0.3"/>
+<text x="243" y="82.7" font-size="1.9" text-anchor="end">6</text>
+<text x="251.8" y="82.7" font-size="1.9" text-anchor="start" fill="#1565c0" font-weight="bold">E4_B</text>
+<line x1="244" y1="85.2" x2="251" y2="85.2" stroke="#1565c0" stroke-width="0.3"/>
+<text x="243" y="85.9" font-size="1.9" text-anchor="end">7</text>
+<text x="251.8" y="85.9" font-size="1.9" text-anchor="start" fill="#1565c0" font-weight="bold">E4_SW</text>
+<text x="239" y="89.6" font-size="1.9" text-anchor="middle" fill="#555">к E3 NR и E4 Фильтр</text>
+<rect x="234" y="98.8" width="10" height="14.8" fill="#fafafa" stroke="#000" stroke-width="0.3"/>
+<text x="239" y="97.4" font-size="2.6" text-anchor="middle" font-weight="bold">J12</text>
+<line x1="244" y1="102.4" x2="251" y2="102.4" stroke="#d00" stroke-width="0.3"/>
+<text x="243" y="103.1" font-size="1.9" text-anchor="end">1</text>
+<text x="251.8" y="103.1" font-size="1.9" text-anchor="start" fill="#d00" font-weight="bold">VBUS</text>
+<line x1="244" y1="105.6" x2="251" y2="105.6" stroke="#1565c0" stroke-width="0.3"/>
+<text x="243" y="106.3" font-size="1.9" text-anchor="end">2</text>
+<text x="251.8" y="106.3" font-size="1.9" text-anchor="start" fill="#1565c0" font-weight="bold">D+</text>
+<line x1="244" y1="108.8" x2="251" y2="108.8" stroke="#1565c0" stroke-width="0.3"/>
+<text x="243" y="109.5" font-size="1.9" text-anchor="end">3</text>
+<text x="251.8" y="109.5" font-size="1.9" text-anchor="start" fill="#1565c0" font-weight="bold">D-</text>
+<line x1="244" y1="112" x2="251" y2="112" stroke="#000" stroke-width="0.3"/>
+<text x="243" y="112.7" font-size="1.9" text-anchor="end">4</text>
+<text x="251.8" y="112.7" font-size="1.9" text-anchor="start" fill="#000" font-weight="bold">GND</text>
+<text x="239" y="116.4" font-size="1.9" text-anchor="middle" fill="#555">к J9 Type-C в задней стенке</text>
 </svg>

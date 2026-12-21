@@ -35,17 +35,22 @@ def _nc_pins(key, side_pins):
 def sheet_power() -> Sheet:
     s = Sheet(POWER, "Питание, USB, шина I2C")
     usb = [("VBUS", "VBUS"), ("D+", "D+"), ("D-", "D-"), ("GND", "GND")]
-    j9 = s.module("J9", "J9 Type-C", right=usb, at=(2, 6))
+    j9 = s.module("J9", "J9 Type-C", right=usb, at=(0, 6))
+    j12p = mb.PARTS["J12"]
+    pos = sorted(j12p.pins, key=int)
+    j12 = s.connector("J12", "J12", [(p, p) for p in pos], at=(10, 6))
     free = _nc_pins("D", ["P0.09", "P0.10", "P0.29", "P0.31"])
     a1 = s.module("A1", "A1 донгл nRF52840 (часть)", left=usb,
                   right=["P0.20", "P0.22", "P1.10"] + free,
-                  bottom=[("VDD_OUT", "VDD OUT")], at=(16, 6), width=10)
-    for k in ("VBUS", "D+", "D-", "GND"):
-        s.wire(j9[k].xy, a1[k].xy)
-    vbus_tap = (11, j9["VBUS"].xy[1])
+                  bottom=[("VDD_OUT", "VDD OUT")], at=(18, 6), width=10)
+    for p in pos:
+        net = j12p.nets[p]
+        s.wire(j9[net].xy, j12[p].points[0])
+        s.wire(j12[p].points[1], a1[net].xy)
+    vbus_tap = (7, j9["VBUS"].xy[1])
     s.dot(vbus_tap)
     s.supply(vbus_tap, "VBUS")
-    gnd_tap = (11, j9["GND"].xy[1])
+    gnd_tap = (7, j9["GND"].xy[1])
     s.dot(gnd_tap)
     s.ground(gnd_tap)
     for p in free:
@@ -77,6 +82,7 @@ def sheet_power() -> Sheet:
     s.note("INT обоих модулей -- открытый сток, выходы объединены; подтяжка внутри донгла (P1.10).")
     s.note("+5 В -- VBUS гнезда J9, +3,3 В -- VDD OUT донгла A1. Одинаковые символы питания на всех "
            "листах -- одна цепь.")
+    s.note("J9 стоит в задней стенке, его кабель с вилкой XH входит в J12 на основной плате.")
     return s
 
 
@@ -96,13 +102,12 @@ def sheet_display() -> Sheet:
     signals = [j1p.nets[str(k)] for k in range(1, 6)]          # CS, RES, RS, SCK, SI
     a1 = s.module("A1", "A1 донгл nRF52840 (часть)", right=_dongle_lines(signals), at=(4, 6), width=10)
     pos = [str(k) for k in range(1, len(j1p.pins) + 1)]
-    key = next(p for p in pos if j1p.nets[p] is None)
-    j1 = s.connector("J1", "J1", [(p, p) for p in pos], at=(36, 6), key=key)
+    j1 = s.connector("J1", "J1", [(p, p) for p in pos], at=(36, 6))
     a2 = s.module("A2", "A2 экран GMG12864-06D",
                   left=[(str(k), f"{k} {n}") for k, n in enumerate(LCD_NAMES, 1)], at=(48, 6))
     for p, line in zip(pos[:5], _dongle_lines(signals)):
         s.wire(a1[line].xy, j1[p].points[0])
-    wired = [p for p in pos if p != key]
+    wired = pos
     for p in wired:
         s.wire(j1[p].points[1], a2[p].xy)
     for pid, pin in a2.items():                                 # font chip pins 10-13
@@ -111,8 +116,8 @@ def sheet_display() -> Sheet:
     vdd = next(p for p in pos if j1p.nets[p] == "VDD")
     s.supply(j1[vdd].points[0], "VDD", direction="left")
     # R1 sits right at J1:8, +5 V below it; each GND position gets its own symbol: the
-    # lower one hangs into the free key row, the upper one is led left past R1's label,
-    # so nothing crosses
+    # lower one is the last row, the upper one is led left past R1's label, so nothing
+    # crosses
     leda = next(p for p in pos if j1p.nets[p] == "LEDA")
     lx, ly = j1[leda].points[0]
     r1 = s.part("R1", elm.Resistor(), {"2": "start", "1": "end"}, at=(lx - 3, ly),
@@ -126,7 +131,7 @@ def sheet_display() -> Sheet:
     s.note("Подсветка экрана (LEDA) питается от +5 В через R1: она берёт до 80 мА, регулятор донгла "
            "столько не даёт.")
     s.note("Номинал R1 (47-220 Ом) уточняется на живом экране. LEDK (вывод 9) -- на земле.")
-    s.note(f"Выводы 10-13 экрана (микросхема шрифта) не подключаются; J1:{key} -- ключ.")
+    s.note("Выводы 10-13 экрана (микросхема шрифта) не подключаются.")
     return s
 
 
@@ -139,15 +144,12 @@ def sheet_optics() -> Sheet:
     opt_b = _dongle_lines(["OPT_B"])[0]
     a1 = s.module("A1", "A1 донгл nRF52840 (часть)", right=[first, second, opt_b], at=(4, 8), width=10)
     pos = [str(k) for k in range(1, len(j8p.pins) + 1)]
-    key = next(p for p in pos if j8p.nets[p] is None)
-    j8 = s.connector("J8", "J8", [(p, p) for p in pos], at=(36, 7), key=key)
+    j8 = s.connector("J8", "J8", [(p, p) for p in pos], at=(36, 7))
     colours = dict(h.OPT_COLOURS)
     pin_of = {"VBUS": "VCC", "GND": "GND", "OPT_A": "A", "OPT_B": "B"}
     far = []
     for p in pos:
         net = j8p.nets[p]
-        if net is None:
-            continue
         if p == "5":
             far.append((p, "SHIELD", "SHIELD (оплётка)"))
         else:
@@ -164,15 +166,14 @@ def sheet_optics() -> Sheet:
     s.wire(a1[opt_b].xy, j8[pb].points[0])
     pv = next(p for p in pos if j8p.nets[p] == "VBUS")
     s.supply(j8[pv].points[0], "VBUS")
-    # J8:2 climbs to its own ground clear of the +5 V label, J8:5 hangs into the key row:
-    # no ground bus across the signal rows
+    # J8:2 climbs to its own ground clear of the +5 V label, J8:5 is the last row: no
+    # ground bus across the signal rows
     gnd_hi, gnd_lo = [p for p in pos if j8p.nets[p] == "GND"]
     _ground_up(s, j8[gnd_hi].points[0], dx=3)
     s.ground(j8[gnd_lo].points[0], direction="left")
     s.note("Канал A оптики идёт на две ноги донгла: P0.13 считает аппаратный декодер (QDEC), "
            "P0.17 даёт прерывание.")
     s.note("Провода кабеля оптики -- по цветам наклейки энкодера; оплётка на земле через J8:5.")
-    s.note(f"J8:{key} -- ключ.")
     return s
 
 
@@ -213,39 +214,46 @@ def sheet_encoders() -> Sheet:
     u1, line_of = _pcf_part(s, "U1", "U1 PCF8575, 0x20 (часть)")
     jx, xf, ex, bus = 30, 34, 40, 48
     src, dst, blocks = [], [], []
-    for k, (hdr, name) in enumerate(zip(["J4", "J5", "J6", "J7"], h.ENC_LABELS)):
+    for b, hdr in enumerate(h.ENC_HEADERS):
         jp = mb.PARTS[hdr]
         pos = sorted(jp.pins, key=int)
-        y = 9 + 12 * k                                         # row of position 1 (GND)
+        y = 9 + 24 * b                                         # row of position 1 (GND)
         j = s.connector(hdr, hdr, [(p, p) for p in pos], at=(jx, y - 1))
         for p in pos:
             if jp.nets[p] != "GND":
                 src.append(u1[line_of[jp.nets[p]]].xy)
                 dst.append(j[p].points[0])
-        blocks.append((k, j, jp, pos, y, name))
+        blocks.append((hdr, j, jp, pos, y))
     _fan_in(s, src, dst, range(26, 0, -1))
-    for k, j, jp, pos, y, name in blocks:
-        e = f"E{k + 1}"
-        enc = s.part(e, symbols.Encoder(), {c: c for c in "ABCDE"}, at=(ex, y + 1),
-                     label=f"{e} {name}", label_at=(bus + 1, y + 3))
+    for hdr, j, jp, pos, y in blocks:
         net_pos = {jp.nets[p]: p for p in pos}
-        far = {pin: j[net_pos[f"{e}_{sig}"]].points[1] for pin, sig in (("A", "A"), ("B", "B"), ("E", "SW"))}
-        s.wire(far["A"], enc["A"].xy)
-        for pin, c in (("B", xf + 3), ("E", xf + 2)):
-            a, b = far[pin], enc[pin].xy
-            s.wire(a, (c, a[1]), (c, b[1]), b)
         g = j[net_pos["GND"]]
         _ground_up(s, g.points[0])
         gf = g.points[1]
-        s.wire(gf, (xf + 1, gf[1]), (xf + 1, y - 2), (bus, y - 2), (bus, y + 7))
-        for pin in ("C", "D"):
-            p = enc[pin].xy
-            s.wire(p, (bus, p[1]))
-            s.dot((bus, p[1]))
-        s.ground((bus, y + 7))
+        s.wire(gf, (xf + 1, gf[1]), (xf + 1, y - 2), (bus, y - 2), (bus, y + 19))
+        s.ground((bus, y + 19))
+        # the first encoder of the pair beside positions 2-4, the second one 12 rows lower;
+        # its lines drop in the channels left of the first one's, so nothing crosses
+        channels = [{"B": xf + 5, "E": xf + 4}, {"A": xf + 3, "B": xf + 2, "E": xf + 1}]
+        for i, k in enumerate(h.ENC_HEADERS[hdr]):
+            e, ey = f"E{k}", y + 1 + 12 * i
+            enc = s.part(e, symbols.Encoder(), {c: c for c in "ABCDE"}, at=(ex, ey),
+                         label=f"{e} {h.ENC_LABELS[k - 1]}", label_at=(bus + 1, ey + 2))
+            far = {pin: j[net_pos[f"{e}_{sig}"]].points[1] for pin, sig in (("A", "A"), ("B", "B"), ("E", "SW"))}
+            for pin in "ABE":
+                a, b = far[pin], enc[pin].xy
+                c = channels[i].get(pin)
+                if c is None:
+                    s.wire(a, b)
+                else:
+                    s.wire(a, (c, a[1]), (c, b[1]), b)
+            for pin in ("C", "D"):
+                p = enc[pin].xy
+                s.wire(p, (bus, p[1]))
+                s.dot((bus, p[1]))
     s.note("Подтяжки внутри PCF8575; контакт энкодера замыкает линию на землю.")
-    s.note("У EC11 общий вывод C и вывод кнопки D соединены на энкодере перемычкой и идут на "
-           "позицию 1 шлейфа.")
+    s.note("Энкодеры подключены парами: E1 и E2 -- шлейф J4, E3 и E4 -- J5; земля пары общая.")
+    s.note("У каждого EC11 вывод C и вывод кнопки D соединены перемычкой.")
     free = [p for p in PCF_ORDER if mb.PARTS["U1"].nets[p] is None]
     s.note(f"Свободны {free[0]}-{free[-1]} U1.")
     return s

@@ -107,11 +107,20 @@ class HarnessTest(unittest.TestCase):
             enc = open(os.path.join(d, "encoders.svg"), encoding="utf-8").read()
         self.assertIn('width="', top)
         self.assertIn("50 мм", top)
-        for hdr in ("J1", "J2", "J3", "J4", "J5", "J6", "J7", "J8"):
+        for hdr in ("J1", "J2", "J3", "J4", "J5", "J8", "J12"):
             self.assertIn(f"### {hdr}", md)
         self.assertIn("зелёный", md)
-        for pin in ("P00", "P05", "P13", "M19"):
+        self.assertNotIn("Dupont", md)
+        for pin in ("P00", "P05", "P13", h.mb.PARTS["U1"].pins["GND_1"]):
             self.assertIn(pin, enc)
+
+    def test_encoders_in_pairs(self):
+        """Two encoders per harness, ground shared and split at the encoders."""
+        hs = h.harness(P)
+        for hdr, (k1, k2) in h.ENC_HEADERS.items():
+            nets = [r[1] for r in hs[hdr]]
+            self.assertEqual(nets, ["GND"] + [f"E{k}_{s}" for k in (k1, k2) for s in ("A", "B", "SW")])
+            self.assertIn("рогатка", hs[hdr][0][5])
 
 
 if __name__ == "__main__":

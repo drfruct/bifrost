@@ -141,8 +141,9 @@ Y от оператора, Z вверх, Z = 0 -- лицевая плоскос�
 
 - ввод кабеля оптики (`opt_gland_*`) и ручки (`vfo_knob_d`, `enc_knob_d`, гайка
   `enc_nut_af`);
-- корпуса Dupont и угловые гребёнки (`dupont_h`, `pls_r_reach`, `dupont_mate`), высота
-  деталей на донгле и модулях (`dongle_*`, `pcf_top`).
+- разъёмы XH шлейфов (`xh_v_half`, `xh_v_mated`, `xh_r_plug`), корпус Dupont на хвостах I2C
+  (`dupont_h`, `pls_r_reach`, `dupont_mate`), высота деталей на донгле и модулях
+  (`dongle_*`, `pcf_top`).
 
 ## Наклон (оба корпуса)
 

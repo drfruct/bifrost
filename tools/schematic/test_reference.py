@@ -22,22 +22,24 @@ class ReferenceTest(unittest.TestCase):
         self.assertEqual(group(("A1", "P0.20")),
                          {("A1", "P0.20"), ("J10", "SDA"), ("J11", "SDA"), ("U1", "SDA"), ("U2", "SDA")})
         self.assertEqual(group(("SW1", "1")), {("SW1", "1"), ("J2", "2"), ("U2", "P00")})
-        self.assertEqual(group(("E3", "E")), {("E3", "E"), ("J6", "4"), ("U1", "P10")})
+        self.assertEqual(group(("E3", "E")), {("E3", "E"), ("J5", "4"), ("U1", "P10")})
+        self.assertEqual(group(("E2", "A")), {("E2", "A"), ("J4", "5"), ("U1", "P03")})
         self.assertEqual(group(("A1", "P0.13")),
                          {("A1", "P0.13"), ("A1", "P0.17"), ("J8", "3"), ("A3", "A")})
-        self.assertEqual(group(("J9", "D+")), {("J9", "D+"), ("A1", "D+")})
+        self.assertEqual(group(("J9", "D+")), {("J9", "D+"), ("J12", "2"), ("A1", "D+")})
         gnd = group(("A1", "GND"))
         for pin in [("A3", "SHIELD"), ("J8", "5"), ("SW10", "2"), ("E4", "C"), ("E4", "D"),
-                    ("A2", "9"), ("U2", "GND"), ("J9", "GND")]:
+                    ("A2", "9"), ("U2", "GND"), ("J9", "GND"), ("J12", "4"), ("J4", "1")]:
             self.assertIn(pin, gnd)
         self.assertEqual(group(("J9", "VBUS")),
-                         {("J9", "VBUS"), ("A1", "VBUS"), ("R1", "2"), ("J8", "1"), ("A3", "VCC")})
+                         {("J9", "VBUS"), ("J12", "1"), ("A1", "VBUS"), ("R1", "2"), ("J8", "1"),
+                          ("A3", "VCC")})
 
     def test_not_connected(self):
         nc = reference.expected_nc()
         for pin in [("A1", "P0.09"), ("A1", "P0.10"), ("A1", "P0.29"), ("A1", "P0.31"),
                     ("U1", "P14"), ("U1", "P17"), ("U2", "P12"), ("U2", "P17"),
-                    ("J1", "10"), ("J8", "6"), ("A2", "10"), ("A2", "13")]:
+                    ("A2", "10"), ("A2", "13")]:
             self.assertIn(pin, nc)
         self.assertFalse(any(p in g for g in reference.expected() for p in nc))
 
@@ -46,12 +48,12 @@ class ReferenceTest(unittest.TestCase):
         edge VBUS) do not show up under their PARTS names."""
         pins = set().union(*reference.expected()) | reference.expected_nc()
         for pin in [("U1", "GND_1"), ("U1", "VDD_0"), ("U2", "GND_0"), ("A1", "GND1"),
-                    ("A1", "GND8"), ("D", "VBUS"), ("RL", "1"), ("TYPEC", "V")]:
+                    ("A1", "GND8"), ("D", "VBUS"), ("RL", "1"), ("J12", "VBUS")]:
             self.assertNotIn(pin, pins)
 
     def test_every_panel_device_present(self):
         refs = {r for g in reference.expected() for r, _ in g}
-        for r in ["SW1", "SW10", "E1", "E4", "A2", "A3", "J9", "J10", "J11", "R1"]:
+        for r in ["SW1", "SW10", "E1", "E4", "A2", "A3", "J9", "J10", "J11", "J12", "R1"]:
             self.assertIn(r, refs)
 
 

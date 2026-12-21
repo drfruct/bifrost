@@ -1,32 +1,38 @@
 """Bifrost main board: part placement on the perfboard, wiring, checks and 1:1 drawings.
 
-The perfboard grid follows its silkscreen: rows A-V from the front edge, columns 1-27 from
-the left edge, seen from the component side with the front of the case towards the viewer.
-A hole is named "U17" (row U, column 17). Board sizes come from cad/params.csv (main_*);
-board coordinates are millimetres from the left front corner of the board.
+The perfboard grid follows its silkscreen, seen from the component side with the front of
+the case towards the viewer: columns A-Z and one more A from the left edge, rows 1-22 from
+the front edge. The drawings call the 27th column AA, so that no two columns share a name.
+A hole is named column first, then row: "Q21" (column Q, row 21). Board sizes come from
+cad/params.csv (main_*); board coordinates are millimetres from the left front corner of
+the board.
 
 Usage: python3 tools/mainboard/mainboard.py cad/params.csv docs/hardware/mainboard
 """
 
 import os
+import re
 import sys
 from dataclasses import dataclass, field
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "panel"))
 from panel import load_params  # noqa: E402
 
-ROWS = "ABCDEFGHIJKLMNOPQRSTUV"
+COLS = [chr(ord("A") + i) for i in range(26)] + ["AA"]   # silkscreen: A-Z, then A again
 EC11_MARGIN = 2.0   # around the EC11 body footprint, for its pins
 EC11_CLEAR = 2.0    # between EC11 pins and anything under them, for the wires on them
 WIRE_SLACK = 10.0   # added to a wire's grid length for bends and stripped ends
 
 
-def _hole(row: str, col: int) -> str:
-    return f"{row}{col}"
+def hole(col: int, row: int) -> str:
+    """Hole name from the column (1-27 from the left) and the row (1-22 from the front)."""
+    return f"{COLS[col - 1]}{row}"
 
 
 def _rc(name: str) -> tuple:
-    return ROWS.index(name[0]), int(name[1:])
+    """(row index from the front, 0-based; column from the left, 1-based)."""
+    m = re.fullmatch(r"([A-Z]+)(\d+)", name)
+    return int(m.group(2)) - 1, COLS.index(m.group(1)) + 1
 
 
 def hole_xy(p: dict, name: str) -> tuple:
@@ -44,50 +50,49 @@ class Part:
     label: str
     pins: dict                                    # pin -> hole
     nets: dict                                    # pin -> net, None = not connected
-    key: bool = False                             # last position is a key (pin pulled)
     internal: list = field(default_factory=list)  # pin groups joined on the part itself
-    socket: bool = False                          # board side is a socket, the harness has pins
     cut: tuple = ()                               # header pins cut off the part
+    xh: str = ""   # harness header: "v" upright XH, "r-" / "r+" right-angle XH facing -X / +X
 
 
-def _part(label, pins_nets, key=False, internal=(), socket=False, cut=()):
+def _part(label, pins_nets, internal=(), cut=(), xh=""):
     return Part(label, {k: h for k, h, _ in pins_nets}, {k: n for k, _, n in pins_nets},
-                key, list(internal), socket, tuple(cut))
+                list(internal), tuple(cut), xh)
 
 
-def _column(col, rows, nets):
-    """Header along a board column; pin 1 at rows[0]."""
-    return [(str(i + 1), _hole(r, col), n) for i, (r, n) in enumerate(zip(rows, nets))]
+def _column(col, row0, nets, step=1):
+    """Header along a board column; pin 1 at row0, the next pins towards row0 + step."""
+    return [(str(i + 1), hole(col, row0 + step * i), n) for i, n in enumerate(nets)]
 
 
 def _row(row, col0, nets, step=1):
     """Header along a board row; pin 1 at col0, the next pins towards col0 + step."""
-    return [(str(i + 1), _hole(row, col0 + step * i), n) for i, n in enumerate(nets)]
+    return [(str(i + 1), hole(col0 + step * i, row), n) for i, n in enumerate(nets)]
 
 
 def _dongle():
     """PCA10059 on pin headers in PBS sockets: far (DFU) end to the back wall, USB plug to
-    the front. Its top pad row lands in column 17, the bottom row in column 11; pad 1 of
-    each row is in row U."""
+    the front. Its top pad row lands in column Q (17), the bottom row in column K (11);
+    pad 1 of each row is in row 21."""
     top = ["GND", None, None, "SCK", "SI", "SCL", "SDA", "OPT_A", "OPT_B", "OPT_A"]
     top_pins = ["GND", "P0.10", "P0.09", "P1.00", "P0.24", "P0.22", "P0.20", "P0.17",
                 "P0.15", "P0.13"]
     bot = ["GND", "INT", "RES", "CS", "RS", None, None, "GND", "VDD", None]
     bot_pins = ["GND1", "P1.10", "P1.13", "P1.15", "P0.02", "P0.29", "P0.31", "GND8",
                 "VDD_OUT", "VBUS"]
-    rows = "UTSRQPONML"
-    pins = [(n, _hole(r, 17), net) for n, r, net in zip(top_pins, rows, top)]
-    pins += [(n, _hole(r, 11), net) for n, r, net in zip(bot_pins, rows, bot)]
+    rows = range(21, 11, -1)
+    pins = [(n, hole(17, r), net) for n, r, net in zip(top_pins, rows, top)]
+    pins += [(n, hole(11, r), net) for n, r, net in zip(bot_pins, rows, bot)]
     # The edge VBUS pad is live (same net as the back pads); its header pin is cut so the
-    # L11 socket between SCL (L10) and VDD (M11) carries nothing.
+    # K12 socket between SCL (J12) and VDD (K13) carries nothing.
     return _part("A1 донгл", pins, internal=[["GND", "GND1", "GND8"]], cut=["VBUS"])
 
 
 def _pcf(label, col_p1, col_p0, lines, wired_side):
     """PCF8575 module in PBS sockets, end header to the front. The P1x pin row lands in
-    col_p1 (left), the P0x row in col_p0; row M is GND, row N is VDD, P17..P10 and
+    col_p1 (left), the P0x row in col_p0; row 13 is GND, row 14 is VDD, P17..P10 and
     P00..P07 follow. GND and VDD are joined on the module, only one side is wired."""
-    rows = "MNOPQRSTUV"
+    rows = range(13, 23)
     p1 = ["GND_1", "VDD_1"] + [f"P1{7 - i}" for i in range(8)]
     p0 = ["GND_0", "VDD_0"] + [f"P0{i}" for i in range(8)]
 
@@ -96,8 +101,8 @@ def _pcf(label, col_p1, col_p0, lines, wired_side):
             return pin[:3] if pin.endswith(wired_side) else None
         return lines.get(pin)
 
-    pins = [(n, _hole(r, col_p1), net(n)) for n, r in zip(p1, rows)]
-    pins += [(n, _hole(r, col_p0), net(n)) for n, r in zip(p0, rows)]
+    pins = [(n, hole(col_p1, r), net(n)) for n, r in zip(p1, rows)]
+    pins += [(n, hole(col_p0, r), net(n)) for n, r in zip(p0, rows)]
     return _part(label, pins)
 
 
@@ -111,33 +116,36 @@ PARTS = {
                {"P00": "BTN_SHIFT", "P01": "BTN_STEP", "P02": "BTN_LOCK", "P03": "BTN_NB",
                 "P04": "BTN_AGC", "P05": "BTN_AB", "P06": "BTN_MODEM", "P07": "BTN_MODEP",
                 "P10": "BTN_BANDM", "P11": "BTN_BANDP"}, "_0"),
-    # Harness headers, spec section "Шлейфы панели". Pin 1 first in the list.
-    "J1": _part("J1 экран", _column(1, "UTSRQPONML",
-                ["CS", "RES", "RS", "SCK", "SI", "VDD", "GND", "LEDA", "GND", None]), key=True,
-                socket=True),
-    "J2": _part("J2 кнопки слева", _column(1, "CDEFGHI",
-                ["GND", "BTN_SHIFT", "BTN_STEP", "BTN_LOCK", "BTN_NB", "BTN_AGC", "BTN_AB"])),
-    "J3": _part("J3 кнопки справа", _row("B", 7,
-                ["GND", "BTN_MODEM", "BTN_MODEP", "BTN_BANDM", "BTN_BANDP"], step=-1)),
-    "J4": _part("J4 E1", _column(27, "NOPQ", ["GND", "E1_A", "E1_B", "E1_SW"])),
-    "J5": _part("J5 E2", _column(27, "RSTU", ["GND", "E2_A", "E2_B", "E2_SW"])),
-    "J6": _part("J6 E3", _column(27, "GHIJ", ["GND", "E3_A", "E3_B", "E3_SW"])),
-    "J7": _part("J7 E4", _column(27, "EDCB", ["GND", "E4_A", "E4_B", "E4_SW"])),
-    "J8": _part("J8 оптика", _row("B", 18, ["VBUS", "GND", "OPT_A", "OPT_B", "GND", None]),
-                key=True, socket=True),
+    # Harness headers, JST XH, spec section "Шлейфы панели". Pin 1 first in the list.
+    # Right-angle ones stand in the edge columns with the body off the board edge: next
+    # to the module sockets in columns B and Z an upright XH has no room.
+    "J1": _part("J1 экран", _column(1, 20,
+                ["CS", "RES", "RS", "SCK", "SI", "VDD", "GND", "LEDA", "GND"], step=-1), xh="r-"),
+    "J2": _part("J2 кнопки слева", _column(1, 3,
+                ["GND", "BTN_SHIFT", "BTN_STEP", "BTN_LOCK", "BTN_NB", "BTN_AGC", "BTN_AB"]),
+                xh="r-"),
+    "J3": _part("J3 кнопки справа", _row(2, 7,
+                ["GND", "BTN_MODEM", "BTN_MODEP", "BTN_BANDM", "BTN_BANDP"], step=-1), xh="v"),
+    "J4": _part("J4 E1+E2", _column(27, 14, ["GND", "E1_A", "E1_B", "E1_SW",
+                                             "E2_A", "E2_B", "E2_SW"]), xh="r+"),
+    "J5": _part("J5 E3+E4", _column(27, 3, ["GND", "E3_A", "E3_B", "E3_SW",
+                                            "E4_A", "E4_B", "E4_SW"]), xh="r+"),
+    "J8": _part("J8 оптика", _row(2, 18, ["VBUS", "GND", "OPT_A", "OPT_B", "GND"]), xh="v"),
+    # The cable from the J9 Type-C socket in the back wall plugs in here.
+    "J12": _part("J12 USB", _column(19, 6, ["VBUS", "D+", "D-", "GND"]), xh="v"),
     # Tails soldered into the board: I2C to the PCF8575 end headers, USB to the dongle.
-    "T10": _part("J10", [("SDA", "K18", "SDA"), ("SCL", "L18", "SCL"), ("INT", "M18", "INT")]),
-    "T11": _part("J11", [("SDA", "K10", "SDA"), ("SCL", "L10", "SCL"), ("INT", "M10", "INT")]),
-    "USB": _part("A1 хвост USB", [("VBUS", "F18", "VBUS"), ("D+", "G18", "D+"),
-                                ("D-", "H18", "D-"), ("GND", "I18", "GND")]),
-    "TYPEC": _part("J9 Type-C", [("V", "F19", "VBUS"), ("D+", "G19", "D+"), ("D-", "H19", "D-"),
-                              ("G", "I19", "GND")]),
-    "RL": _part("R1 подсветка", [("1", "D9", "LEDA"), ("2", "D13", "VBUS")]),
+    "T10": _part("J10", [("SDA", "R11", "SDA"), ("SCL", "R12", "SCL"), ("INT", "R13", "INT")]),
+    "T11": _part("J11", [("SDA", "J11", "SDA"), ("SCL", "J12", "SCL"), ("INT", "J13", "INT")]),
+    "USB": _part("A1 хвост USB", [("VBUS", "Q6", "VBUS"), ("D+", "Q7", "D+"),
+                                ("D-", "Q8", "D-"), ("GND", "Q9", "GND")]),
+    "RL": _part("R1 подсветка", [("1", "I4", "LEDA"), ("2", "M4", "VBUS")]),
 }
 
 # Designators of parts whose PARTS key is not their designator; the IEC schematic and every
 # drawing use these.
-REF = {"D": "A1", "USB": "A1", "TYPEC": "J9", "RL": "R1", "T10": "J10", "T11": "J11"}
+REF = {"D": "A1", "USB": "A1", "RL": "R1", "T10": "J10", "T11": "J11"}
+# Harness headers in the order the drawings and tables list them.
+HEADERS = ["J1", "J2", "J3", "J4", "J5", "J8", "J12"]
 # Button designators follow the U2 lines: P00..P07, then P10, P11.
 SW = {PARTS["U2"].nets[pin]: f"SW{k}" for k, pin in enumerate(
     sorted(pin for pin, net in PARTS["U2"].nets.items() if net and net.startswith("BTN_")), 1)}
@@ -145,28 +153,28 @@ SW = {PARTS["U2"].nets[pin]: f"SW{k}" for k, pin in enumerate(
 # Wires and bridges on the solder side, in assembly order within each net.
 WIRES = [
     # ground
-    ("N11", "M9"), ("M9", "M1"), ("M1", "O1"), ("M1", "C1"), ("C1", "B7"),
-    ("I18", "I19"), ("I18", "N11"), ("I19", "M19"), ("M19", "N27"), ("N27", "R27"),
-    ("N27", "G27"), ("G27", "E27"), ("E27", "B19"), ("B22", "I18"),
+    ("K14", "I13"), ("I13", "A12"), ("A12", "A14"), ("A12", "A3"), ("A3", "G2"),
+    ("Q9", "S9"), ("Q9", "K14"), ("S9", "S13"), ("S13", "AA14"), ("AA14", "AA3"),
+    ("AA3", "S2"), ("V2", "Q9"),
     # logic supply, 3.3 V from the dongle
-    ("M11", "N9"), ("N9", "P1"), ("M11", "N19"),
+    ("K13", "I14"), ("I14", "A15"), ("K13", "S14"),
     # USB and 5 V
-    ("F18", "F19"), ("G18", "G19"), ("H18", "H19"), ("F19", "B18"), ("F18", "D13"),
+    ("Q6", "S6"), ("Q7", "S7"), ("Q8", "S8"), ("S6", "R2"), ("Q6", "M4"),
     # I2C and the interrupt
-    ("O17", "K18"), ("O17", "K10"), ("P17", "L18"), ("P17", "L10"), ("T11", "M10"),
-    ("M10", "M18"),
+    ("Q15", "R11"), ("Q15", "J11"), ("Q16", "R12"), ("Q16", "J12"), ("K20", "J13"),
+    ("J13", "R13"),
     # display
-    ("R17", "R1"), ("Q17", "Q1"), ("R11", "U1"), ("S11", "T1"), ("Q11", "S1"), ("D9", "N1"),
+    ("Q18", "A17"), ("Q17", "A16"), ("K18", "A20"), ("K19", "A19"), ("K17", "A18"),
+    ("I4", "A13"),
     # optical encoder; P0.17 counts the A channel
-    ("L17", "N17"), ("L17", "B20"), ("M17", "B21"),
+    ("Q12", "Q14"), ("Q12", "T2"), ("Q13", "U2"),
     # encoders
-    ("O26", "O27"), ("P26", "P27"), ("Q26", "Q27"),
-    ("R26", "S27"), ("S26", "T27"), ("T26", "U27"),
-    ("U26", "H27"), ("V26", "I27"), ("V19", "J27"),
-    ("U19", "D27"), ("T19", "C27"), ("S19", "B27"),
+    ("Z15", "AA15"), ("Z16", "AA16"), ("Z17", "AA17"), ("Z18", "AA18"), ("Z19", "AA19"),
+    ("Z20", "AA20"), ("Z21", "AA4"), ("Z22", "AA5"), ("S22", "AA6"), ("S21", "AA7"),
+    ("S20", "AA8"), ("S19", "AA9"),
     # buttons
-    ("O9", "D1"), ("P9", "E1"), ("Q9", "F1"), ("R9", "G1"), ("S9", "H1"), ("T9", "I1"),
-    ("U9", "B6"), ("V9", "B5"), ("V2", "B4"), ("U2", "B3"),
+    ("I15", "A4"), ("I16", "A5"), ("I17", "A6"), ("I18", "A7"), ("I19", "A8"),
+    ("I20", "A9"), ("I21", "F2"), ("I22", "E2"), ("B22", "D2"), ("B21", "C2"),
 ]
 
 STAGES = [
@@ -248,17 +256,28 @@ def _strip(p, name, holes, z1):
     return Box(name, min(xs) - half, min(ys) - half, max(xs) + half, max(ys) + half, 0, z1)
 
 
-def _angled(p, name, holes, side):
-    """Right-angle header on a board edge, pointing outwards (side -1 left, +1 right):
-    pins with a Dupont housing on them, or a socket with the harness pins in it."""
-    b = _strip(p, name, holes, 2 * p["main_pitch"])
-    body = p["pbs_h"] if PARTS[name].socket else p["pls_r_reach"]
-    reach = body - p["dupont_mate"] + p["dupont_h"]
-    if side < 0:
-        b.x0 -= reach
-    else:
-        b.x1 += reach
-    return b
+def _xh(p, name):
+    """JST XH header with its plug on, from the seller drawing (cad/params.csv, xh_*).
+    Upright: the shroud around the pin row, the plug on top. Right-angle: the legs on the
+    board, the body behind them off the pin row, opening outwards, the plug sticking out of
+    it; returns the legs and the body with the plug as two boxes."""
+    part = PARTS[name]
+    xs, ys = zip(*(hole_xy(p, h) for h in part.pins.values()))
+    n, end = len(part.pins), p["xh_end"]
+    along_x = max(xs) - min(xs) > max(ys) - min(ys)
+    if part.xh == "v":
+        half = p["xh_v_half"]
+        if along_x:
+            return [Box(name, min(xs) - end, ys[0] - half, max(xs) + end, ys[0] + half, 0,
+                        p["xh_v_mated"])]
+        return [Box(name, xs[0] - half, min(ys) - end, xs[0] + half, max(ys) + end, 0,
+                    p["xh_v_mated"])]
+    side = -1 if part.xh == "r-" else 1
+    x, y0, y1 = xs[0], min(ys) - end, max(ys) + end
+    a, b = x + side * p["xh_r_leg"], x + side * (p["xh_r_leg"] + p["xh_r_d"] + p["xh_r_plug"])
+    legs = Box(f"{name}.legs", min(x, a), min(ys) - 0.5, max(x, a), max(ys) + 0.5, 0,
+               p["pls_base"])
+    return [legs, Box(name, min(a, b), y0, max(a, b), y1, 0, p["xh_r_h"])]
 
 
 def boxes(p: dict) -> list:
@@ -266,35 +285,30 @@ def boxes(p: dict) -> list:
     pitch, out = p["main_pitch"], []
     # dongle and its sockets
     for col in (11, 17):
-        out.append(_strip(p, f"D.pbs{col}", [f"L{col}", f"U{col}"], p["pbs_h"]))
-    cx = (hole_xy(p, "U11")[0] + hole_xy(p, "U17")[0]) / 2
-    y1 = hole_xy(p, "U11")[1] + p["dongle_pad0"]
+        out.append(_strip(p, f"D.pbs{col}", [hole(col, 12), hole(col, 21)], p["pbs_h"]))
+    cx = (hole_xy(p, hole(11, 21))[0] + hole_xy(p, hole(17, 21))[0]) / 2
+    y1 = hole_xy(p, hole(11, 21))[1] + p["dongle_pad0"]
     z0 = p["pbs_h"] + p["pls_base"]
     out.append(Box("D", cx - p["dongle_w"] / 2, y1 - p["dongle_l"], cx + p["dongle_w"] / 2, y1,
                    z0, z0 + p["dongle_t"] + p["dongle_top"]))
     # PCF8575 modules, their sockets and the I2C plug on the end header
     for name, c1, c0, tail in (("U1", 19, 26, "J10"), ("U2", 2, 9, "J11")):
         for col in (c1, c0):
-            out.append(_strip(p, f"{name}.pbs{col}", [f"M{col}", f"V{col}"], p["pbs_h"]))
-        x0 = hole_xy(p, f"M{c1}")[0] - p["pcf_edge"]
-        y0 = hole_xy(p, f"M{c1}")[1] - p["pcf_end"]
+            out.append(_strip(p, f"{name}.pbs{col}", [hole(col, 13), hole(col, 22)], p["pbs_h"]))
+        x0 = hole_xy(p, hole(c1, 13))[0] - p["pcf_edge"]
+        y0 = hole_xy(p, hole(c1, 13))[1] - p["pcf_end"]
         top = p["pbs_h"] + p["pls_base"] + p["board_t"]
         out.append(Box(name, x0, y0, x0 + p["pcf_w"], y0 + p["pcf_l"], p["pbs_h"],
                        top + p["pcf_top"]))
-        hx = hole_xy(p, f"M{c1}")[0] + p["pcf_hdr_dx"]
+        hx = hole_xy(p, hole(c1, 13))[0] + p["pcf_hdr_dx"]
         tip = y0 + p["pcf_hdr_dy"] - p["pls_r_reach"]
         out.append(Box(tail, hx - 2.5 * pitch, tip - p["dupont_h"] + p["dupont_mate"],
                        hx + 2.5 * pitch, y0, top, top + 2 * pitch))
-    # harness headers
-    for name in ("J1", "J2"):
-        out.append(_angled(p, name, list(PARTS[name].pins.values()), -1))
-    for name in ("J4", "J5", "J6", "J7"):
-        out.append(_angled(p, name, list(PARTS[name].pins.values()), +1))
-    for name in ("J3", "J8"):
-        base = p["pbs_h"] if PARTS[name].socket else p["pls_base"]
-        out.append(_strip(p, name, list(PARTS[name].pins.values()), base + p["dupont_h"]))
+    # harness headers, JST XH
+    for name in HEADERS:
+        out += _xh(p, name)
     # backlight resistor lying on the board
-    (ax, ay), (bx, by) = hole_xy(p, "D9"), hole_xy(p, "D13")
+    (ax, ay), (bx, by) = (hole_xy(p, h) for h in PARTS["RL"].pins.values())
     r = p["res_d"] / 2
     out.append(Box("RL", ax, ay - r, bx, by + r, 0, p["res_d"]))
     return out
@@ -382,15 +396,17 @@ def _colour(net):
     return NET_COLOURS.get(net, "#1565c0" if net else "#999")
 
 
-def _svg(p, title, mirror):
+def _svg(p, title, flipped):
+    """Sheet frame. Flipped: the solder side as it lies after turning the board over its
+    front edge, towards you: columns stay A-AA from the left, row 1 goes to the top."""
     W, D = p["main_w"], p["main_d"]
     CW, CH = W + 2 * MARGIN, D + MARGIN + 16
 
     def X(x):
-        return MARGIN + (W - x if mirror else x)
+        return MARGIN + x
 
     def Y(y):
-        return MARGIN + D - y
+        return MARGIN + (y if flipped else D - y)
 
     s = ['<?xml version="1.0" encoding="UTF-8"?>',
          f'<svg xmlns="http://www.w3.org/2000/svg" width="{_f(CW)}mm" height="{_f(CH)}mm"'
@@ -404,21 +420,22 @@ def _svg(p, title, mirror):
     for cx, cy in ((i, i), (W - i, i), (i, D - i), (W - i, D - i)):
         s.append(f'<circle cx="{_f(X(cx))}" cy="{_f(Y(cy))}" r="{_f(p["main_hole"] / 2)}"'
                  ' class="t"/>')
-    for r in range(int(p["main_rows"])):
-        for c in range(1, int(p["main_cols"]) + 1):
-            x, y = hole_xy(p, _hole(ROWS[r], c))
+    rows, cols = int(p["main_rows"]), int(p["main_cols"])
+    for r in range(1, rows + 1):
+        for c in range(1, cols + 1):
+            x, y = hole_xy(p, hole(c, r))
             s.append(f'<circle cx="{_f(X(x))}" cy="{_f(Y(y))}" r="0.45" fill="#ccc"/>')
-    for r in range(int(p["main_rows"])):
-        x, y = hole_xy(p, _hole(ROWS[r], 1))
-        x2, _ = hole_xy(p, _hole(ROWS[r], int(p["main_cols"])))
-        for xx, anchor in ((X(x) + (2.2 if mirror else -2.2), "end" if not mirror else "start"),
-                           (X(x2) + (-2.2 if mirror else 2.2), "start" if not mirror else "end")):
+    for r in range(1, rows + 1):
+        x, y = hole_xy(p, hole(1, r))
+        x2, _ = hole_xy(p, hole(cols, r))
+        # close to the edge columns: the right-angle XH bodies stand just outside them
+        for xx, anchor in ((X(x) - 1.1, "end"), (X(x2) + 1.1, "start")):
             s.append(f'<text x="{_f(xx)}" y="{_f(Y(y) + 0.6)}" font-size="1.6"'
-                     f' text-anchor="{anchor}" fill="#777">{ROWS[r]}</text>')
-    for c in range(1, int(p["main_cols"]) + 1):
-        x, _ = hole_xy(p, _hole("A", c))
-        s.append(f'<text x="{_f(X(x))}" y="{_f(Y(0) - 0.6)}" font-size="1.3"'
-                 f' text-anchor="middle" fill="#777">{c}</text>')
+                     f' text-anchor="{anchor}" fill="#777">{r}</text>')
+    for c in range(1, cols + 1):
+        x, _ = hole_xy(p, hole(c, 1))
+        s.append(f'<text x="{_f(X(x))}" y="{_f(Y(0) + (-0.8 if flipped else 2.0))}"'
+                 f' font-size="1.3" text-anchor="middle" fill="#777">{COLS[c - 1]}</text>')
     return s, X, Y, CW, CH
 
 
@@ -451,7 +468,7 @@ def _labels(s, p, X, Y):
     """Part labels clear of the pins: modules and plugs inside their outline, edge headers
     on the part outside the board, row headers and the resistor one row above them."""
     bx = {b.name: b for b in boxes(p)}
-    W, row_c = p["main_w"], hole_xy(p, "C1")[1]
+    W, row_c = p["main_w"], hole_xy(p, hole(1, 3))[1]
 
     def centre(b):
         return (b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2
@@ -465,24 +482,24 @@ def _labels(s, p, X, Y):
     s.append(_text(X(x), Y(y), PARTS["D"].label, rotate=True))
     s.append(_text(X(x), Y(b.y1 - 3), "торец DFU", 1.6))
     s.append(_text(X(x), Y(b.y0 + 3), "вилка USB", 1.6))
-    for name in ("J1", "J2", "J4", "J5", "J6", "J7"):
+    for name in (n for n in HEADERS if PARTS[n].xh.startswith("r")):
         b = bx[name]
         x = (b.x0 + 0) / 2 if b.x0 < 0 else (W + b.x1) / 2
         s.append(_text(X(x), Y((b.y0 + b.y1) / 2), PARTS[name].label, 1.9, rotate=True))
     for name in ("J3", "J8", "RL"):
         x, _ = centre(bx[name])
         s.append(_text(X(x), Y(row_c), PARTS[name].label, 1.8))
-    x, y = hole_xy(p, "E18")
-    s.append(_text(X(x + p["main_pitch"] / 2), Y(y), "USB", 1.5))
+    x, _ = hole_xy(p, hole(18, 1))          # the free column between the tail and J12
+    b = bx["J12"]
+    s.append(_text(X(x), Y((b.y0 + b.y1) / 2), PARTS["J12"].label, 1.4, rotate=True))
 
 
 def _pins(s, p, X, Y):
     for part in PARTS.values():
-        last = str(len(part.pins))
         for pin, h in part.pins.items():
             x, y = hole_xy(p, h)
             net = part.nets[pin]
-            if (part.key and pin == last) or pin in part.cut:
+            if pin in part.cut:
                 d = 0.8
                 s.append(f'<path d="M{_f(X(x) - d)},{_f(Y(y) - d)}L{_f(X(x) + d)},{_f(Y(y) + d)}'
                          f'M{_f(X(x) - d)},{_f(Y(y) + d)}L{_f(X(x) + d)},{_f(Y(y) - d)}"'
@@ -498,7 +515,7 @@ def _pins(s, p, X, Y):
 def _pin_names(s, p, X, Y):
     """Signal names next to the harness header pins, on the side away from the board."""
     W = p["main_w"]
-    for name in ("J1", "J2", "J3", "J4", "J5", "J6", "J7", "J8"):
+    for name in HEADERS:
         part = PARTS[name]
         for pin, h in part.pins.items():
             net = part.nets[pin]
@@ -506,7 +523,9 @@ def _pin_names(s, p, X, Y):
                 continue
             x, y = hole_xy(p, h)
             label = net.replace("BTN_", "").replace("OPT_", "")
-            if h.startswith(("A", "B")) and name in ("J3", "J8"):   # row B: below, rotated
+            if name == "J12":         # no room by J10; the order is in the USB line on top
+                continue
+            if _rc(h)[0] <= 1 and name in ("J3", "J8"):   # front rows: below, rotated
                 s.append(f'<text x="{_f(X(x) + 0.5)}" y="{_f(Y(y) + 1.4)}" font-size="1.05"'
                          f' text-anchor="end" fill="{_colour(net)}"'
                          f' transform="rotate(-90 {_f(X(x) + 0.5)} {_f(Y(y) + 1.4)})">{label}</text>')
@@ -518,22 +537,29 @@ def _pin_names(s, p, X, Y):
                          f' text-anchor="end" fill="{_colour(net)}">{label}</text>')
 
 
+def _span(name):
+    """First and last hole of a part, "Q6-Q9"."""
+    holes = list(PARTS[name].pins.values())
+    return f"{holes[0]}-{holes[-1]}"
+
+
 def top_svg(p: dict) -> str:
-    """Component side, 1:1: parts, pins, pin 1 (square) and keys (red cross)."""
+    """Component side, 1:1: parts, pins, pin 1 (square) and cut pins (red cross)."""
     s, X, Y, CW, CH = _svg(p, "Bifrost: основная плата, вид сверху", False)
     for b in boxes(p):
-        s.append(_box_rect(b, X, Y, ".pbs" in b.name))
+        if not b.name.endswith(".legs"):   # the legs box only keeps other parts off the pins
+            s.append(_box_rect(b, X, Y, ".pbs" in b.name))
     _labels(s, p, X, Y)
     _pins(s, p, X, Y)
     _pin_names(s, p, X, Y)
     s.append(f'<text x="{_f(MARGIN)}" y="{_f(MARGIN - 14)}" font-size="3">'
              'Основная плата, вид сверху (сторона деталей)</text>')
     s.append(f'<text x="{_f(MARGIN)}" y="{_f(MARGIN - 9.5)}" font-size="2">'
-             'Квадрат -- первый контакт, красный крест -- штыря нет (ключ или откушен).'
-             ' J1, J8 -- гнёзда.</text>')
+             'Квадрат -- контакт 1, крест -- штырь откушен. XH угловые: J1, J2, J4, J5;'
+             ' прямые: J3, J8, J12.</text>')
     s.append(f'<text x="{_f(MARGIN)}" y="{_f(MARGIN - 6.5)}" font-size="2">'
-             f'USB: F18-I18 -- {PARTS["USB"].label}, F19-I19 -- {PARTS["TYPEC"].label}'
-             ' (VBUS, D+, D-, GND снизу вверх).</text>')
+             f'USB: {_span("USB")} -- {PARTS["USB"].label}, {_span("J12")} --'
+             f' {PARTS["J12"].label}, кабель от J9 Type-C (VBUS, D+, D-, GND снизу вверх).</text>')
     _scale(s, X, Y, p, CH, "50 мм. Печатать 100%, без вписывания в страницу.")
     s.append("</svg>")
     return "\n".join(s) + "\n"
@@ -609,12 +635,12 @@ def _crowded(p, sheet):
 
 
 def bottom_svg(p: dict, sheet: int = None) -> str:
-    """Solder side, mirrored, 1:1: wires numbered as in wires.md. With a sheet, only that
+    """Solder side, board turned over its front edge, 1:1: wires numbered as in wires.md. With a sheet, only that
     sheet's wires are drawn bold, bowed apart, with the holes at their ends named; earlier
     sheets (already soldered) stay faint, later ones are left out."""
     s, X, Y, CW, CH = _svg(p, "Bifrost: основная плата, вид снизу", True)
     for b in boxes(p):
-        if b.z0 == 0:
+        if b.z0 == 0 and not b.name.endswith(".legs"):
             s.append(_box_rect(b, X, Y, True))
     _labels(s, p, X, Y)
     named = set()
@@ -659,7 +685,7 @@ def bottom_svg(p: dict, sheet: int = None) -> str:
                 s.append(f'<text x="{_f(X(hx) + 0.9)}" y="{_f(Y(hy) - 0.9)}" font-size="1.4"'
                          f' fill="#222" stroke="#fff" stroke-width="0.35" paint-order="stroke">{h}</text>')
     _pins(s, p, X, Y)
-    head = ("Основная плата, вид снизу (сторона пайки, зеркально)" if sheet is None else
+    head = ("Основная плата, вид снизу (сторона пайки)" if sheet is None else
             f"Основная плата снизу, лист {sheet + 1} из {len(SHEETS)}: {SHEETS[sheet][0]}")
     s.append(f'<text x="{_f(MARGIN)}" y="{_f(MARGIN - 14)}" font-size="3">{head}</text>')
     if sheet is not None:
@@ -667,10 +693,13 @@ def bottom_svg(p: dict, sheet: int = None) -> str:
                  'Серые -- уже припаянные этапы. У концов проводов -- имена отверстий.</text>')
     s.append(f'<text x="{_f(MARGIN)}" y="{_f(MARGIN - 9.5)}" font-size="2">'
              'Номера проводов -- как в wires.md. Чёрный -- GND, оранжевый -- 3.3 В,'
-             ' красный -- 5 В. Перед -- снизу.</text>')
+             ' красный -- 5 В.</text>')
     s.append(f'<text x="{_f(MARGIN)}" y="{_f(MARGIN - 6.5)}" font-size="2">'
-             f'USB: F18-I18 -- {PARTS["USB"].label}, F19-I19 -- {PARTS["TYPEC"].label}'
-             ' (VBUS, D+, D-, GND снизу вверх).</text>')
+             f'USB: {_span("USB")} -- {PARTS["USB"].label}, {_span("J12")} --'
+             f' {PARTS["J12"].label}, кабель от J9 Type-C (VBUS, D+, D-, GND сверху вниз).</text>')
+    s.append(f'<text x="{_f(MARGIN)}" y="{_f(MARGIN + p["main_d"] + 7)}" font-size="2"'
+             ' font-weight="bold">Плата перевёрнута через передний край к себе: ряд 1 сверху,'
+             ' буквы слева направо.</text>')
     _scale(s, X, Y, p, CH, "50 мм. Печатать 100%, без вписывания в страницу.")
     s.append("</svg>")
     return "\n".join(s) + "\n"
@@ -718,8 +747,8 @@ def wires_md(p: dict) -> str:
 # ---- schematic ------------------------------------------------------------------------
 
 DEST = {"J1": "к A2 экрану", "J2": "к левой плате кнопок", "J3": "к правой плате кнопок",
-        "J4": "к E1 Громкость", "J5": "к E2 Zoom", "J6": "к E3 NR", "J7": "к E4 Фильтр",
-        "J8": "к A3 оптике (VFO)"}
+        "J4": "к E1 Громкость и E2 Zoom", "J5": "к E3 NR и E4 Фильтр",
+        "J8": "к A3 оптике (VFO)", "J12": "к J9 Type-C в задней стенке"}
 PITCH_S = 3.2   # schematic pin spacing, mm
 STUB = 7.0
 
@@ -747,8 +776,6 @@ def _sym(s, x, y, w, title, left, right, note=""):
             s.append(f'<text x="{_f(px - side * 1)}" y="{_f(py + 0.7)}" font-size="1.9"'
                      f' text-anchor="{"start" if side < 0 else "end"}">{name}</text>')
             label = net if net else "--"
-            if net == "ключ":
-                colour = "#999"
             s.append(f'<text x="{_f(ex + side * 0.8)}" y="{_f(py + 0.7)}" font-size="1.9"'
                      f' text-anchor="{"end" if side < 0 else "start"}" fill="{colour}"'
                      f' font-weight="bold">{label}</text>')
@@ -773,14 +800,15 @@ def nets_svg(p: dict) -> str:
     _sym(s, 22, 26, 34, "A1 донгл nRF52840", left, right,
          "P0.13 и P0.17 -- оба на канал A оптики")
     _sym(s, 22, 98, 26, "J9 Type-C", [], [("V", "VBUS"), ("D+", "D+"), ("D-", "D-"), ("G", "GND")],
-         "провода в F19-I19")
+         f"кабель с вилкой XH в J12 ({_span('J12')})")
     s.append('<text x="22" y="132" font-size="2.6" font-weight="bold">R1 подсветка 47-220 Ом</text>')
     s.append('<line x1="22" y1="137" x2="30" y2="137" stroke="#d00" stroke-width="0.3"/>'
              '<rect x="30" y="135.5" width="10" height="3" fill="none" stroke="#000" stroke-width="0.3"/>'
              '<line x1="40" y1="137" x2="48" y2="137" stroke="#d00" stroke-width="0.3"/>'
              '<text x="21" y="137.7" font-size="1.9" text-anchor="end" fill="#d00" font-weight="bold">VBUS</text>'
              '<text x="49" y="137.7" font-size="1.9" fill="#d00" font-weight="bold">LEDA</text>'
-             '<text x="22" y="142" font-size="1.9" fill="#555">D13 -- D9, лёжа на плате</text>')
+             f'<text x="22" y="142" font-size="1.9" fill="#555">{PARTS["RL"].pins["2"]} --'
+             f' {PARTS["RL"].pins["1"]}, лёжа на плате</text>')
     for k, (key, addr) in enumerate((("U1", "0x20, A0-A2 на GND"), ("U2", "0x21, A0 на VDD"))):
         u = PARTS[key]
         lines = dict(u.nets)
@@ -791,12 +819,11 @@ def nets_svg(p: dict) -> str:
              f"PCF8575, адрес {addr}; SDA, SCL, INT -- хвостом J{10 + k} на торцевой разъём")
     x0, y = 178, 22
     col = 0
-    for name in ("J1", "J2", "J3", "J8", "J4", "J5", "J6", "J7"):
+    for name in ("J1", "J2", "J3", "J8", "J4", "J5", "J12"):
         part = PARTS[name]
-        pins = [(f"{pin}", part.nets[pin] if part.nets[pin] else ("ключ" if part.key else None))
-                for pin in sorted(part.pins, key=int)]
+        pins = [(f"{pin}", part.nets[pin]) for pin in sorted(part.pins, key=int)]
         hgt = len(pins) * PITCH_S + 2
-        if name == "J4":   # the four encoder headers together in the second column
+        if name == "J4":   # the encoder headers and USB in the second column
             col += 1
             y = 22
         bx = x0 + col * 56
